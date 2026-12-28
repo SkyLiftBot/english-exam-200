@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>امتحان إنجليزي — 55 سؤال</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#06121b; --card:#0c1f2e; --card2:#102839; --opt:#122b3d; --opt-h:#16334a;
+  --line:#1e3a4f; --line2:#2a4a63;
+  --ink:#eef6fb; --mut:#9db8c9; --dim:#6f8fa3;
+  --teal:#2dd4bf; --teal-d:#0b3d36; --teal-bg:rgba(45,212,191,.12);
+  --red:#fb7185; --red-bg:rgba(190,30,60,.22);
+  --amber:#fbbf24; --amber-bg:rgba(180,120,10,.20);
+  --green:#4ade80; --green-bg:rgba(22,140,70,.22);
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:"Cairo",system-ui,sans-serif;background:var(--bg);color:var(--ink);
+  min-height:100dvh;line-height:1.6;
+  background-image:radial-gradient(900px 500px at 85% -10%,rgba(45,212,191,.09),transparent 60%),
+                   radial-gradient(700px 500px at 0% 110%,rgba(14,116,144,.12),transparent 60%);
+}
+.wrap{max-width:920px;margin:0 auto;padding:20px 16px calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px 24px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+@media(max-width:560px){.card{padding:20px 16px;border-radius:20px}.wrap{padding:12px 10px 24px}}
+.hidden{display:none!important}
+button{font-family:inherit;cursor:pointer}
+.btn{border:0;border-radius:14px;padding:13px 26px;font-size:17px;font-weight:800;min-height:50px;transition:filter .15s,background .15s}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--teal);color:#04231e}
+.btn-primary:hover{filter:brightness(1.08)}
+.btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line2)}
+.btn-ghost:hover{background:var(--card2)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.start{text-align:center;padding:14px 6px 6px}
+.start .badge{display:inline-block;background:var(--teal-bg);color:var(--teal);font-weight:800;border-radius:999px;padding:5px 18px;font-size:15px}
+.start h1{font-size:clamp(28px,6vw,42px);font-weight:900;margin:16px 0 6px;line-height:1.3}
+.start p{color:var(--mut);font-size:17px;max-width:560px;margin:0 auto}
+.facts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:24px 0 6px}
+.fact{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:12px 22px;min-width:128px}
+.fact b{display:block;font-size:24px;color:var(--teal);line-height:1.25}
+.fact span{color:var(--mut);font-size:14px;font-weight:600}
+.namebox{max-width:440px;margin:22px auto 0;text-align:right}
+.namebox label{display:block;font-weight:800;margin-bottom:8px;font-size:16px}
+.namebox input{width:100%;background:var(--opt);border:1.5px solid var(--line2);border-radius:14px;color:var(--ink);font-family:inherit;font-size:18px;font-weight:700;padding:13px 16px;outline:none;min-height:54px}
+.namebox input:focus{border-color:var(--teal)}
+.namebox input::placeholder{color:var(--dim);font-weight:600}
+.start .btn-primary{margin-top:20px;min-width:230px;font-size:19px}
+.resume-note{max-width:520px;margin:22px auto 0;background:var(--amber-bg);border:1px solid rgba(251,191,36,.35);color:#fde68a;border-radius:14px;padding:12px 16px;font-weight:700}
+.resume-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.resume-actions .btn-primary{margin-top:0}
+.rules{max-width:560px;margin:26px auto 0;text-align:right;color:var(--mut);font-size:15px}
+.rules li{margin:4px 20px 4px 0}
+.topbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.qcount{background:var(--teal-bg);color:var(--teal);font-weight:800;border-radius:999px;padding:5px 18px;font-size:16px}
+.timer{color:var(--mut);font-weight:800;font-size:16px;font-variant-numeric:tabular-nums;direction:ltr}
+.topbar .sp{flex:1}
+.flagbtn{background:transparent;border:1.5px solid var(--line2);color:var(--mut);border-radius:999px;padding:7px 18px;font-size:15px;font-weight:800;min-height:42px;display:inline-flex;align-items:center;gap:8px}
+.flagbtn svg{width:15px;height:15px}
+.flagbtn.on{color:var(--amber);border-color:var(--amber);background:var(--amber-bg)}
+.progress{height:8px;background:var(--opt);border-radius:99px;overflow:hidden;margin-bottom:22px}
+.progress i{display:block;height:100%;background:var(--teal);border-radius:99px;transition:width .35s}
+.qtext{font-size:clamp(21px,4.4vw,29px);font-weight:800;line-height:1.45;margin-bottom:22px;overflow-wrap:anywhere}
+.qtext[dir=ltr]{text-align:left}
+.qtext[dir=rtl]{text-align:right}
+.opts{display:grid;gap:14px}
+.opt{display:flex;align-items:center;gap:16px;width:100%;text-align:left;background:var(--opt);border:2px solid var(--line);border-radius:var(--r);color:var(--ink);padding:16px 18px;font-size:18px;font-weight:600;min-height:66px;transition:border-color .15s,background .15s;overflow-wrap:anywhere}
+.opt:hover{background:var(--opt-h)}
+.opt .ltr{flex:0 0 auto;width:42px;height:42px;border-radius:50%;border:2px solid var(--line2);display:grid;place-items:center;font-weight:800;color:var(--mut);font-size:17px;background:rgba(0,0,0,.18)}
+.opt.sel{border-color:var(--teal);background:rgba(45,212,191,.10)}
+.opt.sel .ltr{background:var(--teal);border-color:var(--teal);color:#04231e}
+.opt.ar{flex-direction:row-reverse;text-align:right}
+.warn{margin-top:18px;background:var(--amber-bg);border:1px solid rgba(251,191,36,.3);color:var(--amber);border-radius:14px;padding:13px 18px;font-weight:800;font-size:16px;text-align:right}
+.autorow{display:flex;align-items:center;gap:12px;margin-top:18px;color:var(--mut);font-weight:700;font-size:15.5px}
+.switch{position:relative;width:56px;height:32px;flex:0 0 auto;border-radius:99px;border:2px solid var(--line2);background:var(--opt);transition:background .2s,border-color .2s;padding:0}
+.switch::after{content:"";position:absolute;top:3px;inset-inline-start:4px;width:22px;height:22px;border-radius:50%;background:var(--dim);transition:transform .2s,background .2s}
+.switch.on{background:var(--teal-d);border-color:var(--teal)}
+.switch.on::after{transform:translateX(-24px);background:var(--teal)}
+.navrow{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+.navrow .btn{flex:1;min-width:130px}
+.navrow .finish{flex:1.2}
+.palette{margin-top:24px;border-top:1px solid var(--line);padding-top:18px}
+.palette h3{font-size:15px;color:var(--mut);font-weight:800;margin-bottom:12px}
+.pgrid{display:flex;flex-wrap:wrap;gap:8px;direction:ltr}
+.pnum{width:42px;height:42px;border-radius:12px;border:1.5px solid var(--line2);background:var(--opt);color:var(--mut);font-weight:800;font-size:15px;position:relative;font-variant-numeric:tabular-nums}
+.pnum.done{background:var(--teal-bg);color:var(--teal);border-color:rgba(45,212,191,.45)}
+.pnum.cur{border-color:var(--teal);color:var(--ink);box-shadow:0 0 0 2px rgba(45,212,191,.35)}
+.pnum.flag::after{content:"";position:absolute;top:4px;right:4px;width:8px;height:8px;border-radius:50%;background:var(--amber)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;color:var(--dim);font-size:13.5px;font-weight:700}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-inline-end:6px;vertical-align:-1px}
+.result{text-align:center}
+.result .rname{font-size:clamp(30px,6vw,44px);font-weight:900;line-height:1.3}
+.result .rsub{color:var(--mut);font-weight:700;margin-top:2px}
+.ring{position:relative;width:210px;height:210px;margin:26px auto 6px}
+.ring svg{transform:rotate(-90deg)}
+.ring .pct{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .pct b{font-size:52px;font-weight:900;line-height:1.1}
+.ring .pct span{color:var(--mut);font-weight:800;font-size:17px}
+.grade{font-size:30px;font-weight:900;margin-top:8px}
+.gnote{color:var(--mut);font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:26px 0 6px}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{border-radius:16px;padding:16px 8px;border:1px solid var(--line)}
+.stat b{display:block;font-size:28px;line-height:1.25;font-variant-numeric:tabular-nums}
+.stat span{font-weight:700;color:var(--mut);font-size:15px}
+.stat.ok{background:var(--green-bg)}.stat.ok b{color:var(--green)}
+.stat.bad{background:var(--red-bg)}.stat.bad b{color:var(--red)}
+.stat.skip{background:var(--amber-bg)}.stat.skip b{color:var(--amber)}
+.stat.time{background:var(--teal-bg)}.stat.time b{color:var(--teal);direction:ltr}
+.ractions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.copied{color:var(--teal);font-weight:800;margin-top:12px;min-height:26px}
+.section{margin-top:22px}
+.section h2{font-size:25px;font-weight:900}
+.section .sub{color:var(--mut);font-weight:600;margin:2px 0 16px}
+.rev{border:1px solid var(--line);border-radius:18px;padding:18px;background:var(--card2);margin-bottom:14px}
+.rev .rhead{display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.chip{border-radius:999px;padding:2px 14px;font-size:14px;font-weight:800}
+.chip.qn{background:var(--teal-bg);color:var(--teal)}
+.chip.wrong{background:var(--red-bg);color:var(--red)}
+.chip.right{background:var(--green-bg);color:var(--green)}
+.chip.skipc{background:var(--amber-bg);color:var(--amber)}
+.rev .rq{font-size:19px;font-weight:800;margin-bottom:12px;overflow-wrap:anywhere}
+.rev .rq[dir=ltr]{text-align:left}
+.ansline{display:flex;gap:10px;align-items:baseline;padding:9px 14px;border-radius:12px;margin-bottom:8px;font-size:16.5px;font-weight:700;overflow-wrap:anywhere}
+.ansline .tag{flex:0 0 auto;font-size:14px;font-weight:800}
+.ansline.mine{background:var(--red-bg)}
+.ansline.mine .tag{color:var(--red)}
+.ansline.correct{background:var(--green-bg)}
+.ansline.correct .tag{color:var(--green)}
+.expl{color:var(--mut);font-weight:600;font-size:15.5px;margin-top:10px;border-top:1px dashed var(--line2);padding-top:10px}
+.expl b{color:var(--teal)}
+.keygrid{display:flex;flex-wrap:wrap;gap:8px;direction:ltr}
+.keycell{background:var(--opt);border:1px solid var(--line);border-radius:12px;padding:7px 0;width:74px;text-align:center;font-weight:800;font-variant-numeric:tabular-nums}
+.keycell span{color:var(--dim);font-size:13px;display:block;line-height:1.2}
+.keycell b{color:var(--teal);font-size:18px;line-height:1.2}
+.overlay{position:fixed;inset:0;background:rgba(2,10,16,.72);display:grid;place-items:center;padding:18px;z-index:50}
+.modal{background:var(--card);border:1px solid var(--line2);border-radius:22px;padding:26px;max-width:460px;width:100%;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.modal h3{font-size:23px;font-weight:900;margin-bottom:8px}
+.modal p{color:var(--mut);font-weight:600}
+.modal .mbtns{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+.modal .mbtns .btn{flex:1;min-width:140px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section id="screen-start" class="card">
+    <div class="start">
+      <span class="badge">امتحان إلكتروني</span>
+      <h1>امتحان قواعد اللغة الإنجليزية</h1>
+      <p>٥٥ سؤال اختيار من متعدد على قواعد الإنجليزي والترجمة. جاوب كل سؤال، ومينفعش تعدّي سؤال من غير إجابة.</p>
+      <div class="facts">
+        <div class="fact"><b>٥٥</b><span>سؤال</span></div>
+        <div class="fact"><b>٤</b><span>اختيارات لكل سؤال</span></div>
+        <div class="fact"><b>✓</b><span>تقدمك بيتحفظ تلقائي</span></div>
+      </div>
+      <div id="resume-box" class="hidden">
+        <div class="resume-note" id="resume-note"></div>
+        <div class="resume-actions">
+          <button class="btn btn-primary" id="btn-resume">كمّل الامتحان</button>
+          <button class="btn btn-ghost" id="btn-restart">امتحان جديد من الأول</button>
+        </div>
+      </div>
+      <div id="fresh-box">
+        <div class="namebox">
+          <label for="inp-name">اسمك</label>
+          <input id="inp-name" type="text" placeholder="اكتب اسمك هنا" autocomplete="name" maxlength="60">
+        </div>
+        <button class="btn btn-primary" id="btn-start">ابدأ الامتحان</button>
+        <div class="warn hidden" id="name-warn" style="max-width:440px;margin-inline:auto">لازم تكتب اسمك الأول عشان تبدأ الامتحان.</div>
+      </div>
+      <ul class="rules">
+        <li>كل سؤال لازم تجاوبه قبل ما تنتقل للي بعده.</li>
+        <li>تقدر تعلّم أي سؤال للمراجعة وترجعله من لوحة الأسئلة.</li>
+        <li>لو قفلت الصفحة ورجعت، هتلاقي إجاباتك محفوظة زي ما سيبتها.</li>
+        <li>في الآخر هتشوف نتيجتك والأسئلة اللي غلطت فيها مع الشرح، وتقدر تنسخ النتيجة والغلطات.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="screen-exam" class="card hidden">
+    <div class="topbar">
+      <span class="qcount" id="qcount"></span>
+      <span class="timer" id="timer">0:00</span>
+      <span class="sp"></span>
+      <button class="flagbtn" id="btn-flag" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V4"/><path d="M4 4h13l-2.5 4L17 12H4"/></svg><span id="flag-label">علّم للمراجعة</span></button>
+    </div>
+    <div class="progress"><i id="prog-fill"></i></div>
+    <div class="qtext" id="qtext"></div>
+    <div class="opts" id="opts"></div>
+    <div class="warn hidden" id="skip-warn">لازم تختار إجابة للسؤال ده الأول، مينفعش تعدّيه من غير إجابة.</div>
+    <div class="autorow">
+      <button class="switch on" id="sw-auto" role="switch" aria-checked="true" aria-label="انتقال تلقائي للسؤال التالي بعد ما تجاوب"></button>
+      <span>انتقال تلقائي للسؤال التالي بعد ما تجاوب</span>
+    </div>
+    <div class="navrow">
+      <button class="btn btn-ghost" id="btn-prev">السؤال اللي قبله</button>
+      <button class="btn btn-ghost" id="btn-next">السؤال اللي بعده</button>
+      <button class="btn btn-primary finish" id="btn-finish">إنهاء الامتحان</button>
+    </div>
+    <div class="palette">
+      <h3>لوحة الأسئلة — دوس على أي رقم عشان تروحله</h3>
+      <div class="pgrid" id="pgrid"></div>
+      <div class="legend">
+        <span><i style="background:var(--teal-bg);border:1px solid var(--teal)"></i>اتجاوب</span>
+        <span><i style="background:var(--opt);border:1px solid var(--line2)"></i>لسه ما اتجاوبش</span>
+        <span><i style="background:var(--amber);border-radius:50%"></i>معلّم للمراجعة</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="screen-result" class="hidden">
+    <div class="card result">
+      <div class="rname" id="r-name"></div>
+      <div class="rsub" id="r-sub"></div>
+      <div class="ring">
+        <svg width="210" height="210" viewBox="0 0 210 210">
+          <circle cx="105" cy="105" r="92" fill="none" stroke="#16334a" stroke-width="15"/>
+          <circle id="ring-arc" cx="105" cy="105" r="92" fill="none" stroke="#2dd4bf" stroke-width="15" stroke-linecap="round" stroke-dasharray="578" stroke-dashoffset="578"/>
+        </svg>
+        <div class="pct"><b id="r-pct"></b><span id="r-score"></span></div>
+      </div>
+      <div class="grade" id="r-grade"></div>
+      <div class="gnote" id="r-note"></div>
+      <div class="stats">
+        <div class="stat ok"><b id="st-ok"></b><span>إجابة صح</span></div>
+        <div class="stat bad"><b id="st-bad"></b><span>إجابة غلط</span></div>
+        <div class="stat skip"><b id="st-skip"></b><span>من غير إجابة</span></div>
+        <div class="stat time"><b id="st-time"></b><span>الوقت اللي أخدته</span></div>
+      </div>
+      <div class="ractions">
+        <button class="btn btn-primary" id="btn-new">امتحان جديد</button>
+        <button class="btn btn-ghost" id="btn-copy">انسخ النتيجة والغلطات</button>
+        <button class="btn btn-ghost" id="btn-review-all">راجع كل الأسئلة</button>
+        <button class="btn btn-ghost" id="btn-key">مفتاح الإجابة</button>
+      </div>
+      <div class="copied" id="copied-msg" role="status"></div>
+    </div>
+    <div class="card section hidden" id="key-card">
+      <h2>مفتاح الإجابة</h2>
+      <p class="sub">الإجابة الصحيحة لكل سؤال من الـ٥٥.</p>
+      <div class="keygrid" id="keygrid"></div>
+    </div>
+    <div class="card section" id="wrong-card">
+      <h2 id="wrong-title">الأسئلة اللي غلطت فيها</h2>
+      <p class="sub" id="wrong-sub"></p>
+      <div id="wrong-list"></div>
+    </div>
+    <div class="card section hidden" id="all-card">
+      <h2>مراجعة كل الأسئلة</h2>
+      <p class="sub">الـ٥٥ سؤال بإجابتك والإجابة الصحيحة وشرح كل سؤال.</p>
+      <div id="all-list"></div>
+    </div>
+  </section>
+</div>
+
+<div class="overlay hidden" id="overlay">
+  <div class="modal" role="dialog" aria-modal="true">
+    <h3 id="m-title"></h3>
+    <p id="m-text"></p>
+    <div class="mbtns">
+      <button class="btn btn-primary" id="m-ok"></button>
+      <button class="btn btn-ghost" id="m-cancel"></button>
+    </div>
+  </div>
+</div>
+
+<script>
+var QUESTIONS = [{"question": "If you had studied very well, you ..............", "choices": ["will succeed", "would succeed", "succeeded", "would have succeeded"], "answer_index": 3, "explanation": "حالة If الثالثة: had + p.p. ثم would have + p.p."}, {"question": "A .............. is the largest animal in the sea.", "choices": ["whale", "lion", "elephant", "tiger"], "answer_index": 0, "explanation": "الحوت أكبر حيوان في البحر."}, {"question": "Aly was listening to the Radio when the thief .............. the house.", "choices": ["enter", "enters", "entered", "was entering"], "answer_index": 2, "explanation": "حدث قصير قطع الماضي المستمر فيكون ماضي بسيط."}, {"question": "If you had travelled to Egypt, you .............. happy.", "choices": ["will be", "would be", "would have be", "would have been"], "answer_index": 3, "explanation": "حالة If الثالثة."}, {"question": "As Mohamed .............. the game, Aly played a football match.", "choices": ["was watching", "watch", "watched", "have watched"], "answer_index": 0, "explanation": "As + ماضي مستمر للحدث الطويل."}, {"question": "After I .............. the movie, I went out with my cousin.", "choices": ["was seeing", "see", "saw", "had seen"], "answer_index": 3, "explanation": "الحدث الأقدم بعد After يكون ماضي تام في نموذج الامتحان."}, {"question": "What do you want to .............. Sir?", "choices": ["juice", "drinking", "cake", "eat"], "answer_index": 3, "explanation": "want to + فعل في المصدر، وeat المناسب."}, {"question": "I would like to eat meat with .............., please.", "choices": ["juice", "drink", "vegetables", "some"], "answer_index": 2, "explanation": "اللحم يؤكل مع الخضار."}, {"question": "I am looking forward to .............. you.", "choices": ["see", "seeing", "saw", "seen"], "answer_index": 1, "explanation": "looking forward to + verb-ing."}, {"question": "Can I have Mango .............. please.", "choices": ["juice", "drink", "cake", "some"], "answer_index": 0, "explanation": "Mango juice عصير مانجو."}, {"question": "Hussien went up the hill and reached the ..............", "choices": ["left", "bottom", "top", "right"], "answer_index": 2, "explanation": "صعد التل فوصل إلى القمة top."}, {"question": "Science has told us much about the human brain, but there is a lot of its hidden secrets which have not been discovered yet.", "choices": ["لقد أخبرتنا الطبيعة بالكثير عن العقل البشري ولكن يوجد الكثير من أسراره الخفية التي لم تكتشف حتى تاريخه.", "لقد أخبرنا العلم بالكثير عن العقل الغير البشري ولكن يوجد الكثير من أسراره الخفية التي لم تكتشف حتى الآن.", "لقد أخبرنا العلم بالكثير عن العقل البشري ولكن يوجد الكثير من أسراره الخفية التي لم تكتشف حتى الآن.", "لقد أخبرنا العلم بالكثير عن العقل البشري ولكن يوجد الكثير من أسراره الجميلة التي لم تكتشف حتى الآن."], "answer_index": 2, "explanation": "Science العلم، human brain العقل البشري، hidden secrets الأسرار الخفية."}, {"question": "When .............. you buy this car?", "choices": ["does", "did", "are", "have"], "answer_index": 1, "explanation": "سؤال عن وقت الشراء في الماضي: When did you buy...?"}, {"question": "A .............. is a building where people pray.", "choices": ["institution", "hotel", "bank", "mosque"], "answer_index": 3, "explanation": "المسجد مكان الصلاة."}, {"question": "May I .............. the window please?", "choices": ["Opens", "opened", "open", "opening"], "answer_index": 2, "explanation": "May + فعل في المصدر."}, {"question": "Mohamed can .............. football match very well.", "choices": ["play", "plays", "playing", "played"], "answer_index": 0, "explanation": "can + فعل في المصدر."}, {"question": "Ibrahim wants to .............. to the market.", "choices": ["go", "goes", "going", "is going"], "answer_index": 0, "explanation": "want to + فعل في المصدر."}, {"question": "I heard that you .............. to London.", "choices": ["stay", "trip", "travelled", "with"], "answer_index": 2, "explanation": "travelled to London سافرت إلى لندن."}, {"question": "لقد أمدت وزارة التعليم العالي مكتبات الجامعات بمختلف الكتب المفيدة.", "choices": ["Ministry of Higher Education has provided the university libraries with different useful books.", "Ministry of Higher Education has loan the university libraries with different useful books.", "Ministry of Higher Education will provided the university libraries with different useful books.", "Ministry of Higher Education has provided the school libraries with different useful books."], "answer_index": 0, "explanation": "provided with أمدت بـ، وuniversity libraries مكتبات الجامعات."}, {"question": "Yes, I went .............. my family.", "choices": ["stay", "trip", "travelled", "with"], "answer_index": 3, "explanation": "went with my family ذهبت مع عائلتي."}, {"question": "And how long did you .............. there?", "choices": ["stay", "trip", "travelled", "with"], "answer_index": 0, "explanation": "how long did you stay كم مكثت."}, {"question": "Ten days. It was really a fantastic ..............", "choices": ["stay", "trip", "travelled", "some"], "answer_index": 1, "explanation": "fantastic trip رحلة رائعة."}, {"question": "Which is correct:", "choices": ["Ministry of Education has provided the school libraries with different useful books", "ministry of Education has provided the school libraries with different useful books.", "Ministry of Education has provided the school libraries with different useful books.", "Ministry of Education has Provided the School Libraries with Different Useful Books."], "answer_index": 2, "explanation": "تبدأ بحرف كبير وتنتهي بنقطة، ولا تكبر كل الكلمات."}, {"question": "Take the first .............. on your left.", "choices": ["turned", "turn", "turning", "turnings"], "answer_index": 1, "explanation": "first turn أول منعطف."}, {"question": "If you study hard, you ..............", "choices": ["will succeed", "would succeed", "succeeded", "would have succeeded"], "answer_index": 0, "explanation": "حالة If الأولى: مضارع ثم will."}, {"question": "If you boil the water, it ..............", "choices": ["will evaporate", "would evaporate", "would have evaporated", "evaporates"], "answer_index": 3, "explanation": "حقيقة علمية: If + مضارع، مضارع."}, {"question": "Which is correct:", "choices": ["As the days grow longer, we find ourselves restless to be outdoors.", "as the days grow longer, we find ourselves restless to be outdoors", "as the days grow longer We find Ourselves restless to be outdoors.", "As the days Grow Longer, We find Ourselves Restless to be Outdoors."], "answer_index": 0, "explanation": "حرف كبير في البداية ونقطة في النهاية فقط."}, {"question": "Which is correct:", "choices": ["Tawfik is a good teacher in our class and speak english fluently", "Tawfik is a Good Teacher in our Class and Speak English Fluently.", "Tawfik is a good teacher in our class and speak English fluently.", "Tawfik, is a good teacher in our class, and speak English fluently."], "answer_index": 2, "explanation": "English بحرف كبير والجملة تنتهي بنقطة؛ الاختيار المقصود رغم speak."}, {"question": "Every country must try to avoid polluting the environment any more in the 21st century.", "choices": ["كل دولة يجب أن تحاول تلويث البيئة أكثر من ذلك في القرن الحادي والعشرون", "كل دولة سوف تحاول أن تتجنب تلوث البيئة أكثر من ذلك في القرن الحادي والعشرون", "يجب على كل دولة أن تحاول تجنب تلوث البيئة أكثر من ذلك في القرن الثاني والعشرون", "يجب على كل دولة أن تحاول تجنب تلوث البيئة أكثر من ذلك في القرن الحادي والعشرون"], "answer_index": 3, "explanation": "must try يجب أن تحاول، avoid تجنب، 21st الحادي والعشرون."}, {"question": "Dr Aly .............. as a teacher.", "choices": ["work", "works", "will work", "would have worked"], "answer_index": 1, "explanation": "فاعل مفرد في المضارع البسيط يأخذ works."}, {"question": "A policeman .............. catch good people.", "choices": ["is", "don't", "does not", "are"], "answer_index": 2, "explanation": "A policeman مفرد فيأخذ does not."}, {"question": "أعتقد أن تعلم اللغة الإنجليزية والكمبيوتر موضوع حيوي هذه الأيام.", "choices": ["I think that learning the English and the Computer is a vital issue nowadays.", "I think that learning the French and the Computer is a vital issue nowadays.", "I think that learning the English and the Hardware is a vital issue nowadays.", "I say that learning the English and the Computer is a vital issue nowadays."], "answer_index": 0, "explanation": "I think أعتقد، English الإنجليزية، vital issue موضوع حيوي."}, {"question": "Policemen .............. catch good people.", "choices": ["is", "don't", "does not", "are"], "answer_index": 1, "explanation": "Policemen جمع فيأخذ don't."}, {"question": "Tomorrow, our family .............. the zoo.", "choices": ["visit", "visited", "visits", "will visit"], "answer_index": 3, "explanation": "Tomorrow تدل على المستقبل will."}, {"question": "Last year, my family .............. the zoo.", "choices": ["visit", "has visited", "visited", "will visit"], "answer_index": 2, "explanation": "Last year تدل على الماضي البسيط."}, {"question": "The mother of my wife is my ..............", "choices": ["mother", "mother-in-law", "grand mother", "grand grand mother"], "answer_index": 1, "explanation": "أم الزوجة هي الحماة mother-in-law."}, {"question": "The son of my brother is ..............", "choices": ["cousin", "nephew", "niece", "son-in-law"], "answer_index": 1, "explanation": "ابن الأخ nephew."}, {"question": "Hussien will .............. his bike in the garden.", "choices": ["drive", "fly", "be driven", "ride"], "answer_index": 3, "explanation": "ride a bike يركب دراجة."}, {"question": "Yesterday, I .............. my homework before I went to sleep.", "choices": ["had finished", "finished", "is finishing", "am finished"], "answer_index": 0, "explanation": "إنهاء الواجب حدث قبل النوم فهو الأقدم: had finished."}, {"question": "Mo Salah had played for Roma before he .............. for Liverpool.", "choices": ["was playing", "had played", "be played", "played"], "answer_index": 3, "explanation": "الحدث الأحدث بعد before يكون ماضي بسيط."}, {"question": "Abdelrahman works as .............. Engineer.", "choices": ["a", "the", "an", "without"], "answer_index": 2, "explanation": "Engineer تبدأ بصوت متحرك فتأخذ an."}, {"question": "Dr Ferdinand .............. his education before he became a Doctor.", "choices": ["completed", "has completed", "be completed", "had completed"], "answer_index": 3, "explanation": "إكمال التعليم حدث قبل أن يصبح طبيبًا: had completed."}, {"question": "Yasser puts too much .............. in the coffee.", "choices": ["sugar", "salt", "juice", "salad"], "answer_index": 0, "explanation": "يوضع السكر في القهوة."}, {"question": "If hussien studied hard, he ..............", "choices": ["will succeed", "would succeed", "succeeded", "would have succeeded"], "answer_index": 1, "explanation": "حالة If الثانية: ماضي ثم would + مصدر."}, {"question": "The .............. is a person who teach to the students.", "choices": ["student", "teacher", "doctor", "tourist"], "answer_index": 1, "explanation": "الشخص الذي يعلم الطلاب هو المعلم."}, {"question": "I am looking forward to .............. from you.", "choices": ["heard", "hearing", "seen", "seeing"], "answer_index": 1, "explanation": "looking forward to + verb-ing، وhearing from you."}, {"question": "Aly .............. the workshop after he had finished work.", "choices": ["leave", "left", "has left", "is leaving"], "answer_index": 1, "explanation": "الحدث الأحدث ماضي بسيط left."}, {"question": "If the Radio is too loud, please .............. it off.", "choices": ["turn", "will turn", "would turn", "would turned"], "answer_index": 0, "explanation": "please + أمر في المصدر turn off."}, {"question": "I .............. my work before I went to the cinema with my friend.", "choices": ["finished", "has finished", "had finished", "was finishing"], "answer_index": 2, "explanation": "إنهاء العمل قبل الذهاب: had finished."}, {"question": "If I had a car, I .............. it.", "choices": ["will drive", "would drive", "drive", "would have driven"], "answer_index": 1, "explanation": "حالة If الثانية."}, {"question": "After Mohamed .............., He thanked his host.", "choices": ["ate", "has eaten", "had eaten", "are eating"], "answer_index": 2, "explanation": "الأكل حدث قبل الشكر: had eaten."}, {"question": "If you go to the University early, .............. the doors.", "choices": ["will open", "would open", "open", "would have opened"], "answer_index": 2, "explanation": "أمر: open the doors افتح الأبواب."}, {"question": "While the donkey .............., the visitors arrived the museum.", "choices": ["was praying", "prayed", "brayed", "was braying"], "answer_index": 3, "explanation": "While + ماضي مستمر، وصوت الحمار bray."}, {"question": "While I was waiting for the bus, my niece ..............", "choices": ["come", "came", "was coming", "is coming"], "answer_index": 1, "explanation": "حدث قصير قطع الانتظار: came."}, {"question": "Which is correct:", "choices": ["In European and American households, dinners prepared by microwave are commonplace.", "in European and American households, dinners prepared by microwave are commonplace.", "In european and american households, dinners prepared by microwave are Commonplace", "In European and American Households, Dinners Prepared by Microwave are commonplace"], "answer_index": 0, "explanation": "European وAmerican أسماء صفات جنسية بحرف كبير، وباقي الجملة طبيعي."}];
+var TOTAL = QUESTIONS.length;
+var LETTERS = ["A","B","C","D"];
+var KEY = "english-exam-55-v1";
+var state = null;
+var timerInt = null;
+var advanceTO = null;
+
+function $(id){ return document.getElementById(id); }
+function arNum(n){ return Number(n).toLocaleString("ar-EG"); }
+function hasArabic(s){ return /[\u0600-\u06FF]/.test(s); }
+function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+function fmtTime(sec){
+  sec = Math.max(0, Math.floor(sec));
+  var h = Math.floor(sec/3600), m = Math.floor(sec%3600/60), s = sec%60;
+  function p(x){ return (x<10?"0":"")+x; }
+  return h>0 ? h+":"+p(m)+":"+p(s) : m+":"+p(s);
+}
+function elapsedNow(){
+  if(!state) return 0;
+  if(state.finished) return state.elapsed;
+  return state.elapsed + (Date.now()-state.startedAt)/1000;
+}
+function save(){
+  if(!state) return;
+  var s = JSON.parse(JSON.stringify(state));
+  if(!s.finished){ s.elapsed = elapsedNow(); s.startedAt = Date.now(); }
+  try{ localStorage.setItem(KEY, JSON.stringify(s)); }catch(e){}
+}
+function load(){
+  try{
+    var raw = localStorage.getItem(KEY);
+    if(!raw) return null;
+    var s = JSON.parse(raw);
+    if(!s || !Array.isArray(s.answers) || s.answers.length!==TOTAL) return null;
+    return s;
+  }catch(e){ return null; }
+}
+function clearSaved(){ try{ localStorage.removeItem(KEY); }catch(e){} }
+function show(screen){
+  ["screen-start","screen-exam","screen-result"].forEach(function(id){
+    $(id).classList.toggle("hidden", id!==screen);
+  });
+  window.scrollTo(0,0);
+}
+function initStart(){
+  var saved = load();
+  if(saved && !saved.finished && saved.answers.some(function(a){return a!==null;})){
+    var done = saved.answers.filter(function(a){return a!==null;}).length;
+    $("resume-note").textContent = "عندك امتحان لسه مخلصش يا " + saved.name + " — جاوبت " + arNum(done) + " من " + arNum(TOTAL) + " سؤال. تقدر تكمّل من مكان ما وقفت.";
+    $("resume-box").classList.remove("hidden");
+    $("fresh-box").classList.add("hidden");
+    $("btn-resume").onclick = function(){ state = saved; state.startedAt = Date.now(); enterExam(); };
+    $("btn-restart").onclick = function(){
+      clearSaved();
+      $("resume-box").classList.add("hidden");
+      $("fresh-box").classList.remove("hidden");
+      $("inp-name").value = saved.name || "";
+      $("inp-name").focus();
+    };
+  } else if(saved && saved.finished){
+    state = saved; renderResult(); show("screen-result"); return;
+  }
+  show("screen-start");
+}
+function startFresh(){
+  var name = $("inp-name").value.trim();
+  if(!name){ $("name-warn").classList.remove("hidden"); $("inp-name").focus(); return; }
+  $("name-warn").classList.add("hidden");
+  state = { name:name, answers:new Array(TOTAL).fill(null), flags:new Array(TOTAL).fill(false),
+    current:0, autoNext:true, startedAt:Date.now(), elapsed:0, finished:false, finishedAt:null };
+  save(); enterExam();
+}
+function enterExam(){
+  show("screen-exam");
+  buildPalette();
+  renderQuestion();
+  clearInterval(timerInt);
+  timerInt = setInterval(function(){ $("timer").textContent = fmtTime(elapsedNow()); }, 500);
+  $("timer").textContent = fmtTime(elapsedNow());
+}
+function buildPalette(){
+  var g = $("pgrid"); g.innerHTML = "";
+  for(var i=0;i<TOTAL;i++){
+    (function(i){
+      var b = document.createElement("button");
+      b.className = "pnum"; b.textContent = i+1; b.id = "pnum-"+i;
+      b.setAttribute("aria-label","السؤال "+(i+1));
+      b.onclick = function(){ goTo(i); };
+      g.appendChild(b);
+    })(i);
+  }
+}
+function refreshPalette(){
+  for(var i=0;i<TOTAL;i++){
+    var b = $("pnum-"+i); if(!b) continue;
+    b.className = "pnum" + (state.answers[i]!==null ? " done" : "") + (i===state.current ? " cur" : "") + (state.flags[i] ? " flag" : "");
+  }
+}
+function renderQuestion(){
+  var i = state.current, q = QUESTIONS[i];
+  $("qcount").textContent = "السؤال " + arNum(i+1) + " من " + arNum(TOTAL);
+  var answered = state.answers.filter(function(a){return a!==null;}).length;
+  $("prog-fill").style.width = (answered/TOTAL*100) + "%";
+  var qt = $("qtext");
+  qt.textContent = q.question;
+  qt.dir = hasArabic(q.question) ? "rtl" : "ltr";
+  var box = $("opts"); box.innerHTML = "";
+  q.choices.forEach(function(choice, ci){
+    var b = document.createElement("button");
+    var ar = hasArabic(choice);
+    b.className = "opt" + (ar ? " ar" : "") + (state.answers[i]===ci ? " sel" : "");
+    b.setAttribute("aria-pressed", state.answers[i]===ci ? "true" : "false");
+    b.innerHTML = '<span class="ltr">'+LETTERS[ci]+'</span><span dir="'+(ar?"rtl":"ltr")+'">'+esc(choice)+'</span>';
+    b.onclick = function(){ choose(ci); };
+    box.appendChild(b);
+  });
+  var fb = $("btn-flag");
+  fb.classList.toggle("on", !!state.flags[i]);
+  fb.setAttribute("aria-pressed", state.flags[i] ? "true" : "false");
+  $("flag-label").textContent = state.flags[i] ? "معلّم للمراجعة" : "علّم للمراجعة";
+  var sw = $("sw-auto");
+  sw.classList.toggle("on", !!state.autoNext);
+  sw.setAttribute("aria-checked", state.autoNext ? "true" : "false");
+  $("btn-prev").disabled = i===0;
+  $("btn-next").textContent = i===TOTAL-1 ? "آخر سؤال" : "السؤال اللي بعده";
+  $("btn-next").disabled = i===TOTAL-1;
+  $("skip-warn").classList.add("hidden");
+  refreshPalette();
+}
+function choose(ci){
+  clearTimeout(advanceTO);
+  state.answers[state.current] = ci;
+  save(); renderQuestion();
+  if(state.autoNext && state.current < TOTAL-1){
+    advanceTO = setTimeout(function(){
+      if(state && !state.finished && state.current < TOTAL-1){ state.current++; save(); renderQuestion(); }
+    }, 420);
+  }
+}
+function goTo(i){ clearTimeout(advanceTO); state.current = i; save(); renderQuestion(); }
+function tryNext(){
+  if(state.answers[state.current]===null){
+    $("skip-warn").classList.remove("hidden");
+    $("skip-warn").scrollIntoView({behavior:"smooth", block:"nearest"});
+    return;
+  }
+  if(state.current < TOTAL-1) goTo(state.current+1);
+}
+function counts(){
+  var ok=0, bad=0, skip=0;
+  QUESTIONS.forEach(function(q,i){
+    if(state.answers[i]===null) skip++;
+    else if(state.answers[i]===q.answer_index) ok++;
+    else bad++;
+  });
+  return {ok:ok, bad:bad, skip:skip};
+}
+function askFinish(){
+  var c = counts();
+  if(c.skip>0){
+    var first = state.answers.indexOf(null);
+    showModal("لسه في أسئلة من غير إجابة",
+      "فاضل " + arNum(c.skip) + " سؤال ما جاوبتوش. لو أنهيت دلوقتي هيتحسبوا غلط. تحب ترجع لأول سؤال فاضي؟",
+      "ارجع لأول سؤال فاضي", "أنهي الامتحان كده",
+      function(){ goTo(first); }, function(){ finish(); });
+  } else {
+    showModal("إنهاء الامتحان؟",
+      "جاوبت الـ" + arNum(TOTAL) + " سؤال كلهم. بعد الإنهاء هتشوف نتيجتك والأسئلة اللي غلطت فيها مع الشرح.",
+      "أيوه، أنهى وشوف النتيجة", "لسه هراجع",
+      function(){ finish(); }, null);
+  }
+}
+function finish(){
+  clearTimeout(advanceTO);
+  clearInterval(timerInt);
+  state.elapsed = elapsedNow();
+  state.finished = true;
+  state.finishedAt = Date.now();
+  save();
+  renderResult();
+  show("screen-result");
+}
+function gradeWord(pct){
+  if(pct>=90) return "ممتاز";
+  if(pct>=80) return "جيد جدًا";
+  if(pct>=70) return "جيد";
+  if(pct>=60) return "مقبول";
+  if(pct>=50) return "عدّيت، بس محتاج مراجعة";
+  return "محتاج مراجعة وترجع تحاول تاني";
+}
+function reviewHTML(i){
+  var q = QUESTIONS[i], mine = state.answers[i], correct = q.answer_index;
+  var status = mine===null
+    ? '<span class="chip skipc">من غير إجابة</span>'
+    : (mine===correct ? '<span class="chip right">صح</span>' : '<span class="chip wrong">غلط</span>');
+  var qDir = hasArabic(q.question) ? "rtl" : "ltr";
+  var mineTxt = mine===null ? "من غير إجابة" : LETTERS[mine]+") "+q.choices[mine];
+  var mineDir = mine!==null && hasArabic(q.choices[mine]) ? "rtl" : "ltr";
+  var corrDir = hasArabic(q.choices[correct]) ? "rtl" : "ltr";
+  var html = '<div class="rev">'
+    + '<div class="rhead"><span class="chip qn">السؤال '+arNum(i+1)+'</span>'+status+'</div>'
+    + '<div class="rq" dir="'+qDir+'">'+esc(q.question)+'</div>';
+  if(mine!==correct){
+    html += '<div class="ansline mine"><span class="tag">إجابتك:</span><span dir="'+mineDir+'">'+esc(mineTxt)+'</span></div>';
+  }
+  html += '<div class="ansline correct"><span class="tag">الإجابة الصحيحة:</span><span dir="'+corrDir+'">'+LETTERS[correct]+") "+esc(q.choices[correct])+'</span></div>';
+  if(q.explanation) html += '<div class="expl"><b>الفكرة:</b> '+esc(q.explanation)+'</div>';
+  return html + "</div>";
+}
+function renderResult(){
+  var c = counts();
+  var pct = Math.round(c.ok/TOTAL*100);
+  $("r-name").textContent = state.name;
+  var d = new Date(state.finishedAt || Date.now());
+  var dateStr = d.toLocaleDateString("ar-EG",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  $("r-sub").textContent = "نتيجة امتحان قواعد اللغة الإنجليزية — " + dateStr;
+  $("r-pct").textContent = arNum(pct) + "٪";
+  $("r-score").textContent = arNum(c.ok) + " من " + arNum(TOTAL);
+  var C = 578;
+  requestAnimationFrame(function(){ $("ring-arc").style.transition="stroke-dashoffset 1s ease"; $("ring-arc").style.strokeDashoffset = C*(1-c.ok/TOTAL); });
+  $("r-grade").textContent = gradeWord(pct);
+  $("r-note").textContent = "دي نتيجتك في امتحان قواعد اللغة الإنجليزية (" + arNum(TOTAL) + " سؤال)";
+  $("st-ok").textContent = arNum(c.ok);
+  $("st-bad").textContent = arNum(c.bad);
+  $("st-skip").textContent = arNum(c.skip);
+  $("st-time").textContent = fmtTime(state.elapsed);
+  $("copied-msg").textContent = "";
+  $("key-card").classList.add("hidden");
+  $("all-card").classList.add("hidden");
+  $("btn-review-all").textContent = "راجع كل الأسئلة";
+  var wrongIdx = [];
+  QUESTIONS.forEach(function(q,i){ if(state.answers[i]!==q.answer_index) wrongIdx.push(i); });
+  if(wrongIdx.length===0){
+    $("wrong-title").textContent = "مفيش غلطات — علامة كاملة";
+    $("wrong-sub").textContent = "جاوبت الـ" + arNum(TOTAL) + " سؤال كلهم صح. دوس «راجع كل الأسئلة» لو عايز تشوف الشرح.";
+    $("wrong-list").innerHTML = "";
+  } else {
+    $("wrong-title").textContent = "الأسئلة اللي غلطت فيها";
+    $("wrong-sub").textContent = "دول " + arNum(wrongIdx.length) + " سؤال (غلط أو من غير إجابة)، وكل سؤال تحته إجابتك والإجابة الصحيحة وشرح الفكرة.";
+    $("wrong-list").innerHTML = wrongIdx.map(reviewHTML).join("");
+  }
+  $("all-list").innerHTML = QUESTIONS.map(function(_,i){ return reviewHTML(i); }).join("");
+  $("keygrid").innerHTML = QUESTIONS.map(function(q,i){
+    return '<div class="keycell"><span>'+(i+1)+'</span><b>'+LETTERS[q.answer_index]+'</b></div>';
+  }).join("");
+}
+function copyText(){
+  var c = counts();
+  var pct = Math.round(c.ok/TOTAL*100);
+  var lines = [];
+  lines.push("نتيجة " + state.name + " في امتحان قواعد اللغة الإنجليزية: " + c.ok + " من " + TOTAL + " (" + pct + "٪) — صح: " + c.ok + "، غلط: " + c.bad + "، من غير إجابة: " + c.skip + "، الوقت: " + fmtTime(state.elapsed));
+  var wrongIdx = [];
+  QUESTIONS.forEach(function(q,i){ if(state.answers[i]!==q.answer_index) wrongIdx.push(i); });
+  if(wrongIdx.length){
+    lines.push("");
+    lines.push("الأسئلة الغلط (" + wrongIdx.length + " سؤال):");
+    wrongIdx.forEach(function(i){
+      var q = QUESTIONS[i], mine = state.answers[i];
+      lines.push("");
+      lines.push((i+1) + ". " + q.question);
+      lines.push("إجابتك: " + (mine===null ? "من غير إجابة" : LETTERS[mine]+") "+q.choices[mine]));
+      lines.push("الإجابة الصحيحة: " + LETTERS[q.answer_index]+") "+q.choices[q.answer_index]);
+    });
+  } else {
+    lines.push("");
+    lines.push("مفيش غلطات — علامة كاملة.");
+  }
+  return lines.join("\n");
+}
+function doCopy(){
+  var txt = copyText();
+  function done(){ $("copied-msg").textContent = "اتنسخت النتيجة والغلطات — الصقها في أي مكان."; }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(done, function(){ fallbackCopy(txt, done); });
+  } else fallbackCopy(txt, done);
+}
+function fallbackCopy(txt, done){
+  var ta = document.createElement("textarea");
+  ta.value = txt; ta.style.position="fixed"; ta.style.opacity="0";
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand("copy"); done(); }
+  catch(e){ $("copied-msg").textContent = "النسخ ما اشتغلش في المتصفح ده."; }
+  document.body.removeChild(ta);
+}
+var modalOk=null, modalCancel=null;
+function showModal(title, text, okLabel, cancelLabel, onOk, onCancel){
+  $("m-title").textContent = title;
+  $("m-text").textContent = text;
+  $("m-ok").textContent = okLabel;
+  $("m-cancel").textContent = cancelLabel;
+  modalOk = onOk; modalCancel = onCancel;
+  $("overlay").classList.remove("hidden");
+  $("m-ok").focus();
+}
+function hideModal(){ $("overlay").classList.add("hidden"); modalOk=modalCancel=null; }
+$("m-ok").onclick = function(){ var f=modalOk; hideModal(); if(f) f(); };
+$("m-cancel").onclick = function(){ var f=modalCancel; hideModal(); if(f) f(); };
+$("overlay").addEventListener("click", function(e){ if(e.target===this) hideModal(); });
+$("btn-start").onclick = startFresh;
+$("inp-name").addEventListener("keydown", function(e){ if(e.key==="Enter") startFresh(); });
+$("btn-flag").onclick = function(){ state.flags[state.current] = !state.flags[state.current]; save(); renderQuestion(); };
+$("sw-auto").onclick = function(){ state.autoNext = !state.autoNext; save(); renderQuestion(); };
+$("btn-prev").onclick = function(){ if(state.current>0) goTo(state.current-1); };
+$("btn-next").onclick = tryNext;
+$("btn-finish").onclick = askFinish;
+$("btn-copy").onclick = doCopy;
+$("btn-new").onclick = function(){
+  showModal("امتحان جديد؟","النتيجة الحالية هتتمسح وتبدأ الامتحان من الأول.","أيوه، امتحان جديد","خليك في النتيجة",
+    function(){
+      clearSaved(); state=null;
+      $("inp-name").value="";
+      $("resume-box").classList.add("hidden");
+      $("fresh-box").classList.remove("hidden");
+      show("screen-start");
+      $("inp-name").focus();
+    }, null);
+};
+$("btn-review-all").onclick = function(){
+  var card = $("all-card");
+  var opening = card.classList.contains("hidden");
+  card.classList.toggle("hidden", !opening);
+  this.textContent = opening ? "اخفي مراجعة كل الأسئلة" : "راجع كل الأسئلة";
+  if(opening) card.scrollIntoView({behavior:"smooth"});
+};
+$("btn-key").onclick = function(){
+  var card = $("key-card");
+  var opening = card.classList.contains("hidden");
+  card.classList.toggle("hidden", !opening);
+  if(opening) card.scrollIntoView({behavior:"smooth"});
+};
+document.addEventListener("keydown", function(e){
+  if($("screen-exam").classList.contains("hidden")) return;
+  if(!$("overlay").classList.contains("hidden")) return;
+  if(e.target && e.target.tagName==="INPUT") return;
+  var k = e.key.toLowerCase();
+  var idx = ["a","b","c","d"].indexOf(k);
+  if(idx>=0) choose(idx);
+  else if(["1","2","3","4"].indexOf(k)>=0) choose(Number(k)-1);
+  else if(e.key==="ArrowLeft") tryNext();
+  else if(e.key==="ArrowRight" && state.current>0) goTo(state.current-1);
+});
+window.addEventListener("beforeunload", save);
+document.addEventListener("visibilitychange", function(){ if(document.hidden) save(); });
+initStart();
+</script>
+</body>
+</html>
