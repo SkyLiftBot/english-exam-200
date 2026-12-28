@@ -282,6 +282,67 @@
   .modal .btn-primary{width:100%; padding:13px}
   .modal .btn-ghost{justify-content:center; width:100%}
 
+  /* ---------- Professional entry / saved progress ---------- */
+  .start-grid{display:grid; grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);
+    gap:16px; align-items:stretch}
+  @media (max-width:860px){
+    .start-grid{grid-template-columns:minmax(0,1fr)}
+    .entry-card{order:-1}
+  }
+  @media (max-width:600px){
+    .head-chip{padding:6px 11px; font-size:13px; min-height:36px}
+    .btn-ghost{padding:7px 14px; font-size:14px}
+    .btn-submit{padding:8px 18px; font-size:15px}
+    #nameChip{max-width:42vw}
+    #nameChipText{overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  }
+  .rules{list-style:none; margin:22px 0 0; padding:18px 0 0;
+    border-top:1px solid rgba(255,255,255,.28); display:grid; gap:11px;
+    font-size:15px; line-height:1.65; position:relative; z-index:1}
+  .rules li{display:flex; gap:10px; align-items:flex-start}
+  .rules .tick{flex:0 0 auto; width:22px; height:22px; border-radius:50%;
+    background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.35);
+    display:flex; align-items:center; justify-content:center; margin-top:2px}
+  .rules .tick svg{width:13px; height:13px}
+  .entry-card{background:var(--card); border:1px solid var(--line); border-radius:24px;
+    box-shadow:var(--shadow); padding:28px 24px; display:flex; flex-direction:column}
+  .entry-card h2{margin:0 0 6px; font-size:22px}
+  .entry-card .sub{color:var(--muted); margin:0 0 20px; line-height:1.75; font-size:14.5px}
+  .field-label{display:block; font-weight:700; font-size:15px; margin-bottom:9px}
+  .name-input{width:100%; font-family:inherit; font-size:18px; font-weight:600;
+    color:var(--ink); background:var(--card2); border:2px solid var(--line);
+    border-radius:14px; padding:15px 16px; outline:none; transition:border-color .15s}
+  .name-input:focus{border-color:var(--teal)}
+  .name-input.invalid{border-color:var(--red)}
+  .field-error{color:var(--red); font-size:14px; font-weight:600; margin:9px 2px 0; line-height:1.6}
+  .entry-card .btn-primary{width:100%; margin-top:18px; padding:16px}
+  .entry-card .btn-primary:disabled{opacity:.45; cursor:not-allowed}
+  .save-note{display:flex; gap:9px; align-items:flex-start; color:var(--muted);
+    font-size:13.5px; line-height:1.7; margin-top:16px}
+  .save-note svg{width:18px; height:18px; flex:0 0 auto; color:var(--teal); margin-top:2px}
+  .resume-card{background:var(--amber-soft); border:1px solid var(--amber);
+    border-radius:20px; padding:20px 22px; margin-bottom:16px;
+    display:flex; flex-wrap:wrap; gap:14px; align-items:center}
+  .resume-card .rc-text{flex:1; min-width:220px}
+  .resume-card h2{margin:0 0 5px; font-size:19px}
+  .resume-card p{margin:0; color:var(--muted); line-height:1.75; font-size:14.5px}
+  .resume-card .rc-actions{display:flex; flex-wrap:wrap; gap:10px}
+  .btn-danger-ghost{background:transparent; color:var(--red); border:1px solid var(--red);
+    border-radius:999px; padding:9px 18px; font-size:15px; font-weight:600}
+  .saved-chip{color:var(--green)}
+  .saved-dot{width:9px; height:9px; border-radius:50%; background:var(--green); flex:0 0 auto}
+  .q-hint{border-radius:13px; padding:12px 15px; margin-top:14px; font-size:14.5px;
+    font-weight:600; line-height:1.65; background:var(--amber-soft); color:var(--amber)}
+  .q-hint.ok{background:var(--green-soft); color:var(--green)}
+  .pal-btn.locked{opacity:.38; cursor:not-allowed}
+  .legend .l-locked{background:var(--card2)}
+  .result-name{font-size:clamp(24px,4.5vw,34px); font-weight:700; margin:0 0 4px; line-height:1.35}
+  .result-date{color:var(--muted); font-weight:600; margin:0 0 20px; font-size:14.5px}
+  @keyframes shake{10%,90%{transform:translateX(-1px)}20%,80%{transform:translateX(2px)}
+    30%,50%,70%{transform:translateX(-4px)}40%,60%{transform:translateX(4px)}}
+  .shake{animation:shake .45s ease}
+  @media (prefers-reduced-motion: reduce){ .shake{animation:none} }
+
   @media (prefers-reduced-motion: reduce){
     *{transition:none !important; scroll-behavior:auto !important}
   }
@@ -296,27 +357,58 @@
 
   <!-- ===== Start ===== -->
   <section id="startScreen">
-    <div class="hero">
-      <h1>امتحان قواعد اللغة الإنجليزية</h1>
-      <p>٢٠٠ سؤال اختيار من متعدد. جاوب على كل الأسئلة وبعدين اضغط إرسال، وهتظهر نتيجتك والأسئلة الغلط بالإجابة الصحيحة، ومفتاح الإجابات كامل في الآخر.</p>
-      <div class="hero-stats">
-        <span class="hstat">٢٠٠ سؤال</span>
-        <span class="hstat">اختيار من متعدد</span>
-        <span class="hstat">من غير حد للوقت</span>
+    <div class="resume-card" id="resumeCard" hidden>
+      <div class="rc-text">
+        <h2 id="resumeTitle">عندك امتحان لسه مخلصش</h2>
+        <p id="resumeText"></p>
+      </div>
+      <div class="rc-actions">
+        <button class="btn-primary" id="resumeBtn" type="button" style="padding:12px 26px;font-size:16px">أكمل من حيث وقفت</button>
+        <button class="btn-danger-ghost" id="discardBtn" type="button">ابدأ من جديد</button>
       </div>
     </div>
 
-    <div class="start-row">
-      <button class="btn-primary" id="startBtn" type="button">ابدأ الامتحان</button>
-      <span class="start-note">تقدر تتنقل بين الأسئلة وترجع تعدّل إجاباتك قبل الإرسال.<br />إجاباتك بتفضل في الصفحة دي بس، فمتقفلش الصفحة قبل ما تخلص.</span>
-    </div>
+    <div class="start-grid">
+      <div class="hero">
+        <h1>امتحان قواعد اللغة الإنجليزية</h1>
+        <p>امتحان كامل من ٢٠٠ سؤال اختيار من متعدد. بعد الإرسال هتظهر نتيجتك والأسئلة الغلط بالإجابة الصحيحة، ومفتاح الإجابات كامل في الآخر.</p>
+        <div class="hero-stats">
+          <span class="hstat">٢٠٠ سؤال</span>
+          <span class="hstat">اختيار من متعدد</span>
+          <span class="hstat">من غير حد للوقت</span>
+        </div>
+        <ul class="rules">
+          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6"/></svg></span><span>اكتب اسمك الأول، وبعدين ادخل الامتحان.</span></li>
+          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6"/></svg></span><span>مينفعش تعدّي أي سؤال من غير ما تجاوب عليه، والأسئلة اللي قدام بتفضل مقفولة لحد ما توصلها بالترتيب.</span></li>
+          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6"/></svg></span><span>تقدر ترجع للأسئلة اللي جاوبتها وتعدّل إجابتك في أي وقت قبل الإرسال.</span></li>
+          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6"/></svg></span><span>تقدمك بيتحفظ تلقائيًا مع كل إجابة، فلو قفلت الصفحة ورجعت هتكمل من نفس المكان.</span></li>
+        </ul>
+      </div>
 
+      <form class="entry-card" id="entryForm" novalidate>
+        <h2>دخول الامتحان</h2>
+        <p class="sub">الاسم هيظهر في الامتحان وعلى النتيجة النهائية.</p>
+        <label class="field-label" for="studentName">الاسم بالكامل</label>
+        <input class="name-input" id="studentName" type="text" autocomplete="name"
+               placeholder="اكتب اسمك هنا" maxlength="80" />
+        <p class="field-error" id="nameError" hidden>اكتب اسمك الأول عشان تدخل الامتحان.</p>
+        <button class="btn-primary" id="startBtn" type="submit" disabled>دخول الامتحان</button>
+        <div class="save-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>
+          <span>الحفظ بيتم على الجهاز والمتصفح ده. لو بدأت امتحان جديد، التقدم المحفوظ القديم هيتمسح.</span>
+        </div>
+      </form>
+    </div>
   </section>
 
   <!-- ===== Exam ===== -->
   <section id="examScreen" hidden>
     <div class="exam-head">
       <div class="head-row">
+        <span class="head-chip" id="nameChip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
+          <span id="nameChipText"></span>
+        </span>
         <span class="head-chip">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
           <span id="timer" dir="ltr">00:00</span>
@@ -326,7 +418,9 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
           كل الأسئلة
         </button>
+        <span class="head-chip saved-chip"><span class="saved-dot"></span><span id="saveState">التقدم بيتحفظ تلقائيًا</span></span>
         <span class="head-spacer"></span>
+        <button class="btn-ghost" id="exitBtn" type="button">حفظ وخروج</button>
         <button class="btn-submit" id="submitBtn" type="button">إرسال الامتحان</button>
       </div>
       <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
@@ -348,6 +442,7 @@
           </div>
           <p class="q-text en" id="qText"></p>
           <div class="options" id="options"></div>
+          <div class="q-hint" id="qHint" role="status"></div>
           <div class="auto-row">
             <button class="switch on" id="autoSwitch" type="button" role="switch" aria-checked="true" aria-label="انتقال تلقائي للسؤال التالي بعد الإجابة"></button>
             <span>انتقال تلقائي للسؤال التالي بعد ما تجاوب</span>
@@ -364,7 +459,7 @@
         <div class="legend">
           <span><i class="l-answered"></i>اتجاوب</span>
           <span><i class="l-flag"></i>معلّم للمراجعة</span>
-          <span><i></i>لسه</span>
+          <span><i class="l-locked"></i>مقفول لحد ما تجاوب اللي قبله</span>
         </div>
         <div id="paletteBody"></div>
       </aside>
@@ -374,6 +469,8 @@
   <!-- ===== Result ===== -->
   <section id="resultScreen" hidden>
     <div class="score-card">
+      <p class="result-name" id="resultName"></p>
+      <p class="result-date" id="resultDate"></p>
       <div class="score-ring">
         <svg width="190" height="190" viewBox="0 0 190 190" aria-hidden="true">
           <circle class="ring-bg" cx="95" cy="95" r="82"></circle>
@@ -397,8 +494,6 @@
         <button class="btn-ghost" id="copyBtn" type="button">انسخ النتيجة</button>
         <button class="btn-ghost" id="reviewAllBtn" type="button">راجع كل الأسئلة</button>
       </div>
-    </div>
-
     </div>
 
     <div class="panel">
@@ -427,8 +522,7 @@
     <h3 id="modalTitle">لسه في أسئلة من غير إجابة</h3>
     <p id="modalText"></p>
     <div class="m-actions">
-      <button class="btn-primary" id="modalGoBtn" type="button">روح لأول سؤال فاضي</button>
-      <button class="btn-ghost" id="modalSubmitBtn" type="button">إرسال على كده</button>
+      <button class="btn-primary" id="modalGoBtn" type="button">روح لأول سؤال لسه متجاوبش</button>
       <button class="btn-ghost" id="modalCancelBtn" type="button">رجوع للامتحان</button>
     </div>
   </div>
@@ -440,9 +534,83 @@ var LETTERS = ["A","B","C","D"];
 var TOTAL = QUESTIONS.length;
 
 var answers = [], flagged = {}, current = 0, autoNext = true;
-var startedAt = 0, timerId = null, elapsedSec = 0, submitted = false;
-var reviewAllBuilt = false;
+var startedAt = 0, timerId = null, elapsedSec = 0, baseElapsed = 0, submitted = false;
+var reviewAllBuilt = false, studentName = "", submittedAt = 0, tickCount = 0;
+var SAVE_KEY = "english-grammar-exam-200-v1";
 for (var i = 0; i < TOTAL; i++) answers.push(-1);
+
+/* ---------- Saved progress (this device / browser) ---------- */
+function firstUnanswered(){
+  for (var i = 0; i < TOTAL; i++) if (answers[i] < 0) return i;
+  return TOTAL;
+}
+function maxReachable(){ return Math.min(firstUnanswered(), TOTAL - 1); }
+function currentElapsed(){
+  return submitted ? elapsedSec
+    : baseElapsed + (startedAt ? Math.floor((Date.now() - startedAt) / 1000) : 0);
+}
+function saveProgress(){
+  if (!studentName) return;
+  try {
+    localStorage.setItem(SAVE_KEY, JSON.stringify({
+      name: studentName, answers: answers, flagged: flagged, current: current,
+      autoNext: autoNext, elapsed: currentElapsed(), submitted: submitted,
+      submittedAt: submittedAt, savedAt: Date.now()
+    }));
+    var t = new Date();
+    function pad(x){ return (x < 10 ? "0" : "") + x; }
+    $("saveState").textContent = "اتحفظ " + pad(t.getHours()) + ":" + pad(t.getMinutes()) + ":" + pad(t.getSeconds());
+  } catch (e) {
+    $("saveState").textContent = "الحفظ مش متاح في المتصفح ده";
+  }
+}
+function loadSaved(){
+  try {
+    var raw = localStorage.getItem(SAVE_KEY);
+    if (!raw) return null;
+    var d = JSON.parse(raw);
+    if (!d || !d.name || !Array.isArray(d.answers) || d.answers.length !== TOTAL) return null;
+    return d;
+  } catch (e) { return null; }
+}
+function clearSaved(){
+  try { localStorage.removeItem(SAVE_KEY); } catch (e) {}
+}
+function applySaved(d){
+  studentName = d.name;
+  answers = d.answers.slice();
+  flagged = d.flagged || {};
+  autoNext = d.autoNext !== false;
+  baseElapsed = d.elapsed || 0;
+  elapsedSec = baseElapsed;
+  submitted = !!d.submitted;
+  submittedAt = d.submittedAt || 0;
+  current = Math.max(0, Math.min(maxReachable(), d.current || 0));
+  var sw = $("autoSwitch");
+  sw.classList.toggle("on", autoNext);
+  sw.setAttribute("aria-checked", autoNext);
+}
+function refreshResumeCard(){
+  var d = loadSaved(), card = $("resumeCard");
+  if (!d){ card.hidden = true; return; }
+  var done = d.answers.filter(function(a){ return a >= 0; }).length;
+  card.hidden = false;
+  if (d.submitted){
+    var ok = 0;
+    QUESTIONS.forEach(function(q, idx){ if (d.answers[idx] === q.a) ok++; });
+    $("resumeTitle").textContent = "نتيجة محفوظة باسم " + d.name;
+    $("resumeText").textContent = "خلصت الامتحان وجبت " + arNum(ok) + " من " + arNum(TOTAL)
+      + " (" + arNum(Math.round(ok / TOTAL * 100)) + "٪). تقدر تراجع النتيجة والغلطات، أو تبدأ امتحان جديد.";
+    $("resumeBtn").textContent = "عرض النتيجة";
+    $("discardBtn").textContent = "امتحان جديد";
+  } else {
+    $("resumeTitle").textContent = "أهلًا بيك تاني يا " + d.name;
+    $("resumeText").textContent = "تقدمك محفوظ: جاوبت على " + arNum(done) + " من " + arNum(TOTAL)
+      + " سؤال، ووقفت عند السؤال " + arNum(Math.min((d.current || 0) + 1, done + 1, TOTAL)) + ". كمّل من نفس المكان بالظبط.";
+    $("resumeBtn").textContent = "أكمل من حيث وقفت";
+    $("discardBtn").textContent = "ابدأ من جديد";
+  }
+}
 
 function $(id){ return document.getElementById(id); }
 function arNum(n){
@@ -478,20 +646,32 @@ function startExam(fromIdx){
   $("startScreen").hidden = true;
   $("resultScreen").hidden = true;
   $("examScreen").hidden = false;
-  startedAt = Date.now(); elapsedSec = 0; submitted = false;
-  $("timer").textContent = "00:00";
+  submitted = false;
+  $("nameChipText").textContent = studentName;
+  startedAt = Date.now(); tickCount = 0;
+  elapsedSec = baseElapsed;
+  $("timer").textContent = fmtTime(elapsedSec);
   if (timerId) clearInterval(timerId);
   timerId = setInterval(function(){
-    elapsedSec = Math.floor((Date.now() - startedAt) / 1000);
+    elapsedSec = currentElapsed();
     $("timer").textContent = fmtTime(elapsedSec);
+    if (++tickCount % 20 === 0) saveProgress();
   }, 500);
-  goTo(fromIdx || 0);
+  goTo(typeof fromIdx === "number" ? fromIdx : current);
+  saveProgress();
   window.scrollTo(0, 0);
+}
+function resetAttempt(keepName){
+  answers = []; flagged = {}; current = 0;
+  for (var i = 0; i < TOTAL; i++) answers.push(-1);
+  baseElapsed = 0; elapsedSec = 0; submitted = false; submittedAt = 0;
+  if (!keepName) studentName = "";
 }
 
 function goTo(idx){
-  current = Math.max(0, Math.min(TOTAL - 1, idx));
+  current = Math.max(0, Math.min(maxReachable(), idx));
   renderQuestion();
+  if (studentName && !submitted) saveProgress();
 }
 
 function renderQuestion(){
@@ -520,18 +700,30 @@ function renderQuestion(){
   $("flagBtn").lastChild.textContent = isFlagged ? " معلّم للمراجعة" : " علّم للمراجعة";
 
   $("prevBtn").disabled = current === 0;
+  var answeredHere = answers[current] >= 0;
   $("nextBtn").textContent = current === TOTAL - 1 ? "إرسال الامتحان" : "التالي";
+  $("nextBtn").disabled = !answeredHere;
+  var hint = $("qHint");
+  hint.classList.toggle("ok", answeredHere);
+  hint.textContent = answeredHere
+    ? (current === TOTAL - 1
+        ? "جاوبت على آخر سؤال. راجع أي إجابة من قائمة الأسئلة، وبعدين اضغط إرسال الامتحان."
+        : "تمام، إجابتك اتحفظت. تقدر تكمل للسؤال اللي بعده أو ترجع تعدّل أي إجابة فاتت.")
+    : "لازم تختار إجابة للسؤال ده الأول، مينفعش تعدّيه من غير إجابة.";
   updateProgress();
   updatePalette();
 }
 
 function selectOption(ci){
+  var wasUnanswered = answers[current] < 0;
+  var at = current;
   answers[current] = ci;
   renderQuestion();
-  if (autoNext && current < TOTAL - 1){
+  saveProgress();
+  if (autoNext && wasUnanswered && at < TOTAL - 1){
     setTimeout(function(){
-      if (!submitted && answers[current] === ci) goTo(current + 1);
-    }, 280);
+      if (!submitted && current === at && answers[at] === ci) goTo(at + 1);
+    }, 320);
   }
 }
 
@@ -547,17 +739,22 @@ function updateProgress(){
   $("answeredChip").textContent = "اتجاوب " + arNum(done) + " من " + arNum(TOTAL);
   $("progressText").textContent = done === 0 ? "لسه مفيش إجابات"
     : done === TOTAL ? "جاوبت على كل الأسئلة، جاهز للإرسال"
-    : "فاضل " + arNum(TOTAL - done) + " سؤال";
+    : "فاضل " + arNum(TOTAL - done) + " سؤال — أكملت " + arNum(Math.round(done / TOTAL * 100)) + "٪";
   var fc = Object.keys(flagged).length;
   $("flagText").textContent = fc ? "معلّم للمراجعة: " + arNum(fc) : "";
 }
 
 function updatePalette(){
+  var reach = maxReachable();
   $("paletteBody").querySelectorAll(".pal-btn").forEach(function(btn){
     var idx = parseInt(btn.getAttribute("data-idx"), 10);
+    var locked = idx > reach;
     btn.classList.toggle("answered", answers[idx] >= 0);
     btn.classList.toggle("flagged", !!flagged[idx]);
     btn.classList.toggle("current", idx === current);
+    btn.classList.toggle("locked", locked);
+    btn.disabled = locked;
+    btn.title = locked ? "مقفول: جاوب على الأسئلة اللي قبله الأول" : "";
   });
 }
 
@@ -565,19 +762,28 @@ function updatePalette(){
 function trySubmit(){
   var done = answeredCount(), missing = TOTAL - done;
   if (missing > 0){
-    $("modalText").textContent = "في " + arNum(missing)
-      + " سؤال لسه من غير إجابة، وهيتحسبوا غلط لو بعت دلوقتي. تحب ترجع تكملهم ولا تبعت على كده؟";
+    $("modalTitle").textContent = "لسه الامتحان مخلصش";
+    $("modalGoBtn").textContent = "روح لأول سؤال لسه متجاوبش";
+    $("modalText").textContent = "فاضل " + arNum(missing)
+      + " سؤال لسه متجاوبش، ومينفعش تبعت الامتحان قبل ما تجاوب على الـ" + arNum(TOTAL)
+      + " سؤال كلهم. أول سؤال فاضل هو السؤال " + arNum(firstUnanswered() + 1) + ".";
     $("overlay").hidden = false;
   } else {
-    doSubmit();
+    $("modalTitle").textContent = "تأكيد إرسال الامتحان";
+    $("modalText").textContent = "جاوبت على الـ" + arNum(TOTAL)
+      + " سؤال كلهم يا " + studentName + ". بعد الإرسال هتظهر نتيجتك والغلطات ومفتاح الإجابات، ومش هتقدر تعدّل إجاباتك.";
+    $("modalGoBtn").textContent = "إرسال وعرض النتيجة";
+    $("overlay").hidden = false;
   }
 }
 
 function doSubmit(){
   $("overlay").hidden = true;
+  elapsedSec = currentElapsed();
   submitted = true;
+  if (!submittedAt) submittedAt = Date.now();
   if (timerId) clearInterval(timerId);
-  elapsedSec = Math.floor((Date.now() - startedAt) / 1000);
+  saveProgress();
 
   var ok = 0, bad = 0, skip = 0;
   QUESTIONS.forEach(function(q, idx){
@@ -588,9 +794,16 @@ function doSubmit(){
   var pct = Math.round(ok / TOTAL * 100);
 
   $("examScreen").hidden = true;
+  $("startScreen").hidden = true;
   $("resultScreen").hidden = false;
   window.scrollTo(0, 0);
 
+  $("resultName").textContent = studentName;
+  try {
+    $("resultDate").textContent = "نتيجة امتحان قواعد اللغة الإنجليزية — "
+      + new Date(submittedAt || Date.now()).toLocaleDateString("ar-EG",
+          {weekday:"long", day:"numeric", month:"long", year:"numeric"});
+  } catch (e) { $("resultDate").textContent = "نتيجة امتحان قواعد اللغة الإنجليزية"; }
   $("scorePct").textContent = arNum(pct) + "٪";
   $("scoreFrac").textContent = arNum(ok) + " من " + arNum(TOTAL);
   $("gradeText").textContent =
@@ -664,39 +877,119 @@ function reviewItem(idx){
 
 /* ---------- Wire up ---------- */
 buildPalette();
+refreshResumeCard();
+(function(){
+  var d = loadSaved();
+  if (d && !d.submitted) $("studentName").value = d.name;
+  validateName(false);
+})();
 
-$("startBtn").addEventListener("click", function(){ startExam(0); });
+function validateName(showError){
+  var v = $("studentName").value.trim().replace(/\s+/g, " ");
+  var ok = v.length >= 3;
+  $("startBtn").disabled = !ok;
+  if (showError && !ok){
+    $("nameError").hidden = false;
+    $("studentName").classList.add("invalid", "shake");
+    setTimeout(function(){ $("studentName").classList.remove("shake"); }, 500);
+  } else if (ok){
+    $("nameError").hidden = true;
+    $("studentName").classList.remove("invalid");
+  }
+  return ok ? v : "";
+}
+$("studentName").addEventListener("input", function(){ validateName(false); });
+$("entryForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var name = validateName(true);
+  if (!name){ $("studentName").focus(); return; }
+  var d = loadSaved();
+  if (d && !d.submitted && d.name === name){
+    applySaved(d);            /* same student: resume saved progress */
+    startExam(current);
+  } else {
+    clearSaved();             /* new attempt replaces any saved one */
+    resetAttempt(false);
+    studentName = name;
+    startExam(0);
+  }
+});
+$("resumeBtn").addEventListener("click", function(){
+  var d = loadSaved(); if (!d) return;
+  applySaved(d);
+  if (d.submitted){ doSubmit(); }
+  else startExam(current);
+});
+$("discardBtn").addEventListener("click", function(){
+  clearSaved();
+  resetAttempt(false);
+  $("studentName").value = "";
+  validateName(false);
+  refreshResumeCard();
+  $("studentName").focus();
+});
+$("exitBtn").addEventListener("click", function(){
+  elapsedSec = currentElapsed();
+  saveProgress();
+  if (timerId) clearInterval(timerId);
+  baseElapsed = elapsedSec; startedAt = 0;
+  $("examScreen").hidden = true;
+  $("startScreen").hidden = false;
+  $("studentName").value = studentName;
+  validateName(false);
+  refreshResumeCard();
+  window.scrollTo(0, 0);
+});
+window.addEventListener("beforeunload", function(){
+  if (studentName && !$("examScreen").hidden) saveProgress();
+});
+document.addEventListener("visibilitychange", function(){
+  if (document.hidden && studentName && !$("examScreen").hidden) saveProgress();
+});
 $("prevBtn").addEventListener("click", function(){ goTo(current - 1); });
 $("nextBtn").addEventListener("click", function(){
+  if (answers[current] < 0) return;
   if (current === TOTAL - 1) trySubmit(); else goTo(current + 1);
 });
 $("submitBtn").addEventListener("click", trySubmit);
 $("flagBtn").addEventListener("click", function(){
   if (flagged[current]) delete flagged[current]; else flagged[current] = true;
   renderQuestion();
+  saveProgress();
 });
 $("autoSwitch").addEventListener("click", function(){
   autoNext = !autoNext;
   this.classList.toggle("on", autoNext);
   this.setAttribute("aria-checked", autoNext);
+  saveProgress();
 });
 $("paletteToggle").addEventListener("click", function(){
   $("palette").classList.toggle("open");
 });
 $("modalCancelBtn").addEventListener("click", function(){ $("overlay").hidden = true; });
-$("modalSubmitBtn").addEventListener("click", doSubmit);
 $("modalGoBtn").addEventListener("click", function(){
   $("overlay").hidden = true;
-  for (var i = 0; i < TOTAL; i++) if (answers[i] < 0){ goTo(i); break; }
+  var f = firstUnanswered();
+  if (f < TOTAL){
+    $("modalGoBtn").textContent = "روح لأول سؤال لسه متجاوبش";
+    goTo(f);
+  } else {
+    doSubmit();
+  }
 });
 $("overlay").addEventListener("click", function(e){
   if (e.target === this) this.hidden = true;
 });
 $("restartBtn").addEventListener("click", function(){
-  answers = []; flagged = {}; submitted = false;
-  for (var i = 0; i < TOTAL; i++) answers.push(-1);
+  var name = studentName;
+  clearSaved();
+  resetAttempt(false);
+  studentName = name;
   $("resultScreen").hidden = true;
   $("startScreen").hidden = false;
+  $("studentName").value = name;
+  validateName(false);
+  refreshResumeCard();
   window.scrollTo(0, 0);
 });
 $("reviewAllBtn").addEventListener("click", function(){
@@ -713,7 +1006,7 @@ $("reviewAllBtn").addEventListener("click", function(){
 });
 $("copyBtn").addEventListener("click", function(){
   var s = window._lastScore; if (!s) return;
-  var text = "نتيجتي في امتحان قواعد اللغة الإنجليزية: " + s.ok + " من " + TOTAL
+  var text = "نتيجة " + studentName + " في امتحان قواعد اللغة الإنجليزية: " + s.ok + " من " + TOTAL
     + " (" + s.pct + "٪) — صح: " + s.ok + "، غلط: " + s.bad
     + "، من غير إجابة: " + s.skip + "، الوقت: " + fmtTime(elapsedSec);
   var btn = this;
@@ -729,10 +1022,11 @@ $("copyBtn").addEventListener("click", function(){
 });
 document.addEventListener("keydown", function(e){
   if ($("examScreen").hidden || !$("overlay").hidden) return;
+  if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
   var k = e.key.toLowerCase();
   if (k >= "1" && k <= "4") selectOption(parseInt(k, 10) - 1);
   else if (k >= "a" && k <= "d") selectOption(k.charCodeAt(0) - 97);
-  else if (e.key === "ArrowLeft"){ if (current < TOTAL-1) goTo(current+1); }
+  else if (e.key === "ArrowLeft"){ if (answers[current] >= 0 && current < TOTAL-1) goTo(current+1); }
   else if (e.key === "ArrowRight"){ if (current > 0) goTo(current-1); }
 });
 </script>
