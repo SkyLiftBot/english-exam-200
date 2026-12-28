@@ -1,0 +1,1077 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>امتحان إلكتروني — اللغة العربية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#eef3f1; --bg2:#e2ece8; --card:#ffffff; --card2:#f4f8f6;
+    --ink:#10222e; --muted:#5b7180; --line:#d7e2dd;
+    --teal:#0f766e; --teal-dark:#0b5a54; --teal-soft:#e0f2ef;
+    --amber:#b45309; --amber-soft:#fdf0dc;
+    --green:#15803d; --green-soft:#e3f4e7;
+    --red:#b91c1c; --red-soft:#fbe7e7;
+    --shadow:0 10px 30px rgba(16,34,46,.08);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0a141b; --bg2:#0d1b24; --card:#12222e; --card2:#162936;
+      --ink:#e8f1f5; --muted:#93a9b6; --line:#22394a;
+      --teal:#2dd4bf; --teal-dark:#5eead4; --teal-soft:#0f2f2c;
+      --amber:#fbbf24; --amber-soft:#33270e;
+      --green:#4ade80; --green-soft:#12301d;
+      --red:#f87171; --red-soft:#38171a;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; color:var(--ink);
+    font-family:"IBM Plex Sans Arabic","IBM Plex Sans",system-ui,sans-serif;
+    background:
+      radial-gradient(900px 420px at 85% -80px, var(--bg2), transparent 70%),
+      var(--bg);
+    min-height:100vh;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  button{font-family:inherit; cursor:pointer; min-height:44px}
+  .en{font-family:"IBM Plex Sans","IBM Plex Sans Arabic",system-ui,sans-serif}
+  .wrap{max-width:1120px; margin:0 auto; padding:20px 16px 40px}
+  [hidden]{display:none !important}
+
+  /* ---------- Start screen ---------- */
+  .hero{
+    background:linear-gradient(135deg, var(--teal-dark), var(--teal) 60%, #12836f);
+    color:#fff; border-radius:24px; padding:34px 28px 28px; box-shadow:var(--shadow);
+    position:relative; overflow:hidden;
+  }
+  @media (prefers-color-scheme: dark){
+    .hero{background:linear-gradient(135deg,#07332f,#0b5a54 60%,#0f766e)}
+  }
+  .hero::after{
+    content:"ع"; position:absolute; left:18px; bottom:-46px;
+    font-family:"IBM Plex Sans",serif; font-weight:700; font-size:170px;
+    color:rgba(255,255,255,.10); line-height:1; pointer-events:none;
+  }
+  .hero h1{margin:0 0 8px; font-size:clamp(26px,5vw,40px); font-weight:700; line-height:1.25}
+  .hero p{margin:0; font-size:16px; opacity:.92; max-width:560px; line-height:1.8}
+  .hero-stats{display:flex; flex-wrap:wrap; gap:10px; margin-top:20px}
+  .hstat{
+    background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.25);
+    border-radius:999px; padding:7px 16px; font-size:14px; font-weight:600;
+  }
+  .start-row{display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin:22px 0 6px}
+  .btn-primary{
+    background:var(--teal); color:#fff; border:none; border-radius:14px;
+    padding:14px 34px; font-size:18px; font-weight:700; box-shadow:var(--shadow);
+  }
+  @media (prefers-color-scheme: dark){ .btn-primary{color:#06231f} }
+  .btn-primary:hover{background:var(--teal-dark)}
+  .start-note{color:var(--muted); font-size:14px; line-height:1.7}
+
+  /* ---------- Exam ---------- */
+  .exam-head{
+    position:sticky; top:0; z-index:30;
+    background:color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    padding:12px 0 10px; margin:-8px 0 14px;
+  }
+  .head-row{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+  .head-chip{
+    display:inline-flex; align-items:center; gap:7px;
+    background:var(--card); border:1px solid var(--line); border-radius:999px;
+    padding:8px 14px; font-size:14px; font-weight:600; min-height:40px;
+  }
+  .head-chip svg{width:17px;height:17px;flex:0 0 auto}
+  .head-spacer{flex:1}
+  .btn-submit{
+    background:var(--amber); color:#fff; border:none; border-radius:999px;
+    padding:10px 24px; font-size:16px; font-weight:700;
+  }
+  @media (prefers-color-scheme: dark){ .btn-submit{color:#2a1a02} }
+  .btn-ghost{
+    background:var(--card); color:var(--ink); border:1px solid var(--line);
+    border-radius:999px; padding:9px 18px; font-size:15px; font-weight:600;
+    display:inline-flex; align-items:center; gap:8px;
+  }
+  .btn-ghost svg{width:17px;height:17px}
+  .progress-track{height:9px; background:var(--card2); border:1px solid var(--line);
+    border-radius:999px; overflow:hidden; margin-top:12px}
+  .progress-fill{height:100%; width:0%; background:linear-gradient(90deg,var(--teal),#14b8a6);
+    border-radius:999px; transition:width .35s ease}
+  .progress-label{display:flex; justify-content:space-between; color:var(--muted);
+    font-size:13px; font-weight:600; margin-top:7px}
+
+  .exam-grid{display:grid; grid-template-columns:minmax(0,1fr) 302px; gap:16px; align-items:start}
+  @media (max-width:900px){ .exam-grid{grid-template-columns:minmax(0,1fr)} }
+
+  .q-card{
+    background:var(--card); border:1px solid var(--line); border-radius:22px;
+    box-shadow:var(--shadow); padding:26px 24px 22px;
+  }
+  .q-meta{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:16px}
+  .q-badge{
+    background:var(--teal-soft); color:var(--teal-dark); font-weight:700;
+    border-radius:999px; padding:6px 14px; font-size:14px;
+  }
+  .flag-btn{
+    margin-inline-start:auto; background:none; border:1px solid var(--line);
+    border-radius:999px; padding:7px 14px; font-size:14px; font-weight:600;
+    color:var(--muted); display:inline-flex; align-items:center; gap:7px; min-height:40px;
+  }
+  .flag-btn svg{width:16px;height:16px}
+  .flag-btn.on{background:var(--amber-soft); color:var(--amber); border-color:var(--amber)}
+  .q-text{
+    direction:rtl; text-align:right; font-size:clamp(19px,3.4vw,24px);
+    font-weight:600; line-height:1.55; margin:0 0 22px;
+  }
+  .options{display:grid; gap:11px}
+  .opt{
+    display:flex; align-items:center; gap:14px; width:100%;
+    direction:rtl; text-align:right;
+    background:var(--card2); border:2px solid var(--line); border-radius:15px;
+    padding:14px 16px; font-size:17px; color:var(--ink); line-height:1.5;
+    transition:border-color .15s, background .15s;
+  }
+  .opt:hover{border-color:var(--teal)}
+  .opt .letter{
+    flex:0 0 auto; width:36px; height:36px; border-radius:50%;
+    border:2px solid var(--line); background:var(--card);
+    display:flex; align-items:center; justify-content:center;
+    font-weight:700; font-size:15px; color:var(--muted);
+  }
+  .opt.selected{border-color:var(--teal); background:var(--teal-soft)}
+  .opt.selected .letter{background:var(--teal); border-color:var(--teal); color:#fff}
+  @media (prefers-color-scheme: dark){ .opt.selected .letter{color:#06231f} }
+
+  .q-nav{
+    display:flex; gap:11px; margin-top:16px; position:sticky;
+    bottom:calc(10px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    z-index:20;
+  }
+  .btn-nav{
+    flex:1; border-radius:15px; padding:14px 10px; font-size:17px; font-weight:700;
+    border:1px solid var(--line); background:var(--card); color:var(--ink);
+    box-shadow:var(--shadow);
+  }
+  .btn-nav.next{background:var(--teal); border-color:var(--teal); color:#fff}
+  @media (prefers-color-scheme: dark){ .btn-nav.next{color:#06231f} }
+  .btn-nav:disabled{opacity:.45; cursor:default}
+  .auto-row{display:flex; align-items:center; gap:9px; margin-top:14px;
+    color:var(--muted); font-size:14px; font-weight:600}
+  .switch{position:relative; width:50px; height:30px; flex:0 0 auto; padding:0;
+    border-radius:999px; border:1px solid var(--line); background:var(--card2); min-height:30px}
+  .switch::after{content:""; position:absolute; top:3px; inset-inline-start:3px;
+    width:22px; height:22px; border-radius:50%; background:var(--muted);
+    transition:transform .2s, background .2s}
+  .switch.on{background:var(--teal-soft); border-color:var(--teal)}
+  .switch.on::after{transform:translateX(-20px); background:var(--teal)}
+
+  /* Palette */
+  .palette{
+    background:var(--card); border:1px solid var(--line); border-radius:22px;
+    box-shadow:var(--shadow); padding:18px;
+    position:sticky; top:118px; max-height:calc(100vh - 140px); overflow:auto;
+  }
+  @media (max-width:900px){
+    .palette{position:static; max-height:none; display:none}
+    .palette.open{display:block}
+  }
+  .palette h3{margin:0 0 4px; font-size:16px}
+  .palette .legend{display:flex; flex-wrap:wrap; gap:12px; color:var(--muted);
+    font-size:12.5px; font-weight:600; margin-bottom:14px}
+  .legend i{display:inline-block; width:13px; height:13px; border-radius:4px;
+    vertical-align:-2px; margin-inline-end:5px; border:1px solid var(--line)}
+  .legend .l-answered{background:var(--teal); border-color:var(--teal)}
+  .legend .l-flag{background:var(--amber-soft); border-color:var(--amber)}
+  .pal-grid{display:grid; grid-template-columns:repeat(5,1fr); gap:7px}
+  .pal-btn{
+    min-height:40px; border-radius:10px; border:1px solid var(--line);
+    background:var(--card2); color:var(--ink); font-weight:600; font-size:14px; padding:0;
+  }
+  .pal-btn.answered{background:var(--teal); border-color:var(--teal); color:#fff}
+  @media (prefers-color-scheme: dark){ .pal-btn.answered{color:#06231f} }
+  .pal-btn.flagged{box-shadow:inset 0 0 0 2px var(--amber)}
+  .pal-btn.current{outline:3px solid var(--amber); outline-offset:1px}
+  #paletteToggle{display:none}
+  @media (max-width:900px){ #paletteToggle{display:inline-flex} }
+
+  /* ---------- Result ---------- */
+  .score-card{
+    background:var(--card); border:1px solid var(--line); border-radius:24px;
+    box-shadow:var(--shadow); padding:30px 24px; text-align:center;
+  }
+  .score-ring{position:relative; width:190px; height:190px; margin:0 auto}
+  .score-ring svg{transform:rotate(-90deg)}
+  .ring-bg{fill:none; stroke:var(--card2); stroke-width:15}
+  .ring-fg{fill:none; stroke:var(--teal); stroke-width:15; stroke-linecap:round;
+    transition:stroke-dashoffset 1s ease}
+  .score-center{position:absolute; inset:0; display:flex; flex-direction:column;
+    align-items:center; justify-content:center}
+  .score-pct{font-size:46px; font-weight:700; line-height:1}
+  .score-frac{color:var(--muted); font-weight:600; margin-top:6px; font-size:16px}
+  .grade{font-size:24px; font-weight:700; margin:16px 0 4px}
+  .score-sub{color:var(--muted); margin:0; font-size:15px}
+  .stat-row{display:grid; grid-template-columns:repeat(4,1fr); gap:11px; margin-top:22px}
+  @media (max-width:600px){ .stat-row{grid-template-columns:repeat(2,1fr)} }
+  .stat{border-radius:16px; padding:16px 8px; border:1px solid var(--line)}
+  .stat .num{font-size:28px; font-weight:700; line-height:1.1}
+  .stat .lbl{font-size:14px; font-weight:600; color:var(--muted); margin-top:3px}
+  .stat.ok{background:var(--green-soft)} .stat.ok .num{color:var(--green)}
+  .stat.bad{background:var(--red-soft)} .stat.bad .num{color:var(--red)}
+  .stat.skip{background:var(--amber-soft)} .stat.skip .num{color:var(--amber)}
+  .stat.time{background:var(--teal-soft)} .stat.time .num{color:var(--teal-dark); font-size:23px}
+  .result-actions{display:flex; flex-wrap:wrap; gap:11px; justify-content:center; margin-top:24px}
+
+  .panel{
+    background:var(--card); border:1px solid var(--line); border-radius:22px;
+    box-shadow:var(--shadow); padding:24px; margin-top:18px;
+  }
+  .panel h2{margin:0 0 6px; font-size:21px}
+  .panel .panel-sub{color:var(--muted); margin:0 0 18px; font-size:14.5px; line-height:1.7}
+
+  .review-item{border:1px solid var(--line); border-radius:16px; padding:18px;
+    margin-bottom:13px; background:var(--card2)}
+  .review-item:last-child{margin-bottom:0}
+  .review-meta{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:10px}
+  .tag{font-size:13px; font-weight:700; border-radius:999px; padding:4px 12px}
+  .tag.bad{background:var(--red-soft); color:var(--red)}
+  .tag.ok{background:var(--green-soft); color:var(--green)}
+  .tag.skip{background:var(--amber-soft); color:var(--amber)}
+  .review-q{direction:rtl; text-align:right; font-weight:600; font-size:17px;
+    line-height:1.55; margin:0 0 13px}
+  .ans-line{display:flex; gap:10px; align-items:flex-start; border-radius:12px;
+    padding:11px 14px; margin-top:8px; font-size:15.5px; line-height:1.6}
+  .ans-line .who{flex:0 0 auto; font-weight:700; font-size:14px; padding-top:1px}
+  .ans-line .val{direction:rtl; text-align:right; flex:1}
+  .ans-line.expl{background:var(--teal-soft); color:var(--ink)}
+  .ans-line.yours{background:var(--red-soft); color:var(--red)}
+  .ans-line.correct{background:var(--green-soft); color:var(--green)}
+  .all-clear{text-align:center; padding:18px 10px; font-size:17px; font-weight:700; color:var(--green)}
+
+  .key-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(215px,1fr)); gap:8px}
+  .key-item{
+    direction:rtl; text-align:right; display:flex; gap:9px; align-items:baseline;
+    background:var(--card2); border:1px solid var(--line); border-radius:11px;
+    padding:9px 12px; font-size:14.5px; line-height:1.45;
+  }
+  .key-item .kn{font-weight:700; color:var(--muted); flex:0 0 auto}
+  .key-item .kl{font-weight:700; color:var(--teal-dark); flex:0 0 auto}
+  .key-item.wrong{border-color:var(--red); background:var(--red-soft)}
+  .key-item.wrong .kl{color:var(--red)}
+
+  /* Modal */
+  .overlay{
+    position:fixed; inset:0; z-index:60; background:rgba(6,18,24,.55);
+    display:flex; align-items:center; justify-content:center; padding:18px;
+  }
+  .modal{
+    background:var(--card); color:var(--ink); border-radius:22px; max-width:440px;
+    width:100%; padding:28px 24px; box-shadow:var(--shadow); text-align:center;
+  }
+  .modal h3{margin:0 0 10px; font-size:21px}
+  .modal p{color:var(--muted); line-height:1.8; margin:0 0 22px; font-size:15.5px}
+  .modal .m-actions{display:grid; gap:10px}
+  .modal .btn-primary{width:100%; padding:13px}
+  .modal .btn-ghost{justify-content:center; width:100%}
+
+  /* ---------- Professional entry / saved progress ---------- */
+  .start-grid{display:grid; grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);
+    gap:16px; align-items:stretch}
+  @media (max-width:860px){
+    .start-grid{grid-template-columns:minmax(0,1fr)}
+    .entry-card{order:-1}
+  }
+  @media (max-width:600px){
+    .head-chip{padding:6px 11px; font-size:13px; min-height:36px}
+    .btn-ghost{padding:7px 14px; font-size:14px}
+    .btn-submit{padding:8px 18px; font-size:15px}
+    #nameChip{max-width:42vw}
+    #nameChipText{overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  }
+  .rules{list-style:none; margin:22px 0 0; padding:18px 0 0;
+    border-top:1px solid rgba(255,255,255,.28); display:grid; gap:11px;
+    font-size:15px; line-height:1.65; position:relative; z-index:1}
+  .rules li{display:flex; gap:10px; align-items:flex-start}
+  .rules .tick{flex:0 0 auto; width:22px; height:22px; border-radius:50%;
+    background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.35);
+    display:flex; align-items:center; justify-content:center; margin-top:2px}
+  .rules .tick svg{width:13px; height:13px}
+  .entry-card{background:var(--card); border:1px solid var(--line); border-radius:24px;
+    box-shadow:var(--shadow); padding:28px 24px; display:flex; flex-direction:column}
+  .entry-card h2{margin:0 0 6px; font-size:22px}
+  .entry-card .sub{color:var(--muted); margin:0 0 20px; line-height:1.75; font-size:14.5px}
+  .field-label{display:block; font-weight:700; font-size:15px; margin-bottom:9px}
+  .name-input{width:100%; font-family:inherit; font-size:18px; font-weight:600;
+    color:var(--ink); background:var(--card2); border:2px solid var(--line);
+    border-radius:14px; padding:15px 16px; outline:none; transition:border-color .15s}
+  .name-input:focus{border-color:var(--teal)}
+  .name-input.invalid{border-color:var(--red)}
+  .field-error{color:var(--red); font-size:14px; font-weight:600; margin:9px 2px 0; line-height:1.6}
+  .entry-card .btn-primary{width:100%; margin-top:18px; padding:16px}
+  .entry-card .btn-primary:disabled{opacity:.45; cursor:not-allowed}
+  .save-note{display:flex; gap:9px; align-items:flex-start; color:var(--muted);
+    font-size:13.5px; line-height:1.7; margin-top:16px}
+  .save-note svg{width:18px; height:18px; flex:0 0 auto; color:var(--teal); margin-top:2px}
+  .resume-card{background:var(--amber-soft); border:1px solid var(--amber);
+    border-radius:20px; padding:20px 22px; margin-bottom:16px;
+    display:flex; flex-wrap:wrap; gap:14px; align-items:center}
+  .resume-card .rc-text{flex:1; min-width:220px}
+  .resume-card h2{margin:0 0 5px; font-size:19px}
+  .resume-card p{margin:0; color:var(--muted); line-height:1.75; font-size:14.5px}
+  .resume-card .rc-actions{display:flex; flex-wrap:wrap; gap:10px}
+  .btn-danger-ghost{background:transparent; color:var(--red); border:1px solid var(--red);
+    border-radius:999px; padding:9px 18px; font-size:15px; font-weight:600}
+  .saved-chip{color:var(--green)}
+  .saved-dot{width:9px; height:9px; border-radius:50%; background:var(--green); flex:0 0 auto}
+  .q-hint{border-radius:13px; padding:12px 15px; margin-top:14px; font-size:14.5px;
+    font-weight:600; line-height:1.65; background:var(--amber-soft); color:var(--amber)}
+  .q-hint.ok{background:var(--green-soft); color:var(--green)}
+  .pal-btn.locked{opacity:.38; cursor:not-allowed}
+  .legend .l-locked{background:var(--card2)}
+  .result-name{font-size:clamp(24px,4.5vw,34px); font-weight:700; margin:0 0 4px; line-height:1.35}
+  .result-date{color:var(--muted); font-weight:600; margin:0 0 20px; font-size:14.5px}
+  @keyframes shake{10%,90%{transform:translateX(-1px)}20%,80%{transform:translateX(2px)}
+    30%,50%,70%{transform:translateX(-4px)}40%,60%{transform:translateX(4px)}}
+  .shake{animation:shake .45s ease}
+  @media (prefers-reduced-motion: reduce){ .shake{animation:none} }
+
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important; scroll-behavior:auto !important}
+  }
+  @media print{
+    .exam-head,.q-nav,.result-actions,#paletteToggle{display:none !important}
+    body{background:#fff}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ===== Start ===== -->
+  <section id="startScreen">
+    <div class="resume-card" id="resumeCard" hidden>
+      <div class="rc-text">
+        <h2 id="resumeTitle">عندك امتحان لسه مخلصش</h2>
+        <p id="resumeText"></p>
+      </div>
+      <div class="rc-actions">
+        <button class="btn-primary" id="resumeBtn" type="button" style="padding:12px 26px;font-size:16px">أكمل من حيث وقفت</button>
+        <button class="btn-danger-ghost" id="discardBtn" type="button">ابدأ من جديد</button>
+      </div>
+    </div>
+
+    <div class="start-grid">
+      <div class="hero">
+        <h1>امتحان اللغة العربية</h1>
+        <p>امتحان كامل من ٢٥٠ سؤال اختيار من متعدد. بعد الإرسال هتظهر نتيجتك والأسئلة الغلط بالإجابة الصحيحة، ومفتاح الإجابات كامل في الآخر.</p>
+        <div class="hero-stats">
+          <span class="hstat">٢٥٠ سؤال</span>
+          <span class="hstat">اختيار من متعدد</span>
+          <span class="hstat">من غير حد للوقت</span>
+        </div>
+        <ul class="rules">
+          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6"/></svg></span><span>اكتب اسمك الأول، وبعدين ادخل الامتحان.</span></li>
+          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6"/></svg></span><span>مينفعش تعدّي أي سؤال من غير ما تجاوب عليه، والأسئلة اللي قدام بتفضل مقفولة لحد ما توصلها بالترتيب.</span></li>
+          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6"/></svg></span><span>تقدر ترجع للأسئلة اللي جاوبتها وتعدّل إجابتك في أي وقت قبل الإرسال.</span></li>
+          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6"/></svg></span><span>تقدمك بيتحفظ تلقائيًا مع كل إجابة، فلو قفلت الصفحة ورجعت هتكمل من نفس المكان.</span></li>
+        </ul>
+      </div>
+
+      <form class="entry-card" id="entryForm" novalidate>
+        <h2>دخول الامتحان</h2>
+        <p class="sub">الاسم هيظهر في الامتحان وعلى النتيجة النهائية.</p>
+        <label class="field-label" for="studentName">الاسم بالكامل</label>
+        <input class="name-input" id="studentName" type="text" autocomplete="name"
+               placeholder="اكتب اسمك هنا" maxlength="80" />
+        <p class="field-error" id="nameError" hidden>اكتب اسمك الأول عشان تدخل الامتحان.</p>
+        <button class="btn-primary" id="startBtn" type="submit" disabled>دخول الامتحان</button>
+        <div class="save-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>
+          <span>الحفظ بيتم على الجهاز والمتصفح ده. لو بدأت امتحان جديد، التقدم المحفوظ القديم هيتمسح.</span>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== Exam ===== -->
+  <section id="examScreen" hidden>
+    <div class="exam-head">
+      <div class="head-row">
+        <span class="head-chip" id="nameChip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
+          <span id="nameChipText"></span>
+        </span>
+        <span class="head-chip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <span id="timer" dir="ltr">00:00</span>
+        </span>
+        <span class="head-chip" id="answeredChip">اتجاوب ٠ من ٢٥٠</span>
+        <button class="btn-ghost" id="paletteToggle" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          كل الأسئلة
+        </button>
+        <span class="head-chip saved-chip"><span class="saved-dot"></span><span id="saveState">التقدم بيتحفظ تلقائيًا</span></span>
+        <span class="head-spacer"></span>
+        <button class="btn-ghost" id="exitBtn" type="button">حفظ وخروج</button>
+        <button class="btn-submit" id="submitBtn" type="button">إرسال الامتحان</button>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="progress-label">
+        <span id="progressText">لسه مفيش إجابات</span>
+        <span id="flagText"></span>
+      </div>
+    </div>
+
+    <div class="exam-grid">
+      <div>
+        <div class="q-card">
+          <div class="q-meta">
+            <span class="q-badge" id="qBadge">السؤال ١ من ٢٥٠</span>
+            <button class="flag-btn" id="flagBtn" type="button" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/></svg>
+              علّم للمراجعة
+            </button>
+          </div>
+          <p class="q-text" id="qText"></p>
+          <div class="options" id="options"></div>
+          <div class="q-hint" id="qHint" role="status"></div>
+          <div class="auto-row">
+            <button class="switch on" id="autoSwitch" type="button" role="switch" aria-checked="true" aria-label="انتقال تلقائي للسؤال التالي بعد الإجابة"></button>
+            <span>انتقال تلقائي للسؤال التالي بعد ما تجاوب</span>
+          </div>
+        </div>
+        <div class="q-nav">
+          <button class="btn-nav" id="prevBtn" type="button">السابق</button>
+          <button class="btn-nav next" id="nextBtn" type="button">التالي</button>
+        </div>
+      </div>
+
+      <aside class="palette" id="palette" aria-label="قائمة الأسئلة">
+        <h3>كل الأسئلة</h3>
+        <div class="legend">
+          <span><i class="l-answered"></i>اتجاوب</span>
+          <span><i class="l-flag"></i>معلّم للمراجعة</span>
+          <span><i class="l-locked"></i>مقفول لحد ما تجاوب اللي قبله</span>
+        </div>
+        <div id="paletteBody"></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ===== Result ===== -->
+  <section id="resultScreen" hidden>
+    <div class="score-card">
+      <p class="result-name" id="resultName"></p>
+      <p class="result-date" id="resultDate"></p>
+      <div class="score-ring">
+        <svg width="190" height="190" viewBox="0 0 190 190" aria-hidden="true">
+          <circle class="ring-bg" cx="95" cy="95" r="82"></circle>
+          <circle class="ring-fg" id="ringFg" cx="95" cy="95" r="82"></circle>
+        </svg>
+        <div class="score-center">
+          <div class="score-pct" id="scorePct">٠٪</div>
+          <div class="score-frac" id="scoreFrac"></div>
+        </div>
+      </div>
+      <div class="grade" id="gradeText"></div>
+      <p class="score-sub">دي نتيجتك في امتحان اللغة العربية (٢٥٠ سؤال)</p>
+      <div class="stat-row">
+        <div class="stat ok"><div class="num" id="statOk">٠</div><div class="lbl">إجابة صح</div></div>
+        <div class="stat bad"><div class="num" id="statBad">٠</div><div class="lbl">إجابة غلط</div></div>
+        <div class="stat skip"><div class="num" id="statSkip">٠</div><div class="lbl">من غير إجابة</div></div>
+        <div class="stat time"><div class="num" id="statTime" dir="ltr">00:00</div><div class="lbl">الوقت اللي أخدته</div></div>
+      </div>
+      <div class="result-actions">
+        <button class="btn-primary" id="restartBtn" type="button">امتحان جديد</button>
+        <button class="btn-ghost" id="copyBtn" type="button">انسخ النتيجة والغلطات</button>
+        <button class="btn-ghost" id="reviewAllBtn" type="button">راجع كل الأسئلة</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>الأسئلة اللي غلطت فيها</h2>
+      <p class="panel-sub" id="wrongSub"></p>
+      <div id="wrongList"></div>
+    </div>
+
+    <div class="panel" id="reviewAllPanel" hidden>
+      <h2>مراجعة كل الأسئلة</h2>
+      <p class="panel-sub">كل الـ٢٥٠ سؤال بإجابتك والإجابة الصحيحة.</p>
+      <div id="reviewAllList"></div>
+    </div>
+
+    <div class="panel">
+      <h2>مفتاح الإجابات</h2>
+      <p class="panel-sub">الإجابات الصحيحة للـ٢٥٠ سؤال. اللي متعلّم بالأحمر هو اللي غلطت فيه أو سبته من غير إجابة.</p>
+      <div id="answerKey"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== Confirm modal ===== -->
+<div class="overlay" id="overlay" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <h3 id="modalTitle">لسه في أسئلة من غير إجابة</h3>
+    <p id="modalText"></p>
+    <div class="m-actions">
+      <button class="btn-primary" id="modalGoBtn" type="button">روح لأول سؤال لسه متجاوبش</button>
+      <button class="btn-ghost" id="modalCancelBtn" type="button">رجوع للامتحان</button>
+    </div>
+  </div>
+</div>
+
+<script>
+var QUESTIONS = [{"n":1,"q":"ما تعريف الكلام في اصطلاح النحويين؟","c":["الخط والرموز الكتابية فقط","اللفظ الموضوع لمعنى مفرد","اللفظ المفيد فائدة يحسن السكوت عليها من المتكلم بحيث لا ينتظر السامع شيئا آخر منه","ما دل على معنى في غيره"],"a":2,"e":"الكلام اصطلاحا هو اللفظ المفيد فائدة يحسن السكوت عليها."},{"n":2,"q":"ما الكلمة؟","c":["اللفظ الموضوع لمعنى مفرد","حرف يدل على معنى في غيره","اللفظ المفيد فائدة تامة","ما دل على معنى مقترن بزمان"],"a":0,"e":"الكلمة هي اللفظ الموضوع لمعنى مفرد، وتنقسم إلى اسم وفعل وحرف."},{"n":3,"q":"ما تعريف الاسم؟","c":["ما دل على معنى في نفسه مقترنا بزمان","ما دل على معنى في غيره","ما دل على طلب بصيغته","ما دل على معنى في نفسه غير مقترن بزمان"],"a":3,"e":"الاسم ما دل على معنى في نفسه غير مقترن بزمان، مثل محمد وعلم."},{"n":4,"q":"أي مما يأتي يطابق تعريف الفعل؟","c":["ما دل على معنى في نفسه غير مقترن بزمان","ما دل على معنى في نفسه مقترنا بزمان مثل كتب وقرأ","ما قبل الجر والتنوين والنداء","ما دل على معنى في غيره مثل في ومن"],"a":1,"e":"الفعل ما دل على معنى في نفسه مقترنا بزمان."},{"n":5,"q":"ما تعريف الحرف؟","c":["ما دل على معنى في نفسه غير مقترن بزمان","ما دل على معنى في غيره مثل في ومن وهل ولم","ما دل على حدث في الزمن الماضي","ما أسند إليه ما تتم به الفائدة"],"a":1,"e":"الحرف ما دل على معنى في غيره."},{"n":6,"q":"كم علامة يتميز بها الاسم عن الفعل والحرف؟","c":["ثلاث علامات","أربع علامات","ست علامات","خمس علامات"],"a":3,"e":"علامات الاسم خمس: الجر والتنوين والنداء وأل والإسناد إليه."},{"n":7,"q":"ما التنوين؟","c":["نون ساكنة زائدة تلحق آخر الكلمة نطقا لا خطا","نون متحركة أصلية تكتب ولا تنطق","ألف زائدة تلحق آخر الاسم","حرف جر يدخل على الاسم"],"a":0,"e":"التنوين نون ساكنة زائدة تلحق آخر الكلمة نطقا لا خطا."},{"n":8,"q":"ما علامة الفعل المضارع؟","c":["قبوله الجر والتنوين","قبوله تاء الفاعل وتاء التأنيث الساكنة","صلاحيته للوقوع بعد لم، وبدؤه بحرف من حروف أنيت، وقبوله السين وسوف","دلالته على الطلب بصيغته وقبوله نون التوكيد"],"a":2,"e":"من علامات المضارع الوقوع بعد لم وحروف أنيت وقبول السين وسوف."},{"n":9,"q":"كلمتا «أوّه» بمعنى أتوجع و«أف» بمعنى أتضجر تعدان:","c":["فعلين مضارعين","اسمين معربين","اسمي فعل مضارع","حرفين"],"a":2,"e":"إذا دلت الكلمة على معنى المضارع ولم تقبل علامته فهي اسم فعل مضارع."},{"n":10,"q":"ما علامة الفعل الماضي؟","c":["قبوله إحدى التاءين: تاء الفاعل أو تاء التأنيث الساكنة","قبوله السين وسوف","قبوله ياء المخاطبة فقط","وقوعه بعد لم"],"a":0,"e":"علامة الماضي قبوله تاء الفاعل أو تاء التأنيث الساكنة."},{"n":11,"q":"ما علامة فعل الأمر؟","c":["قبوله أل التعريف","قبوله تاء التأنيث الساكنة","وقوعه بعد لم","قبوله الاتصال بنون التوكيد مع دلالته على الطلب بصيغته"],"a":3,"e":"علامة الأمر قبول نون التوكيد مع الدلالة على الطلب بصيغته، نحو اكتبن."},{"n":12,"q":"«صه» بمعنى اسكت و«مه» بمعنى اكفف و«نزال» بمعنى انزل تعد:","c":["أفعال أمر","أسماء فعل أمر","أسماء فعل ماض","حروف طلب"],"a":1,"e":"إذا دلت الكلمة بصيغتها على الطلب ولم تقبل علامة الأمر فهي اسم فعل أمر."},{"n":13,"q":"تاء الفاعل تكون:","c":["ساكنة دائما ولا محل لها من الإعراب","مضمومة للمتكلم ومفتوحة للمخاطب ومكسورة للمخاطبة، وهي ضمير فاعل","مفتوحة دائما والحرف قبلها مفتوح","حرفا يدل على تأنيث الفاعل"],"a":1,"e":"تاء الفاعل متحركة وتكون فاعلا للفعل الماضي، وتختلف حركتها بحسب المتكلم والمخاطب والمخاطبة."},{"n":14,"q":"إذا دخلت «قد» على الفعل المضارع دلت على:","c":["الطلب","الاستفهام","التحقيق والتقريب فقط","التقليل والتكثير"],"a":3,"e":"قد مع الماضي للتحقيق والتقريب، ومع المضارع للتقليل والتكثير."},{"n":15,"q":"أي مما يأتي يصف تاء التأنيث لا تاء الفاعل؟","c":["حرف لا محل له من الإعراب والحرف السابق عليها مفتوح والفعل معها مبني على الفتح","لا يقدر معها ضمير لأنها الفاعل","تأتي مضمومة للمتكلم ومكسورة للمخاطبة","ضمير له محل من الإعراب والفعل معها مبني على السكون"],"a":0,"e":"تاء التأنيث حرف لا محل له، ويقدر الفاعل معها دائما بالضمير هي، والفعل معها مبني على الفتح."},{"n":16,"q":"نون التوكيد بنوعيها الثقيلة والخفيفة تؤكد:","c":["الفعل الماضي","الاسم","الفعل الأمر والفعل المضارع","الحرف"],"a":2,"e":"نون التوكيد تؤكد الأمر والمضارع، وهي إما ثقيلة أو خفيفة ساكنة."},{"n":17,"q":"أي الحروف مما يأتي يشترك في الدخول على الأسماء والأفعال؟","c":["حروف الجر","حروف الجزم والنصب","هل وهمزة الاستفهام وحروف العطف","لم ولما"],"a":2,"e":"الحروف ثلاثة أنواع: مختص بالأسماء، ومختص بالأفعال، ومشترك بينهما كهل والهمزة وحروف العطف."},{"n":18,"q":"ما الإعراب في اللغة واصطلاحا على الترتيب؟","c":["الإظهار والإبانة، وتغيير أواخر الكلمات لاختلاف العوامل الداخلة عليها لفظا أو تقديرا","وضع شيء على شيء، وثبات آخر الكلمة","الإظهار والإبانة، وثبات آخر الكلمة على حالة واحدة","الدوام والاستقرار، وتغيير أواخر الكلمات لاختلاف العوامل الداخلة عليها"],"a":0,"e":"الإعراب لغة الإظهار والإبانة، واصطلاحا تغيير أواخر الكلمات لاختلاف العوامل لفظا أو تقديرا."},{"n":19,"q":"المبنيات من الأسماء ستة، وأي مما يأتي صحيح عن الضمائر؟","c":["الضمائر المنفصلة معربة والمتصلة مبنية","الضمائر معربة إذا كانت على أكثر من حرفين","الضمائر ليست من المبنيات","الضمائر كلها مبنية متصلة كانت أو منفصلة"],"a":3,"e":"الضمائر كلها مبنية ما كان منها على حرف أو حرفين أو أكثر، متصلا أو منفصلا."},{"n":20,"q":"ما المستثنى من أسماء الشرط والاستفهام في البناء؟","c":["ما","أي فهي معربة","متى","من"],"a":1,"e":"أسماء الشرط والاستفهام مبنية ويستثنى منها أي فهي معربة."},{"n":21,"q":"أسماء الإشارة مبنية ما عدا:","c":["هؤلاء وأولئك","هذين وهاتين فهما معربتان وتعاملان معاملة الملحق بالمثنى","ذلك وتلك","هذا وهذه"],"a":1,"e":"يستثنى هذين وهاتين من بناء أسماء الإشارة."},{"n":22,"q":"الأسماء الموصولة مبنية ما عدا اللذين واللتين، وسبب بناء غيرهما أنها:","c":["تقبل التنوين","تختص بالأفعال","تدل على معنى في غيرها","تفتقر إلى جملة الصلة"],"a":3,"e":"اللذان واللتان بصيغتيهما معربتان كالملحق بالمثنى، وبناء غيرهما لافتقارها إلى جملة الصلة."},{"n":23,"q":"الفعل الماضي مبني على الفتح أصلا، فإذا اتصل به ضمير رفع متحرك أو واو الجماعة بني على:","c":["السكون مع ضمير الرفع المتحرك، والضم مع واو الجماعة، وكلاهما عارض","الفتح في الحالتين","الضم مع ضمير الرفع المتحرك، والسكون مع واو الجماعة","الكسر في الحالتين"],"a":0,"e":"الماضي مع تاء الفاعل ونا الفاعلين ونون النسوة يبنى على السكون، ومع واو الجماعة على الضم."},{"n":24,"q":"فعل الأمر عند جمهور النحاة الراجح أنه مبني، وبناؤه يكون على:","c":["الضم دائما","الفتح دائما","ما يجزم به مضارعه","السكون دائما"],"a":2,"e":"يبنى الأمر على ما يجزم به مضارعه: اضرب على السكون، واضربا على حذف النون، واغز على حذف حرف العلة."},{"n":25,"q":"متى يكون الفعل المضارع مبنيا؟","c":["إذا سبقته أداة نصب","إذا سبقته أداة جزم","إذا اتصلت به نون التوكيد اتصالا مباشرا فيبنى على الفتح، أو نون النسوة فيبنى على السكون","إذا بدأ بحرف من حروف أنيت"],"a":2,"e":"المضارع معرب بشرط ألا تتصل به نون التوكيد مباشرة ولا نون النسوة."},{"n":26,"q":"ما الأصل في البناء ولماذا؟","c":["السكون لأنه أخف من الحركة","الكسر لثقله","الضم لأنه أثقل الحركات","الفتح لأنه أخف الحركات"],"a":0,"e":"الأصل في البناء أن يكون على السكون لأنه أخف من الحركة."},{"n":27,"q":"أنواع الإعراب أربعة، وأي توزيع لها صحيح؟","c":["الجر والجزم يشترك فيهما الاسم والفعل","الرفع يختص بالأسماء والجزم بالأسماء","النصب يختص بالأفعال والجر بالأفعال","الرفع والنصب يشترك فيهما الاسم والفعل، والجر يختص بالأسماء، والجزم يختص بالأفعال"],"a":3,"e":"الرفع والنصب مشتركان، والجر للأسماء، والجزم للأفعال وعلامته الأصلية السكون."},{"n":28,"q":"ما العلامات الفرعية التي تنوب عن الضمة وعن الكسرة على الترتيب؟","c":["الياء والفتحة، والواو والألف","الواو والألف وثبوت النون، والياء والفتحة","الألف والياء والكسرة وحذف النون، والياء والفتحة","الواو والألف وثبوت النون، وحذف النون وحذف حرف العلة"],"a":1,"e":"ينوب عن الضمة الواو والألف وثبوت النون، وعن الكسرة الياء والفتحة."},{"n":29,"q":"الأسماء الستة هي أب وأخ وحم وهن وفو وذو، وتعرب بالحروف فترفع وتنصب وتجر على الترتيب بـ:","c":["الألف والياء والواو","الواو والألف والياء","الياء والواو والألف","الضمة والفتحة والكسرة"],"a":1,"e":"ترفع الأسماء الستة بالواو وتنصب بالألف وتجر بالياء نيابة عن الحركات."},{"n":30,"q":"أي شرط مما يأتي من شروط إعراب الأسماء الستة بالحروف؟","c":["أن تكون مثناة أو مجموعة جمع تكسير","أن تكون مضافة إلى ياء المتكلم","أن تكون مصغرة","أن تكون مضافة لغير ياء المتكلم ومفردة وغير مصغرة"],"a":3,"e":"شروطها أربعة: أن تكون مضافة، لغير ياء المتكلم، مفردة، غير مصغرة."},{"n":31,"q":"ما الشرطان الخاصان بـ«ذو» و«فو» في إعرابهما بالحروف؟","c":["ذو بمعنى صاحب، وفو مجردة من الميم","ذو مصغرة، وفو مثناة","ذو مضافة لياء المتكلم، وفو مجموعة","ذو بمعنى الذي، وفو متصلة بالميم"],"a":0,"e":"ذو بمعنى صاحب وإلا كانت اسما موصولا مبنيا، وفو مجردة من الميم وإلا أعربت بالحركات."},{"n":32,"q":"ما تعريف المثنى وإعرابه؟","c":["اسم دل على اثنين دون زيادة، يرفع بالضمة","اسم مبني دل على اثنين، يرفع بالألف دائما","اسم دل على اثنين أو اثنتين بزيادة في آخره صالح للتجريد وعطف مثله عليه، يرفع بالألف وينصب ويجر بالياء","اسم دل على أكثر من اثنين بزيادة واو ونون، يرفع بالواو"],"a":2,"e":"هذا تعريف المثنى وإعرابه، والغرض من التثنية الاختصار."},{"n":33,"q":"أي مما يأتي من الملحق بالمثنى وشرط إلحاقه؟","c":["اثنان واثنتان لأن لهما مفردا من لفظهما","هذان وهاتان لأنهما مثنى حقيقي","كلا وكلتا بشرط إضافتهما إلى الضمير، فإذا أضيفتا إلى الاسم الظاهر أعربتا بحركات مقدرة على الألف","كلا وكلتا بشرط إضافتهما إلى الاسم الظاهر"],"a":2,"e":"الملحق بالمثنى: هذان وهاتان واللذان واللتان واثنان واثنتان وكلا وكلتا وما سمي به على صورة المثنى."},{"n":34,"q":"جمع المذكر السالم يرفع وينصب ويجر على الترتيب بـ:","c":["الواو والياء والياء","الضمة والكسرة والكسرة","الواو والألف والياء","الألف والياء والياء"],"a":0,"e":"جمع المذكر السالم ما دل على أكثر من اثنين بزيادة واو ونون أو ياء ونون على مفرده دون تغيير بنائه."},{"n":35,"q":"أي صفة لا تجمع جمع مذكر سالما لاختلال شرط من شروط الصفة؟","c":["منافق","مؤمن","مسلم","أحمر من باب أفعل فعلاء، وسكران من باب فعلان فعلى، وصبور وجريح مما يستوي فيه المذكر والمؤنث"],"a":3,"e":"يشترط في الصفة أن تكون لمذكر عاقل خالية من تاء التأنيث وليست من أفعل فعلاء ولا فعلان فعلى ولا مما يستوي فيه المذكران والمؤنث."},{"n":36,"q":"أي مما يأتي من الملحق بجمع المذكر السالم؟","c":["كلا وكلتا","أولو وعالمون وعشرون إلى تسعين وذوو وبنون وأرضون وسنون وأهلون","زينبات وهندات","مساجد ومصابيح"],"a":1,"e":"يلحق بجمع المذكر السالم أسماء جموع وجمع تغيرت فيها صورة المفرد وجمع لم تستوف الشروط وما سمي به منه."},{"n":37,"q":"جمع المؤنث السالم يرفع وينصب ويجر على الترتيب بـ:","c":["الضمة والفتحة والكسرة","الضمة والكسرة والكسرة","الواو والياء والياء","الألف والياء والياء"],"a":1,"e":"جمع المؤنث السالم ما دل على أكثر من اثنتين بزيادة ألف وتاء على مفرده، وينصب بالكسرة نيابة عن الفتحة. ويقاس هذا الجمع في خمسة أنواع: ما ختم بالتاء مطلقا، وما ختم بألف التأنيث المقصورة أو الممدودة، وأعلام المؤنث بلا علامة، ومصغر المذكر غير العاقل، ووصف المذكر غير العاقل."},{"n":38,"q":"أي مما يأتي من الملحق بجمع المؤنث السالم؟","c":["عالمون وعشرون","هذان وهاتان","أولو بمعنى أصحاب","أولات بمعنى صاحبات، وما سمي به منه مثل عرفات وبركات"],"a":3,"e":"يلحق بجمع المؤنث السالم أولات وما سمي به من هذا الجمع."},{"n":39,"q":"الممنوع من الصرف يجر بالفتحة نيابة عن الكسرة، ويستثنى من ذلك موضعان يجر فيهما بالكسرة هما:","c":["إذا أضيف أو دخلت عليه الألف واللام","إذا كان مثنى أو جمعا","إذا كان مقصورا أو منقوصا","إذا كان علما أو صفة"],"a":0,"e":"يرفع الممنوع من الصرف بالضمة وينصب بالفتحة ويجر بالفتحة إلا إذا أضيف أو اقترن بأل فيجر بالكسرة."},{"n":40,"q":"ما يمنع من الصرف لعلة واحدة شيئان هما:","c":["الوصف وزيادة الألف والنون","الوصف والعلم","ما ختم بألف التأنيث مطلقا مقصورة أو ممدودة، وصيغ منتهى الجموع","العلمية والتأنيث"],"a":2,"e":"ألف التأنيث وصيغ منتهى الجموع كل منهما علة واحدة تقوم مقام علتين."},{"n":41,"q":"ضابط صيغ منتهى الجموع أنها:","c":["كل جمع مذكر سالم لم يستوف الشروط","كل اسم ختم بألف التأنيث","كل جمع تكسير مفتوح أوله وثالثه ألف زائدة ليست عوضا وبعدها حرفان أو ثلاثة وسطها ساكن، على مفاعل ومفاعيل أو شبههما","كل جمع انتهى بألف وتاء"],"a":2,"e":"أمثلتها مدائن ومساجد ومصابيح وستائر وعصافير."},{"n":42,"q":"الوصف يمنع من الصرف مع علة ثانية في ثلاث حالات هي:","c":["زيادة الألف والنون، ووزن الفعل، والعدل","التركيب المزجي، والعجمة، والتأنيث","العلمية، والتأنيث، والعجمة","ألف التأنيث، ومنتهى الجموع، والعدل"],"a":0,"e":"مثل سكران وأحمر وأفضل ومثنى ورباع وأخر."},{"n":43,"q":"العلم يمنع من الصرف في مواضع منها:","c":["الوصف والعدل فقط","ألف التأنيث ومنتهى الجموع فقط","كونه مثنى أو جمع مؤنث سالما","التركيب المزجي وزيادة الألف والنون والتأنيث والعجمة ووزن الفعل والعدل"],"a":3,"e":"أمثلتها حضرموت وعثمان وفاطمة وزينب وإبراهيم وأحمد وعمر."},{"n":44,"q":"ما الأفعال الخمسة وإعرابها؟","c":["كل فعل مضارع معتل الآخر، يجزم بحذف حرف العلة","كل فعل مضارع اتصلت به ألف الاثنين أو واو الجماعة أو ياء المخاطبة، ترفع بثبوت النون وتنصب وتجزم بحذف النون","كل فعل ماض اتصلت به واو الجماعة، يبنى على الضم","كل فعل أمر اتصلت به ياء المخاطبة، يبنى على حذف النون"],"a":1,"e":"صورها يلعبان وتلعبان ويلعبون وتلعبون وتلعبين. وفي يعفون النون علامة رفع والواو فاعل والفعل معرب، أما يعفوا فالنون ضمير فاعل والواو لام الكلمة والفعل مبني."},{"n":45,"q":"الفعل المضارع المعتل الآخر بأنواعه الثلاثة بالألف والياء والواو يجزم بـ، ويرفع بـ:","c":["حذف النون، وثبوت النون","حذف حرف العلة، وضمة مقدرة","السكون الظاهر، والضمة الظاهرة","حذف حرف العلة، والضمة الظاهرة"],"a":1,"e":"الأنواع الثلاثة تجزم بحذف حرف العلة وترفع بضمة مقدرة."},{"n":46,"q":"نصب المضارع المعتل الآخر يكون:","c":["بحذف حرف العلة في الأنواع الثلاثة","بالفتحة المقدرة في الأنواع الثلاثة","بالفتحة الظاهرة في الأنواع الثلاثة","بالفتحة المقدرة مع الألف، وبالفتحة الظاهرة مع الواو والياء"],"a":3,"e":"لن يحيا بالفتحة المقدرة، وأن نجلو ولن نبقي بالفتحة الظاهرة."},{"n":47,"q":"ما الاسم المقصور وكيف تعرب حركاته؟","c":["اسم معرب آخره ألف لازمة، تقدر عليه الحركات الثلاث للتعذر لأن الألف لا تقبل الحركة مطلقا","اسم معرب آخره همزة قبلها ألف زائدة","اسم مبني آخره ألف، يبنى على السكون","اسم معرب آخره ياء لازمة قبلها كسرة، تقدر عليه الضمة والكسرة للثقل"],"a":0,"e":"مثل فتى وموسى، وإذا كان ممنوعا من الصرف لم ينون وجر بفتحة مقدرة."},{"n":48,"q":"ما الاسم المنقوص وكيف تعرب حركاته؟","c":["اسم معرب آخره همزة قبلها ألف زائدة، تظهر عليه الحركات كلها","اسم مبني آخره ياء مشددة","اسم معرب آخره ياء لازمة غير مشددة قبلها كسرة، تقدر عليه الضمة والكسرة للثقل وتظهر الفتحة لخفتها","اسم معرب آخره ألف لازمة، تقدر عليه الحركات الثلاث للتعذر"],"a":2,"e":"مثل القاضي، وإذا كان نكرة حذفت ياؤه وعوض عنها بتنوين العوض في الرفع والجر فقط."},{"n":49,"q":"ما الاسم الممدود وشروطه؟","c":["اسم آخره ياء لازمة قبلها كسرة","كل كلمة آخرها همزة ولو كانت فعلا أو مبنية مثل شاء وهؤلاء","اسم معرب آخره همزة قبلها ألف زائدة، وأن تأتي الهمزة في آخر الكلمة ويسبقها ألف زائدة ويكون اسما معربا","اسم آخره ألف لازمة تقدر عليه الحركات للتعذر"],"a":2,"e":"لذلك ليست هناءة ودفء وماء وهؤلاء وشاء أسماء ممدودة لاختلال شرط من الشروط."},{"n":50,"q":"أنواع همزة الاسم الممدود أربعة هي:","c":["أصلية، ومنقلبة عن أصل ياء أو واو، وزائدة للتأنيث، وزائدة للجمع","أصلية، وزائدة للتأنيث فقط","منقلبة عن ألف، وزائدة للجمع فقط","أصلية، ومبدلة من تنوين، وزائدة للتأنيث، وزائدة للجمع"],"a":0,"e":"أمثلتها ابتداء وسماء وبناء وخضراء وصحراء وأوفياء وعلماء."},{"n":51,"q":"ما المقصود بالنكرة؟","c":["كل اسم يدل على شيء متعيّن محدد","كل اسم يدل على مكان معيّن","كل اسم يدل على شيء غير معيّن","كل اسم يبدأ بأل"],"a":2,"e":"النكرة تدل على شيء شائع غير محدد، مثل: رجل وقلم."},{"n":52,"q":"ما الأصل في الأسماء من حيث التنكير والتعريف؟","c":["الأصل أنها معرفة كلها","الأصل أنها معرفة بأل فقط","الأصل أنها نكرة، والمعارف تأتي في أنواع محددة","لا أصل لها في ذلك"],"a":2,"e":"الأصل في الأسماء التنكير، والمعارف أنواع محددة."},{"n":53,"q":"أيّ مجموعة تضمّ أنواع المعارف الواردة في الدرس؟","c":["الضمير، والفعل، والحرف، والعلم","العلم، والمبتدأ، والخبر، والفاعل","الضمير، والعلم، واسم الإشارة، والاسم الموصول، والمعرّف بأل، والمعرّف بالإضافة","اسم الإشارة، والنكرة، والمضاف إليه"],"a":2,"e":"المعارف ستة: الضمير والعلم والإشارة والموصول والمعرف بأل والمعرف بالإضافة."},{"n":54,"q":"لماذا سُمّي الضمير ضميرًا؟","c":["لأنه دائمًا مستتر لا يظهر","لأنه يدل على مكان خفي","لأن مدلوله مضمر خفي لا يتحدد إلا بسياق المقال أو الحال","لأنه لا يُعرب أبدًا"],"a":2,"e":"سُمي ضميرًا لأن مدلوله مضمر يتحدد بالسياق."},{"n":55,"q":"ما الضمير المنفصل؟","c":["غير المستقل بنفسه لفظًا وخطًا","الذي لا صورة له في اللفظ","المستقل بنفسه في اللفظ والخط، مثل: هو","الذي يقع دائمًا في محل جر"],"a":2,"e":"المنفصل مستقل بنفسه لفظًا وخطًا."},{"n":56,"q":"ما إعراب «نحن» في: نحن نصدق في القول والفعل؟","c":["ضمير منفصل في محل نصب مفعول به","ضمير متصل في محل جر مضاف إليه","ضمير منفصل مبني على الضم في محل رفع مبتدأ","ضمير مستتر تقديره أنا"],"a":2,"e":"«نحن» ضمير رفع منفصل وقع مبتدأ."},{"n":57,"q":"أيّ مما يأتي من ضمائر النصب المنفصلة للمخاطب؟","c":["أنت وأنتِ وأنتما وأنتم وأنتن","إياي وإيانا","هو وهي وهما وهم وهن","إياك وإياكِ وإياكما وإياكم وإياكنّ"],"a":3,"e":"ضمائر النصب للمخاطب تبدأ بإياك."},{"n":58,"q":"أيّ مما يأتي من ضمائر الرفع المتصلة؟","c":["ياء المتكلم وكاف الخطاب وهاء الغائب","إياي وإياك وإياه","تاء الفاعل وألف الاثنين وواو الجماعة وياء المخاطبة ونون النسوة","أنا وأنت وهو"],"a":2,"e":"هذه هي ضمائر الرفع المتصلة الخمسة."},{"n":59,"q":"ما الضمائر المشتركة بين النصب والجر؟","c":["تاء الفاعل وواو الجماعة ونون النسوة","أنا ونحن وأنت","إياي وإيانا وإياك","ياء المتكلم وكاف الخطاب وهاء الغائب"],"a":3,"e":"ياء المتكلم وكاف الخطاب وهاء الغائب مشتركة بين النصب والجر."},{"n":60,"q":"إذا اتصلت كاف الخطاب بالفعل، كما في: جزاك الله خيرًا، فما محلها؟","c":["في محل رفع فاعل","في محل نصب مفعول به","في محل جر مضاف إليه","لا محل لها من الإعراب"],"a":1,"e":"مع الفعل تكون هذه الضمائر في محل نصب مفعولًا به."},{"n":61,"q":"ما الضمير المتصل المشترك بين الرفع والنصب والجر؟","c":["«نا» الدالة على جماعة المتكلمين","ياء المتكلم","كاف الخطاب","هاء الغائب"],"a":0,"e":"«نا» تأتي في محل رفع ونصب وجر."},{"n":62,"q":"متى يكون الضمير مستترًا وجوبًا؟","c":["إذا جاز حلول الاسم الظاهر محله","إذا لم يجز حلول الاسم الظاهر محله","إذا كان في حال الغياب فقط","إذا كان ضمير نصب منفصلًا"],"a":1,"e":"الوجوب يعني امتناع حلول الظاهر محله."},{"n":63,"q":"متى يكون الضمير مستترًا جوازًا؟","c":["إذا جاز حلول الاسم الظاهر محله، ويكون في حال الغياب","إذا لم يجز حلول الظاهر محله","إذا كان فعل أمر للمفرد","إذا كان المضارع مبدوءًا بالهمزة"],"a":0,"e":"الجواز يكون في حال الغياب، مثل: يقرأ ويكتب."},{"n":64,"q":"ما تعريف العلم؟","c":["ما يدل على شيء شائع غير محدد","ما يُكنّى به عن غائب","ما يدل على معيّن بواسطة جملة بعده","ما يُعيّن ذاتًا معلومة"],"a":3,"e":"العلم يعيّن ذاتًا معلومة."},{"n":65,"q":"ما الكنية؟","c":["ما يشعر بمدح أو ذم","ما كان مركبًا من كلمتين امتزجتا","ما يبدأ بإحدى الكلمتين: أب أو أم، مثل: أبو حنيفة وأم كلثوم","ما يدل على مفرد مذكر"],"a":2,"e":"الكنية تبدأ بأب أو أم."},{"n":66,"q":"أيّ مثال للعلم المركب الإضافي؟","c":["زيد وأسد وتونس","بعلبك وسيبويه وبورسعيد","جاد الحق وجاب الله","عبد الرحمن وعبد القادر"],"a":3,"e":"المركب الإضافي مثل عبد الرحمن."},{"n":67,"q":"ما العلم المركب المزجي؟","c":["ما كان على صورة فعل وفاعل","ما كان في أصله مركبًا من كلمتين ثم امتزجتا فصار لهما حكم الكلمة الواحدة","ما يبدأ بأب أو أم","ما لا يكون مركبًا أصلًا"],"a":1,"e":"المزجي امتزجت كلمتاه فصارتا ككلمة واحدة، مثل بعلبك."},{"n":68,"q":"بمَ يُشار إلى المثنى المذكر في حالتي النصب والجر؟","c":["ذين","ذان","تان","تين"],"a":0,"e":"«ذان» للرفع و«ذين» للنصب والجر."},{"n":69,"q":"كيف يُشار إلى المتوسط؟","c":["بزيادة اللام والكاف معًا","بزيادة الكاف في آخر اسم الإشارة، مثل: ذاك القطار وتلك السيارة","بتجريده من الكاف واللام","بزيادة ما الكافة"],"a":1,"e":"للمتوسط تُزاد الكاف في آخر اسم الإشارة."},{"n":70,"q":"ما حكم أسماء الإشارة من حيث البناء والإعراب؟","c":["مبنية على حركة آخرها ما عدا هذين وهاتين فيعاملان معاملة المثنى","كلها معربة بالحركات","كلها مبنية ما عدا ذا وذي","تعامل كلها معاملة المثنى"],"a":0,"e":"أسماء الإشارة مبنية عدا مثناها فيُعرب إعراب المثنى."},{"n":71,"q":"ما تعريف الاسم الموصول؟","c":["اسم يدل على شيء غير معين","اسم يعيّن ذاتًا معلومة بنفسه","اسم يُشار به إلى مكان بعيد","اسم دلّ على معيّن بواسطة جملة بعده تكون ملازمة له وتزيل إبهامه"],"a":3,"e":"الموصول يحتاج جملة صلة تزيل إبهامه."},{"n":72,"q":"أيّ مما يأتي من الموصولات المختصة لجمع المؤنث؟","c":["الذي والتي","اللذان واللذين","اللائي واللاتي واللواتي","مَن وما"],"a":2,"e":"لجمع المؤنث: اللائي واللاتي واللواتي."},{"n":73,"q":"ما شرط جملة الصلة؟","c":["أن تكون اسمية فقط","أن تخلو من أي ضمير","أن تتقدم على الاسم الموصول","أن تشتمل على ضمير يعود على الاسم الموصول ويربط الجملة به"],"a":3,"e":"لابد في الصلة من عائد يربطها بالموصول، ظاهرًا أو مستترًا أو مقدرًا."},{"n":74,"q":"كيف يُعرب الاسم الموصول؟","c":["دائمًا في محل رفع مبتدأ","بحسب موقعه في الكلام كغيره من الأسماء، مختصًا كان أم عامًا","دائمًا في محل نصب مفعول به","لا محل له من الإعراب أبدًا"],"a":1,"e":"يُعرب الموصول بحسب موقعه في الجملة."},{"n":75,"q":"متى تكون «أل» للعهد الذكري؟","c":["إذا دخلت على اسم نكرة سبق ذكره في الكلام، مثل: قدمت لابني هدية ففرح بالهدية","إذا دلت على معهود في الذهن فقط","إذا أفادت الدلالة على الجنس كله","إذا دخلت على علم مركب"],"a":0,"e":"العهد الذكري لسبق ذكر الاسم نكرة في الكلام."},{"n":76,"q":"ما المعرّف بالإضافة؟","c":["اسم نكرة أضيف إلى نكرة أخرى","اسم نكرة في ذاته اكتسب التعريف بإضافته إلى واحد من أنواع المعارف الخمسة السابقة","اسم معرفة بأل أضيف إلى ضمير","ضمير اتصل باسم نكرة"],"a":1,"e":"يكتسب التعريف من إضافته إلى معرفة."},{"n":77,"q":"ما تعريف الجملة الاسمية؟","c":["كل جملة تبدأ باسم مرفوع يسمى المبتدأ ويتلوه خبر يُسند إليه فيتكون كلام تام الفائدة","كل جملة تبدأ بفعل ماضٍ","كل جملة تبدأ بحرف ناسخ","كل جملة تبدأ باسم منصوب"],"a":0,"e":"تتكون من المبتدأ والخبر وتفيد فائدة تامة."},{"n":78,"q":"أيّ مما يأتي مثال لمبتدأ مصدر مؤول؟","c":["الحق منتصر","الذي يحسن إلى الناس مأجور","أقائم المحمدان؟","«أن تصوموا» في قوله تعالى: ﴿وَأَن تَصُومُوا خَيْرٌ لَّكُمْ﴾ وتقديره: صومكم"],"a":3,"e":"«أن تصوموا» مصدر مؤول في محل رفع مبتدأ."},{"n":79,"q":"ما شرط المبتدأ الوصف؟","c":["أن يسبقه حرف جر","أن يكون مثنى أو جمعًا دائمًا","أن يسبقه استفهام أو نفي، وأن يكون مفردًا والفاعل مثنى أو جمعًا","أن يتأخر عن فاعله وجوبًا"],"a":2,"e":"يشترط سبق الاستفهام أو النفي وإفراد الوصف."},{"n":80,"q":"أيّ مما يأتي من مسوّغات الابتداء بالنكرة؟","c":["أن يكون المبتدأ علمًا","أن يكون الخبر جملة فعلية","أن يكون المبتدأ ضميرًا منفصلًا","أن يتقدم الخبر شبه الجملة على المبتدأ النكرة، مثل: في البيت رجلٌ"],"a":3,"e":"تقدّم شبه الجملة مسوّغ، ومنها الاستفهام والنفي والوصف والإضافة والعموم والتنويع."},{"n":81,"q":"ما تعريف الخبر؟","c":["الاسم المرفوع الذي تبدأ به الجملة","الجزء الذي يتمم مع المبتدأ فائدة","الضمير الذي يربط جملة الخبر بالمبتدأ","شبه الجملة المتقدم على المبتدأ"],"a":1,"e":"الخبر يتمم فائدة الجملة مع المبتدأ."},{"n":82,"q":"ما شرط جملة الخبر؟","c":["أن تشتمل على رابط يربطها بالمبتدأ، وهو الضمير غالبًا","أن تخلو من الضمير","أن تكون فعلية فقط","أن تتقدم على المبتدأ وجوبًا"],"a":0,"e":"لابد من رابط، وقد يكون إعادة المبتدأ بلفظه."},{"n":83,"q":"متى يجب تقديم المبتدأ على الخبر إذا كان الخبر جملة فعلية؟","c":["يجوز تقديم الخبر دائمًا","يجب تقديم المبتدأ، مثل: محمد اجتهد، لئلا تتحول الجملة الاسمية إلى فعلية","يجب تقديم الخبر وجوبًا","يمتنع تقديم المبتدأ"],"a":1,"e":"لو قيل: اجتهد محمد، صارت الجملة فعلية."},{"n":84,"q":"متى يجب تقديم الخبر على المبتدأ؟","c":["إذا كان الخبر شبه جملة والمبتدأ نكرة، مثل: في البيت رجلٌ","إذا تساوى المبتدأ والخبر تعريفًا","إذا كان الخبر جملة فعلية","إذا كان المبتدأ لازم الصدارة"],"a":0,"e":"من مواضع وجوب تقديم الخبر كونه شبه جملة والمبتدأ نكرة."},{"n":85,"q":"أيّ مثال لتعدد الخبر؟","c":["في الكلية طلابها","ما شاعر إلا شوقي","أين محمد؟","شوقي شاعر كاتب ناثر"],"a":3,"e":"يُخبر عن المبتدأ الواحد بعدة أخبار."},{"n":86,"q":"كم عدد كان وأخواتها؟","c":["ستة أفعال","ثمانية أفعال","ثلاثة عشر فعلًا","أربعة أفعال"],"a":2,"e":"هي ثلاثة عشر: كان وأصبح وأضحى وأمسى وظل وبات وصار وليس وزال وبرح وفتئ وانفك ودام."},{"n":87,"q":"ما شرط عمل زال وبرح وفتئ وانفك؟","c":["أن تتقدمها ما المصدرية الظرفية","أن يكون خبرها جملة فعلية مضارعًا","ألا يتقدمها شيء","أن يتقدمها نفي أو نهي"],"a":3,"e":"الأربعة تعمل بشرط تقدم النفي أو النهي."},{"n":88,"q":"ما شرط عمل «دام»؟","c":["أن يتقدمها نفي أو نهي","أن تتقدمها «ما» المصدرية الظرفية، مثل: أعطِ ما دمت قادرًا","أن يكون خبرها مقترنًا بأن","أن تكون بمعنى صار"],"a":1,"e":"دام تعمل بعد ما المصدرية الظرفية."},{"n":89,"q":"ما المقصود بأن سبعة من كان وأخواتها تتصرف تصرفًا تامًا نسبيًا؟","c":["يأتي منها المضارع والأمر واسم الفاعل، ولا يُصاغ منها اسم المفعول","يأتي منها اسم المفعول فقط","لا يأتي منها إلا الماضي","تتصرف كالأفعال التامة بلا قيد"],"a":0,"e":"التمام نسبي لامتناع اسم المفعول منها."},{"n":90,"q":"ما الفرق بين أفعال المقاربة والرجاء والشروع وبين كان وأخواتها في الخبر؟","c":["خبرها مفرد دائمًا","خبرها يجب أن يكون جملة فعلية فعلها مضارع","خبرها شبه جملة فقط","خبرها جملة اسمية فقط"],"a":1,"e":"اشترطوا المضارع للدلالة على قرب وقوع الفعل."},{"n":91,"q":"أيّ مجموعة هي أفعال الرجاء؟","c":["حرى وعسى واخلولق","كاد وكرب وأوشك","طفق وجعل وبدأ","زال وبرح وفتئ"],"a":0,"e":"أفعال الرجاء ثلاثة: حرى وعسى واخلولق."},{"n":92,"q":"ما حكم اقتران خبر كاد وكرب بأنْ؟","c":["يجب اقترانه بأنْ","يمتنع اقترانه بأنْ","يكثر اقترانه بأنْ","يقلّ اقترانه بأنْ، ويجوز اقترانه بها على قلة"],"a":3,"e":"خبر كاد وكرب يقل اقترانه بأن."},{"n":93,"q":"ما حكم اقتران خبر حرى واخلولق بأنْ؟","c":["يقل اقترانه بأنْ","يمتنع اقترانه بأنْ","يجب اقترانه بأنْ","يجوز الأمران بالتساوي"],"a":2,"e":"حرى واخلولق يجب اقتران خبرهما بأن."},{"n":94,"q":"كم عدد إنّ وأخواتها، وما عملها؟","c":["ثلاثة عشر فعلًا ترفع الاسم وتنصب الخبر","ستة أفعال ترفع الاسم وتنصب الخبر","أربعة حروف تجر الاسم","ستة حروف ناسخة تنصب المبتدأ اسمًا لها وترفع الخبر خبرًا لها"],"a":3,"e":"إن وأن ولكن وكأن وليت ولعل: تنصب الاسم وترفع الخبر."},{"n":95,"q":"ما معنى «لكنّ» و«كأنّ»؟","c":["لكنّ للتمني وكأنّ للترجي","لكنّ للاستدراك وكأنّ للتشبيه","لكنّ للتوكيد وكأنّ للاستدراك","لكنّ للترجي وكأنّ للتمني"],"a":1,"e":"لكن للاستدراك وكأن للتشبيه."},{"n":96,"q":"لماذا تُسمى لام الابتداء مع إنّ «اللام المزحلقة»؟","c":["لأنها تتأخر وتدخل على الخبر بعد دخول إنّ، مثل: إن وعد الله لحق","لأنها تكف إنّ عن العمل","لأنها تدخل على الاسم دائمًا","لأنها حرف جر يفيد الملكية"],"a":0,"e":"تزحلقت اللام من المبتدأ إلى الخبر بعد إن."},{"n":97,"q":"ما المقياس الجامع لمواضع وجوب كسر همزة إنّ؟","c":["أن يصح تقديرها مع معموليها بمصدر","أن تكون إنّ في أول الجملة وألا يصح سبك مصدر منها ومن معموليها","أن تقع بعد فعل القول فقط","أن تقع في محل رفع فاعل"],"a":1,"e":"الكسر حيث لا يصح سبك مصدر منها."},{"n":98,"q":"أيّ موضع يجب فيه كسر همزة إنّ؟","c":["إذا وقعت بعد «حيث» لأن حيث تضاف إلى الجمل لا المفردات","إذا وقعت بعد حتى العاطفة أو الجارة","إذا وقعت نائبًا عن الفاعل","إذا وقعت في محل جر"],"a":0,"e":"بعد حيث وإذ تُكسر لإضافتهما إلى الجمل."},{"n":99,"q":"متى يجب فتح همزة إنّ؟","c":["إذا وقعت في ابتداء الكلام","إذا وقعت في جواب القسم","إذا وقعت بعد فعل القول","إذا تحتم تقديرها مع معموليها بمصدر يقع في محل رفع أو نصب أو جر"],"a":3,"e":"الفتح حيث تُسبك مع معموليها بمصدر له محل إعرابي."},{"n":100,"q":"ما إعراب المصدر المؤول من أنَّ ومعموليها بعد «لولا»؟","c":["في محل نصب مفعول به","في محل جر مضاف إليه","في محل رفع مبتدأ وخبره محذوف","لا محل له من الإعراب"],"a":2,"e":"بعد لولا يكون المصدر المؤول مبتدأ خبره محذوف."},{"n":101,"q":"ما تعريف الجملة الفعلية كما ورد في المحاضرة؟","c":["كل جملة تبدأ بفعل","كل جملة تبدأ باسم مرفوع","كل جملة فيها مفعول به","كل جملة خبرها جملة"],"a":0,"e":"الجملة الفعلية هي كل جملة تبدأ بفعل."},{"n":102,"q":"ما تعريف الفاعل؟","c":["اسم منصوب وقع عليه فعل الفاعل","اسم مجرور بحرف جر زائد دائمًا","اسم مرفوع بفعله المذكور قبله، وهو الذي فعل الفعل أو قام به","مصدر منصوب مؤكد لعامله"],"a":2,"e":"الفاعل اسم تقدمه فعل تام أو شبهه وأُسند إليه، وهو الذي فعل الفعل أو قام به."},{"n":103,"q":"إلى كم قسم ينقسم الفاعل، وما هي؟","c":["قسمان: ظاهر ومستتر فقط","ثلاثة: ظاهر ومضمر ومؤول","أربعة: ظاهر ومضمر ومؤول ومجرور","ثلاثة: مفرد ومثنى وجمع"],"a":1,"e":"أقسام الفاعل ثلاثة: ظاهر ومضمر ومؤول."},{"n":104,"q":"في قولنا: «يسرني أن تجتهد» ما نوع الفاعل؟","c":["فاعل ظاهر","ضمير مستتر تقديره هو","نائب فاعل","فاعل مؤول من حرف مصدري وفعله، أي: يسرني اجتهادك"],"a":3,"e":"«أن تجتهد» مصدر مؤول في محل رفع فاعل."},{"n":105,"q":"ما حكم الفاعل من حيث الإعراب، وما الاستثناء الوارد؟","c":["منصوب دائمًا","مجرور دائمًا بحرف جر أصلي","مرفوع، ويجوز أن يكون مجرورًا لفظًا بحرف جر زائد مرفوعًا محلًّا","مبني على الفتح دائمًا"],"a":2,"e":"الأصل رفع الفاعل، وقد يُجر لفظًا بالحرف الزائد ويبقى مرفوعًا محلًّا."},{"n":106,"q":"لماذا لا يُعد «محمد» فاعلًا في قولنا: «محمد قام»؟","c":["لأن الفاعل يجب أن يتأخر عن الفعل، فمحمد هنا مبتدأ","لأنه اسم علم","لأن الفعل ماضٍ","لأنه لم يتصل به ضمير"],"a":0,"e":"الأصل أن يلي الفاعلُ الفعلَ لأنه كالجزء منه، فإذا تقدم كان مبتدأ."},{"n":107,"q":"متى يجب تأنيث الفعل مع الفاعل؟","c":["إذا كان الفاعل جمع تكسير فقط","إذا فُصل بين الفعل وفاعله بإلا","إذا كان الفاعل مذكرًا مثنى","إذا كان الفاعل اسمًا ظاهرًا حقيقي التأنيث متصلًا بفعله، أو ضميرًا مستترًا يعود إلى مؤنث حقيقي أو مجازي"],"a":3,"e":"مثالاه: قامت فاطمة، وفاطمة نجحت والشمس طلعت."},{"n":108,"q":"في قولنا: «ما نجح إلا فاطمة» ما حكم تأنيث الفعل؟","c":["يجب التأنيث","يمتنع التأنيث لأن الفعل فُصل عن فاعله بإلا","يجوز التأنيث والتذكير على السواء","يجب التذكير لأن فاطمة جمع"],"a":1,"e":"من مواضع امتناع التأنيث الفصل بين الفعل والفاعل بإلا."},{"n":109,"q":"في أي مثال يجوز تأنيث الفعل وتذكيره مع الفاعل؟","c":["قام الرجال وقامت الرجال؛ لأن الفاعل جمع تكسير","قامت فاطمة فقط","ما نجح إلا فاطمة","فاز المجدون فقط"],"a":0,"e":"يجوز الوجهان مع جمع التكسير، والأحسن التذكير مع المذكر والتأنيث مع المؤنث."},{"n":110,"q":"ما تعريف نائب الفاعل؟","c":["الاسم المنصوب بعد واو المعية","المصدر القلبي المبين لسبب الفعل","المسند إليه الفعل المبني للمجهول","الاسم المرفوع بعد فعل تام معلوم"],"a":2,"e":"نائب الفاعل هو المسند إليه الفعل المبني للمجهول، نحو: ضُرب عليّ."},{"n":111,"q":"كيف يُبنى الفعل الماضي الثلاثي الصحيح العين للمجهول، مثل «كتب»؟","c":["يُفتح أوله ويُضم ما قبل آخره","يُضم أوله ويُكسر ما قبل آخره: كُتِب","يُضم أوله ويُفتح ما قبل آخره","يبقى على صورته"],"a":1,"e":"في الماضي الثلاثي أو الرباعي: ضم الأول وكسر ما قبل الآخر."},{"n":112,"q":"كيف يُبنى الماضي المبدوء بهمزة وصل خماسيًّا أو سداسيًّا للمجهول؟","c":["يُكسر أوله فقط","يُفتح ثالثه ويُضم ما قبل آخره","يُضم ثانيه فقط دون أوله","يُضم ثالثه مع أوله، مثل: انطلق: اُنطُلِق، واستخرج: اُستُخرِج"],"a":3,"e":"في الخماسي والسداسي المبدوء بهمزة وصل يُضم الثالث مع الأول."},{"n":113,"q":"ما الأكثر في بناء الماضي معتل العين مثل «قال وباع» للمجهول؟","c":["ضم فائه دائمًا: قُول وبُوع فقط","فتح فائه: قَيل وبَيع","كسر فائه: قِيل وبِيع","حذف عينه"],"a":2,"e":"الأكثر كسر الفاء، وقد تُضم فيقلب حرف العلة واوًا: قُول وبُوع."},{"n":114,"q":"كيف يُبنى الفعل المضارع للمجهول؟","c":["يُضم أوله ويُفتح ما قبل آخره، مثل: يُكتَب ويُكرَم","يُكسر أوله ويُضم ما قبل آخره","يُفتح أوله ويُكسر ما قبل آخره","يُضم أوله ويُكسر ما قبل آخره"],"a":0,"e":"قاعدة المضارع المبني للمجهول: ضم الأول وفتح ما قبل الآخر."},{"n":115,"q":"ما الأشياء الأربعة التي تنوب عن الفاعل عند حذفه؟","c":["المفعول به، والحال، والتمييز، والنعت","المصدر، والمفعول معه، والمفعول لأجله، والبدل","الظرف، والعطف، والتوكيد، والاستثناء","المفعول به، والمصدر، والظرف، والجار والمجرور"],"a":3,"e":"ينوب عن الفاعل واحد من أربعة: المفعول به والمصدر والظرف والجار والمجرور."},{"n":116,"q":"إذا كان للفعل مفعولان أو ثلاثة وبُني للمجهول، فماذا يحدث؟","c":["تُرفع المفاعيل كلها","يُقام المفعول الأول مقام الفاعل ويرتفع نائبًا عنه، ويبقى ما سواه مفعولًا به منصوبًا","تُحذف المفاعيل كلها","يُقام المفعول الأخير فقط ويُحذف الأول"],"a":1,"e":"مثاله: ظُن الخبرُ صادقًا، فالخبر نائب فاعل وصادقًا مفعول به ثانٍ."},{"n":117,"q":"متى يصلح المصدر أن يكون نائب فاعل، وما مثال ما لا يصلح؟","c":["إذا كان متصرفًا مختصًّا ولم يوجد المفعول به؛ ولا تصلح «سبحان ومعاذ» لأنهما ملازمان للنصب","إذا كان ملازمًا للنصب دائمًا","إذا وُجد المفعول به حتمًا","إذا كان غير مختص"],"a":0,"e":"نحو: اُجتُهد اجتهادٌ كبير، ولا يصلح الملازم للنصب كنائب فاعل."},{"n":118,"q":"ما شرط نيابة الظرف عن الفاعل، وما مثاله؟","c":["أن يكون غير متصرف مثل قط وعوض","أن يوجد المفعول به دائمًا","أن يكون متصرفًا مختصًّا وألا يوجد المفعول به، نحو: صِيم يومٌ واحد","أن يكون مجرورًا بحرف جر"],"a":2,"e":"الظرف المتصرف المختص ينوب، وغير المتصرف نحو قط وعوض لا ينوب."},{"n":119,"q":"ما تعريف المفعول به؟","c":["المصدر المنصوب المؤكد لعامله","ما وقع عليه فعل الفاعل ولم تتغير لأجله صورة الفعل","اسم فضلة وقع بعد واو بمعنى مع","مصدر قلبي يبين سبب حدوث الفعل"],"a":1,"e":"المفعول به ما وقع عليه فعل الفاعل، نحو: فهم محمد الدرس."},{"n":120,"q":"ما العوامل الأربعة التي تنصب المفعول به؟","c":["الفعل اللازم والحال والتمييز والنعت","حروف الجر والجزم والنصب والعطف","المبتدأ والخبر وكان وإن","الفعل المتعدي ووصفه ومصدره واسم فعله"],"a":3,"e":"ينصب المفعول به واحد من أربعة: الفعل المتعدي ووصفه ومصدره واسم فعله."},{"n":121,"q":"في قوله تعالى: ﴿إياك نعبد﴾ ما صورة المفعول به «إياك»؟","c":["اسم إشارة مبني في محل نصب","اسم موصول في محل نصب","ضمير منفصل مبني في محل نصب مفعول به","مصدر مؤول في محل نصب"],"a":2,"e":"قد يكون المفعول به ضميرًا متصلًا أو منفصلًا أو اسم إشارة أو اسمًا موصولًا."},{"n":122,"q":"أي حالة يمتنع فيها حذف المفعول به؟","c":["إذا كان محصورًا، نحو: ما ضربت إلا عليًّا","إذا كان اسمًا ظاهرًا","إذا تقدم على الفاعل","إذا كان ضميرًا متصلًا"],"a":0,"e":"يمتنع حذف المفعول به إذا كان نائب فاعل أو متعجبًا منه أو جوابًا عن سؤال معين أو محصورًا."},{"n":123,"q":"متى يجب تقديم الفاعل على المفعول به خوفًا من اللبس؟","c":["إذا كان المفعول به اسم استفهام","إذا اتصل بالفاعل ضمير يعود على المفعول","إذا كان المفعول به كم الخبرية","إذا خيف الالتباس وعدم القرينة فلا يُعلم الفاعل من المفعول، نحو: أكرم عيسى موسى"],"a":3,"e":"عند خوف اللبس يجب بقاء الترتيب الأصلي: الفاعل قبل المفعول به."},{"n":124,"q":"متى يجب تقديم المفعول به على الفاعل؟","c":["إذا كان الفاعل والمفعول ضميرين","إذا اتصل بالفاعل ضمير يعود على المفعول به، نحو: صافح عليًّا أخوه","إذا كان المفعول محصورًا فيه","إذا خيف اللبس"],"a":1,"e":"يجب تقديم المفعول به هنا حتى لا يعود الضمير على متأخر لفظًا ورتبة."},{"n":125,"q":"أي مثال يجب فيه تقديم المفعول به على الفعل والفاعل؟","c":["من قابلت؟ لأن المفعول به اسم استفهام","أكرمتك؛ لأن الضميرين متصلان","ما أكرم علي إلا محمدًا","ضرب غلامه زيدٌ"],"a":0,"e":"يتقدم المفعول به وجوبًا إذا كان اسم شرط أو اسم استفهام أو كم الخبرية."},{"n":126,"q":"ما تعريف المفعول المطلق؟","c":["ما وقع عليه فعل الفاعل","مصدر قلبي يبين علة الفعل","المصدر المنصوب المؤكد لعامله أو المبين لنوعه أو عدده","اسم منصوب بعد واو المعية"],"a":2,"e":"المفعول المطلق هو المصدر المنصوب المؤكد لعامله أو المبين لنوعه أو عدده."},{"n":127,"q":"ما أنواع المفعول المطلق الثلاثة؟","c":["المؤكد، والمحصور، والمستثنى","المؤكد لعامله، والمبين للنوع، والمبين للعدد","المبين للنوع، والمبين للزمان، والمبين للمكان","المتصرف، وغير المتصرف، والمختص"],"a":1,"e":"أنواعه ثلاثة: مؤكد لعامله ومبين لنوعه ومبين لعدده."},{"n":128,"q":"أي مثال عاملُ نصب المفعول المطلق فيه وصف مشتق؟","c":["شكرته شكرًا","عجبت من فهمك النحو فهمًا جيدًا","أكرمته إكرامًا","أنا ضارب عليًّا ضربًا شديدًا"],"a":3,"e":"ينصب المفعول المطلق الفعلُ أو مصدر مثله أو الوصف المشتق كاسم الفاعل واسم المفعول وصيغة المبالغة."},{"n":129,"q":"في قولنا: «قعدت جلوسًا» ما إعراب «جلوسًا»؟","c":["مفعول به","مفعول لأجله","نائب عن المفعول المطلق لأنه مرادف المصدر المحذوف","حال"],"a":2,"e":"«جلوسًا» ليست مصدر «قعدت» بل مرادف المصدر، فهي نائب عن المفعول المطلق."},{"n":130,"q":"أي مثال النائبُ فيه عن المفعول المطلق عددُ المصدر؟","c":["ضربته عشرين ضربة","رجع القهقرى","ضربته سوطًا","أكرمت محمدًا هذا الإكرام"],"a":0,"e":"«عشرين» عدد المصدر نائب عن المفعول المطلق، والقهقرى نوعه، وسوطًا آلته، وهذا إشارة إليه."},{"n":131,"q":"ما تعريف المفعول لأجله؟","c":["مصدر منصوب مؤكد لعامله","اسم فضلة بعد واو بمعنى مع","ما وقع عليه فعل الفاعل","مصدر قلبي يُذكر علةً لحدث شاركه في الزمان والفاعل"],"a":3,"e":"نحو: اغتربت رغبةً في العلم، ووقفت إجلالًا لك."},{"n":132,"q":"لماذا لا يصح نصب «كره» في قولنا: «عاقبني لكرهي له» على أنه مفعول لأجله؟","c":["لأنه ليس مصدرًا قلبيًّا","لأن الذي عاقب غير الذي كره، فلم يتحد المصدر والفعل في الفاعل","لأن زمانه بعد زمان الفعل","لأنه لا يصلح جوابًا عن: لمَ؟"],"a":1,"e":"يشترط اتحاد المفعول لأجله والفعل في الزمان والفاعل."},{"n":133,"q":"ماذا يجب إذا فُقد شرط من شروط نصب المفعول لأجله؟","c":["يجب جر المصدر بحرف جر يفيد التعليل كاللام ومن وفي، وهو في محل نصب مفعول لأجله","يجب رفعه فاعلًا","يجب حذفه","يجب نصبه على الحال"],"a":0,"e":"نحو: جئت للكتابة، فالمجرور في محل نصب على أنه مفعول لأجله."},{"n":134,"q":"ما حكم المفعول لأجله المقترن بأل، مثل: «ضربت ابني للتأديب»؟","c":["الأكثر نصبه ويجوز جره","يجب نصبه دائمًا","يكثر جره باللام ويقل نصبه","يجب رفعه"],"a":2,"e":"المجرد من أل والإضافة الأكثر نصبه، والمقترن بأل يكثر جره ويقل نصبه، والمضاف يجوز فيه النصب والجر."},{"n":135,"q":"ما تعريف المفعول معه؟","c":["مصدر قلبي يبين سبب الفعل","اسم فضلة وقع بعد واو بمعنى «مع» مسبوق بجملة، ليدل على شيء حصل الفعل بمصاحبته","اسم منصوب وقع عليه فعل الفاعل","مصدر مؤكد لعامله أو مبين لنوعه"],"a":1,"e":"نحو: مشيت والنهر، فالواو بمعنى مع ولا قصد إلى إشراك ما بعدها في حكم ما قبلها."},{"n":136,"q":"لماذا يجب نصب «الشاطئ» مفعولًا معه في: «سار زيد والشاطئ»؟","c":["لأن الواو واو الحال","لأن ما قبل الواو مفرد","لأن الشاطئ مصدر قلبي","لأنه لا يصح أن يكون معطوفًا على زيد وإلا صار المعنى: سار زيد وسار الشاطئ"],"a":3,"e":"إذا تعذر العطف وجب النصب على المعية."},{"n":137,"q":"لماذا يمتنع إعراب «عليًّا» مفعولًا معه في: «حضر زيد وعليٌّ قبله»؟","c":["لأن الفعل يدل على الاشتراك","لأن ما بعد الواو ضمير","لوجود كلمة «قبله» التي تمنع أن تكون الواو دالة على المصاحبة، فيجب العطف","لأن الجملة استفهامية"],"a":2,"e":"يمتنع النصب على المعية ويجب العطف لوجود «قبله»، وكذلك في «تضارب زيد وعلي» لدلالة الفعل على الاشتراك."},{"n":138,"q":"ما الحكم الأفضل في: «سرت وزيدًا»؟","c":["الأفضل إعراب «زيدًا» مفعولًا معه، ويجوز إعرابه معطوفًا","يجب العطف ويمتنع النصب على المعية","يجب الرفع على الابتداء","يجب الجر بحرف محذوف"],"a":0,"e":"يجوز الوجهان والنصب على المعية أفضل، لأن العطف على الضمير المتصل يقتضي غالبًا وجود فاصل."},{"n":139,"q":"كيف قُسّم العدد من حيث الإفراد أو التركيب أو الإضافة في المحاضرة؟","c":["مفرد ومركب فقط","مضاف ومعطوف فقط","مذكر ومؤنث ومبني","مفرد وهو ألفاظ العقود عشرون إلى تسعين، ومركب وهو تركيب العشرة مع ما دونها، ومضاف وهو نوعان؛ وهناك العدد المعطوف بذكر النيف قبل المفرد"],"a":3,"e":"المضاف: ما يضاف إلى جمع من الثلاثة إلى العشرة، وما يضاف إلى مفرد وهو مائة وألف ومضاعفتهما."},{"n":140,"q":"ما حكم العددين «واحد واثنان» والعدد من ثلاثة إلى عشرة مع المعدود؟","c":["الجميع يوافق المعدود دائمًا","واحد واثنان يذكران مع المذكر ويؤنثان مع المؤنث، ومن ثلاثة إلى عشرة تلحقها التاء إن كان المعدود مذكرًا ولا تلحقها إن كان مؤنثًا","الجميع يخالف المعدود دائمًا","واحد واثنان يخالفان، ومن ثلاثة إلى عشرة توافق"],"a":1,"e":"نحو: حضر ثلاثة طلاب، ورأيت أربع طالبات."},{"n":141,"q":"ما حكم التذكير والتأنيث في العدد المركب؟","c":["العشرة توافق المعدود، والثلاثة إلى التسعة تخالفه، والواحد والاثنان يوافقانه","الجزآن يخالفان المعدود دائمًا","الجزآن يوافقان المعدود دائمًا","العشرة تخالف والثلاثة إلى التسعة توافق"],"a":0,"e":"نحو: أحد عشر طالبًا، وإحدى عشرة امرأة، وثلاثة عشر طالبًا، وثلاث عشرة طالبة."},{"n":142,"q":"ما حكم ألفاظ العقود من عشرين إلى تسعين ونيفها؟","c":["توافق المعدود دائمًا ونيفها يخالفه دائمًا","تخالف المعدود دائمًا ونيفها يوافقه دائمًا","تعامل معاملة جمع المذكر السالم ولا شأن لها بالمعدود مذكرًا كان أم مؤنثًا، والنيف قبلها يأخذ حكمه: الواحد والاثنان يوافقان والثلاثة إلى التسعة تخالف","تلحقها تاء التأنيث مع المؤنث فقط"],"a":2,"e":"نحو: واحد وثلاثون طالبًا، وإحدى وخمسون طالبة، وخمس وثلاثون امرأة."},{"n":143,"q":"ما حكم المائة والألف عند إضافة العدد من ثلاثة إلى تسعة إليهما؟","c":["تلحق التاء المائة دائمًا ولا تلحق الآلاف","المائة تكون بلفظ واحد ولا تلحقها التاء نحو ثلاثمائة طالب وطالبة، أما مع الآلاف فالعدد جارٍ على القياس تذكيرًا وتأنيثًا نحو خمسة آلاف حافظ وثمان آلاف طالبة","المائة والآلاف بلفظ واحد دائمًا","يخالف العدد معهما المعدود دائمًا"],"a":1,"e":"المائة بلفظ واحد دون تاء، والآلاف على القياس في التذكير والتأنيث."},{"n":144,"q":"ما حكم تمييز العدد في أقسامه الواردة؟","c":["التمييز جمع منصوب دائمًا","التمييز مفرد مجرور دائمًا","التمييز جمع مجرور دائمًا","من ثلاثة إلى عشرة يضاف إلى تمييزه الجمع، ومائة وألف وتثنيتهما تمييزهما مفرد، والعدد المفرد والمركب تمييزهما مفرد منصوب"],"a":3,"e":"نحو: ثلاثة رجال، ومائتا درهم، وحضر عشرون طالبًا، وأحد عشر رجلًا."},{"n":145,"q":"ما حكم إعراب الأعداد المركبة «أحد عشر وثلاثة عشر إلى تسعة عشر»؟","c":["معربة بالحركات الظاهرة دائمًا","مبنية على السكون","مبنية على فتح الجزأين وتكون في محل رفع أو نصب أو جر بحسب موقعها","يعرب جزؤها الأول إعراب المثنى"],"a":2,"e":"نحو: جاء أحدَ عشرَ رجلًا، ورأيت خمسةَ عشرَ طالبًا."},{"n":146,"q":"ما حكم إعراب «اثنا عشر واثنتا عشرة»؟","c":["يعرب الجزء الأول إعراب المثنى بالألف رفعًا وبالياء نصبًا وجرًّا، ويبنى الثاني «عشر/عشرة» على الفتح","يبنى الجزآن على فتح الجزأين","يعرب الجزآن إعراب المثنى","يبنى الأول على الفتح ويعرب الثاني"],"a":0,"e":"نحو: السنة اثنا عشر شهرًا، وإن في السنة اثني عشر شهرًا."},{"n":147,"q":"كيف يُعرَّف العدد المركب والمضاف والمعطوف وألفاظ العقود بأل؟","c":["تدخل أل على الجزء الثاني في الجميع","تدخل أل على المعدود في الجميع","لا تدخل أل على العدد أصلًا","المركب تدخل أل على جزئه الأول، والمضاف على المضاف إليه، والمعطوف على المعطوف والمعطوف عليه، وألفاظ العقود يُعرَّف العدد نفسه"],"a":3,"e":"نحو: الخمسة عشر، وثلاثة الشعراء، والخمسة والعشرون، والعشرون محاضرة."},{"n":148,"q":"كيف يُعرَّف العدد المفرد كما في «عشرة دراهم»؟","c":["بإدخال أل على الجزء الأول فقط","بإدخال أل على العدد وحده، أو على المعدود، أو على العدد والمعدود معًا","بإدخال أل على المعطوف والمعطوف عليه","لا يجوز تعريفه"],"a":1,"e":"تقول: العشرة دراهم، أو عشرة الدراهم، أو العشرة الدراهم."},{"n":149,"q":"ما أحكام العدد المصوغ على وزن فاعل للدلالة على الترتيب؟","c":["يطابق المعدود تذكيرًا وتأنيثًا في جميع حالاته مفردًا أو مركبًا أو معطوفًا، ويبنى على فتح الجزأين في المركب من 11 إلى 19 ويعرب فيما عدا ذلك","يخالف المعدود دائمًا ويعرب دائمًا","يطابق المعدود ويبنى دائمًا","يخالف المعدود في المركب فقط"],"a":0,"e":"نحو: الفصل الرابع والفرقة الرابعة، والطالب الحادي عشر والطالبة الحادية عشرة."},{"n":150,"q":"ما حكم العدد «ثمانية»؟","c":["تحذف ياؤه دائمًا في كل حال","تبقى ياؤه دائمًا وينصرف دائمًا","إن كان مضافًا بقيت ياؤه، وإن كان غير مضاف لمعدود مذكر بقيت الياء مع تأنيث العدد، وإن كان لمعدود مؤنث عومل معاملة الاسم المنقوص فتحذف ياؤه رفعًا وجرًّا وتبقى نصبًا ويمنع من الصرف","يبنى على فتح الجزأين"],"a":2,"e":"نحو: جاء ثمانية رجال، وجاء من الفتيات ثمانٍ، ومررت بثمانٍ، ورأيت ثمانيَ."},{"n":151,"q":"ما تعريف التعجب كما ورد في المحاضرة؟","c":["استعظام فعل ما أو استحسانه، وهو إحساس شعوري يعبّر عنه الإنسان بأساليب تدل عليه","طلب حصول الفعل على جهة الاستعلاء","حثّ المخاطب على أن يلزم أمرًا محمودًا","إخراج ما بعد الأداة من حكم ما قبلها"],"a":0,"e":"التعجب استعظام فعل أو استحسانه، إحساس شعوري يُعبَّر عنه بأساليب تدل عليه."},{"n":152,"q":"التعجب السماعي هو الذي:","c":["له صيغتان قياسيتان مبوّبتان في كتب النحاة","لم يبوّب له النحاة، إذ لا ضابط له، وإنما يُعرف بالقرينة","يُبنى من فعل ثلاثي تام متصرف","لا يكون إلا بصيغة ما أفعله"],"a":1,"e":"السماعي لم يبوّب له النحاة ولا ضابط له ويُعرف بالقرينة، كسبحان الله ولله درّه فارسًا."},{"n":153,"q":"صيغتا التعجب القياسي هما:","c":["نعمَ وبئسَ","حبذا ولا حبذا","إياك والكذبَ","ما أفعله، وأفعِلْ به"],"a":3,"e":"للتعجب القياسي صيغتان: ما أفعله وأفعِلْ به."},{"n":154,"q":"في «ما أكرمَ زيدًا!» تُعرب «ما»:","c":["اسمًا نكرة تامة بمعنى شيء عظيم، مبنيًا على السكون في محل رفع مبتدأ","حرف نفي لا محل له من الإعراب","اسم استفهام في محل رفع خبر","حرفًا مصدريًا مبنيًا على السكون"],"a":0,"e":"ما التعجبية اسم نكرة تامة بمعنى شيء عظيم، في محل رفع مبتدأ."},{"n":155,"q":"في «ما أكرمَ زيدًا!» يُعرب «أكرمَ»:","c":["فعل أمر مبنيًا على السكون","فعلًا ماضيًا جامدًا لإنشاء التعجب مبنيًا على الفتح، وفاعله ضمير مستتر وجوبًا تقديره هو","اسمًا مرفوعًا على أنه خبر","فعلًا مضارعًا مرفوعًا بالضمة"],"a":1,"e":"أفعلَ فعل ماضٍ جامد لإنشاء التعجب، فاعله مستتر وجوبًا تقديره هو خلافًا للأصل."},{"n":156,"q":"أجمع العلماء على اسمية «ما» التعجبية؛ لأن:","c":["بعدها فعلًا جامدًا","معناها النفي","تدخل عليها نون الوقاية","الفعل بعدها تضمّن ضميرًا يعود عليها"],"a":3,"e":"دليل اسميتها تضمّن الفعل بعدها ضميرًا يعود عليها، وأجمعوا على أنها مبتدأ."},{"n":157,"q":"صيغة «أفعِلْ بزيدٍ!» معناها:","c":["ما أكرمَ زيدًا! بمعنى التعجب نفسه","أمر حقيقي بطلب الكرم من زيد","نفي الكرم عن زيد","استفهام عن كرم زيد"],"a":0,"e":"أفعِلْ به بمعنى ما أفعله، وأصله ما أكرم زيدًا ثم غُيّر اللفظ وزيدت الباء في الفاعل."},{"n":158,"q":"لماذا زيدت الباء في «أكرِمْ بزيدٍ» ولزمت فيه؟","c":["لأنها حرف جر أصلي يتعدى به الفعل","لإصلاح اللفظ بعد تغييره، فصارت لازمة في أفعِلْ به","للتوكيد اللفظي فقط","لأن الفاعل ضمير مستتر"],"a":1,"e":"زيدت الباء في الفاعل إصلاحًا للفظ فلزمت في أفعِلْ به، ولم تلزم في فاعل كفى به إذ نقول كفى زيدٌ."},{"n":159,"q":"يرى البصريون في «أفعِلْ بزيدٍ» أن:","c":["لفظه لفظ الأمر ومعناه الخبر، وهو في الأصل فعل ماضٍ على صيغة الأمر بمعنى صار ذا كذا، وزيدت الباء لقبح إسناد صيغة الأمر إلى الاسم الظاهر","فعل أمر لفظًا ومعنى وفاعله مستتر تقديره أنت","اسم فعل أمر","فعل مضارع مجزوم بلام الأمر"],"a":0,"e":"هذا رأي البصريين، أما الفراء والأخفش فيريانه فعل أمر لفظًا ومعنى."},{"n":160,"q":"من شروط بناء فعل التعجب أن يكون فعلًا، ولذلك خُطّئ من قال:","c":["ما أجملَ المنظرَ!","ما أجلفَه وما أحمرَه من الجِلْف والحمار","ما أشدَّ خضرةَ الزرع!","أكرِمْ بزيدٍ!"],"a":1,"e":"لا يُبنى التعجب من غير فعل، فخُطّئ بناء ما أجلَفه وما أحمره من الجلف والحمار، وشذّ ما ألصّه."},{"n":161,"q":"يُشترط في فعل التعجب أن يكون ثلاثيًا، فلا يُبنى مباشرة من نحو:","c":["كرم وحسن","علم وفهم","دحرج وانطلق واستخرج","شدّ وعظم"],"a":2,"e":"لا يُبنى من غير الثلاثي كدحرج وانطلق واستخرج إلا بالطريق غير المباشر."},{"n":162,"q":"لا يُبنى التعجب من «مات وفني»؛ لأن:","c":["معناهما لا يقبل التفاوت بالزيادة والنقص، فحقيقتهما واحدة والموت لا يتفاوت","هما فعلان ناقصان","هما مبنيان للمجهول","الوصف منهما على أفعل فعلاء"],"a":1,"e":"يُشترط قبول المعنى التفاوت، فلا يقال ما أموتَه، وإنما يُتعجب مما زاد على نظائره."},{"n":163,"q":"لا يُبنى التعجب مباشرة من «عمي وعرج وسود وحمر ولمي ودعج»؛ لأن:","c":["أفعالها ناقصة","معانيها لا تقبل التفاوت","أفعالها جامدة","الصفة المشبهة منها على أفعل للمذكر وفعلاء للمؤنث"],"a":3,"e":"يُشترط ألا تكون الصفة المشبهة منه على أفعل فعلاء كأفعال العيوب والألوان والحلي."},{"n":164,"q":"للتعجب من فعل غير ثلاثي كـ«أتقن» أو ناقص كـ«أصبح» أو وصفُه على أفعل فعلاء كـ«أخضر» نأتي:","c":["بصيغتي ما أفعله وأفعِلْ به من فعل مناسب مستوفٍ للشروط ثم بمصدر الفعل المراد التعجب منه صريحًا أو مؤوّلًا","بالفعل نفسه على وزن ما أفعله مباشرة","بصيغة نعمَ وبئسَ","بحذف الفعل والاكتفاء بالمصدر"],"a":0,"e":"نتوصل بطريق غير مباشر: فعل مساعد مستوفٍ للشروط ثم مصدر صريح أو مؤوّل، كـما أحسنَ إتقانَ الصانع عملَه."},{"n":165,"q":"للتعجب من الفعل المنفي كـ«لا ينجح المهمل» نقول:","c":["ما أنجحَ المهملَ!","لا ما أنجحَ المهملَ!","أجمِلْ بأن لا ينجحَ المهملُ!","ما لا ينجحِ المهملُ!"],"a":2,"e":"نأتي بصيغة التعجب من فعل مناسب ثم بمضارع الفعل المنفي مسبوقًا بأن المصدرية وحرف النفي."},{"n":166,"q":"أشهر فعلين في الدلالة على المدح والذم هما:","c":["حبذا ولا حبذا فقط","ساء وحبَّ","عسى وليس","نِعْمَ وبِئْسَ، وهما فعلان ماضيان جامدان"],"a":3,"e":"نعم وبئس فعلان ماضيان جامدان، وجملة المدح والذم قد تكون اسمية أو فعلية بحسب الإعراب."},{"n":167,"q":"في إعراب «نعمَ القائدُ خالدٌ» على الوجه الأول:","c":["خالد مبتدأ مؤخر، وجملة نعم القائد في محل رفع خبر مقدم، فالجملة اسمية","خالد بدل كل من القائد، فالجملة فعلية","خالد خبر لمبتدأ محذوف تقديره هو","خالد مبتدأ خبره محذوف"],"a":0,"e":"الوجه الأول: المخصوص مبتدأ مؤخر والجملة الفعلية قبله خبر مقدم، والتقدير خالد نعم القائد."},{"n":168,"q":"من أوجه إعراب المخصوص بالمدح في «نعمَ القائدُ خالدٌ» أيضًا:","c":["مفعول به منصوب","حال منصوبة","مبتدأ خبره محذوف، أو بدل كل من القائد","تمييز منصوب"],"a":2,"e":"الوجه الثالث مبتدأ خبره محذوف، والرابع بدل كل من القائد والجملة فعلية أيضًا."},{"n":169,"q":"لا يرفع نعمَ وبئسَ كلَّ اسم على الفاعلية؛ لأنهما:","c":["فعلان ناقصان","فعلان مبنيان للمجهول","فعلان منفيان","قاصران بعدم التصرف عن جريانهما مجرى الأفعال المتصرفة، فاختصا بفاعل في حالات معينة"],"a":3,"e":"لجمودهما وقصورهما اختصا برفع فاعل على صور مخصوصة."},{"n":170,"q":"من صور فاعل نعمَ وبئسَ:","c":["معرّف بأل كـنعمَ الخلقُ الحياءُ، أو مضاف إلى المعرّف بأل، أو مضاف إلى المضاف إلى المعرّف بأل","نكرة محضة غير موصوفة","ضمير منفصل ظاهر","اسم إشارة دائمًا"],"a":0,"e":"من صوره المعرّف بأل والمضاف إليه والمضاف إلى المضاف إليه."},{"n":171,"q":"في «نعمَ خلقًا الصدقُ» فاعل نعمَ:","c":["الصدق","ضمير مستتر تفسّره نكرة منصوبة تُعرب تمييزًا وهي «خلقًا»","خلقًا مرفوعة على الفاعلية","ضمير منفصل تقديره أنت"],"a":1,"e":"من صور الفاعل ضمير مستتر تفسّره نكرة منصوبة تمييزًا، ويجوز على قلة الجمع بين الفاعل الظاهر والتمييز للتوكيد."},{"n":172,"q":"يجوز على قلة إذا أريد التوكيد الجمع بين فاعل نعمَ الظاهر والتمييز، نحو:","c":["نعمَ الصدقُ خلقًا","نعمَ خلقًا خلقُ الصدقِ","نعمَ الخلقُ خلقًا الصدقُ","نعمَ ما الصدقُ"],"a":2,"e":"المثال الوارد: نعم الخلق خلقًا الصدق، ونعم الطالب مجتهدًا زيد."},{"n":173,"q":"من صور فاعل نعمَ وبئسَ أيضًا الاسم الموصول «الذي»، نحو:","c":["نعمَ الذي يؤدي الأمانةَ الأمينُ، وبئس الذي يقبل الرشوةَ الخائنُ","نعمَ ذا الصدقُ","نعمَ إياك الصدقُ","نعمَ خلقًا الذي"],"a":0,"e":"ورد مثالا نعم الذي يؤدي الأمانة الأمين وبئس الذي يقبل الرشوة الخائن."},{"n":174,"q":"الخلاف في إعراب «ما» في «نعمَ ما تفعل الخيرُ» قائم على:","c":["كونها نافية أو مصدرية","اعتبار نوعها: إن كانت موصولة فهي الفاعل والجملة بعدها صلة، وإن كانت نكرة فهي تمييز والجملة بعدها صفة والفاعل ضمير مستتر","كونها استفهامية أو شرطية","كونها زائدة أو كافة"],"a":1,"e":"إن كانت موصولة فهي الفاعل، وإن كانت نكرة فهي تمييز والتقدير نعم شيئًا تفعل الخير."},{"n":175,"q":"يُستعمل الفعل «ساء» استعمال «بئس» فيكون:","c":["فعلًا مضارعًا لإنشاء المدح","اسم فعل ماضٍ","فعلًا ماضيًا جامدًا لإنشاء الذم بالشروط نفسها، كـساء الخلقُ الإهمالُ وساء خلقًا الإهمالُ","فعلًا ناقصًا ناسخًا"],"a":2,"e":"ساء ك بئس لإنشاء الذم بالشروط نفسها."},{"n":176,"q":"يُستعمل «حبَّ» استعمال نعمَ وبئسَ، فإذا كان مثبتًا كان للمدح، وإذا سُبق بـ«لا» كان:","c":["للمدح أيضًا","للتعجب","للإغراء","للذم، ويُشترط أن يكون الفاعل اسم الإشارة «ذا» كـحبذا الصدقُ ولا حبذا الكذبُ"],"a":3,"e":"حبذا للمدح ولا حبذا للذم، وفاعله اسم الإشارة ذا."},{"n":177,"q":"من أحكام حبذا ولا حبذا الواردة في المحاضرة:","c":["يجوز تقديم مخصوصهما فيقال محمد حبذا","لا يجوز تقديم مخصوصهما فلا يقال محمد حبذا، ويجوز محمد نعم الشاعر، ولا تعمل النواسخ في مخصوصهما وتعمل في مخصوص نعم وبئس","تعمل النواسخ في مخصوصهما دون مخصوص نعم وبئس","لا يجوز ذكر التمييز معهما مطلقًا"],"a":1,"e":"مخصوص حبذا لا يتقدم ولا تعمل فيه النواسخ، بخلاف مخصوص نعم وبئس."},{"n":178,"q":"يجوز زيادة «كان» بين «ما» وفعل التعجب، نحو «ما كان أجملَ المنظرَ!»، بشرط أن تكون:","c":["بلفظ المضارع دائمًا","حرفًا زائدًا لا محل له","بلفظ الماضي؛ لأنه أشبه بالحرف للاشتراك في البناء والزيادة بابها الحروف، ولا يُفصل بين ما وفعل التعجب إلا بها","اسمًا مرفوعًا على الفاعلية"],"a":2,"e":"لا يجوز الفصل بين ما وفعل التعجب إلا بكان وحدها بلفظ الماضي، وأجاز البعض زيادتها بلفظ المضارع كـما يكون أطول هذا الغلام."},{"n":179,"q":"تعريف الإغراء:","c":["تنبيه المخاطب إلى أمر مذموم ليتجنبه","إخراج ما بعد الأداة من حكم ما قبلها","استعظام فعل أو استحسانه","حثّ المخاطب على أن يلزم أمرًا محمودًا منه أو نافعًا له"],"a":3,"e":"الإغراء حثّ المخاطب على لزوم أمر محمود أو نافع له."},{"n":180,"q":"في الإغراء بالاسم المفرد «الصدقَ تفزْ بالجنة» يُعرب «الصدقَ»:","c":["مفعولًا به لفعل محذوف تقديره الزمْ، ويجوز إظهار الفعل فيقال الزم الصدق","مبتدأ مرفوعًا","توكيدًا لفظيًا","معطوفًا منصوبًا"],"a":0,"e":"المغرى به المفرد مفعول به لفعل محذوف تقديره الزم ويجوز إظهاره."},{"n":181,"q":"في «أخاك أخاك إن من لا أخا له كساعٍ إلى الهيجا بغير سلاح» الإغراء بالاسم المكرر بغير عطف، فيُعرب الثاني:","c":["معطوفًا على الأول","توكيدًا لفظيًا للأول منصوبًا مثله، والأول مفعول به لفعل محذوف وجوبًا تقديره الزم","بدلًا مرفوعًا","خبرًا لمبتدأ محذوف"],"a":1,"e":"الأول مفعول به لفعل محذوف وجوبًا والثاني توكيد لفظي منصوب مثله."},{"n":182,"q":"في الإغراء بالاسم المعطوف عليه «أخاك والبرَّ» يُعرب «البرَّ»:","c":["توكيدًا لفظيًا","مفعولًا معه وجوبًا","اسمًا معطوفًا على أخاك منصوبًا مثله، وأخاك مفعول به لفعل محذوف وجوبًا تقديره الزم","مبتدأ مؤخرًا"],"a":2,"e":"الواو حرف عطف والبر معطوف منصوب، ومنه شأنك والحجَّ ونفسك وما يغنيها."},{"n":183,"q":"تعريف التحذير:","c":["تنبيه المخاطب إلى أمر مذموم ليتجنبه ويحترز منه","حثّ المخاطب على لزوم أمر محمود","استعظام فعل أو استحسانه","مدح المخصوص أو ذمه"],"a":0,"e":"التحذير تنبيه المخاطب إلى أمر مذموم ليتجنبه ويحترز منه."},{"n":184,"q":"في التحذير بضمير المخاطب المفرد «إياك النفاقَ» تُعرب «إياك» و«النفاق»:","c":["إياك مبتدأ والنفاق خبر","إياك ضمير منفصل في محل نصب مفعول به لفعل محذوف وجوبًا تقديره احذر، والنفاق منصوب على نزع الخافض والتقدير أحذّرك من النفاق أو بفعل آخر مقدّر","إياك توكيد والنفاق بدل","إياك فاعل والنفاق مفعول به"],"a":1,"e":"إياك مفعول به لفعل محذوف وجوبًا، والنفاق منصوب على نزع الخافض أو بفعل مقدّر."},{"n":185,"q":"من صور التحذير بغير «إياك» وبابه الاسم المفرد «الخيانةَ فإنها بئس الضجيع»، وحذف الفعل معه:","c":["جائز إذ يصح إثباته فيقال احذر الخيانةَ","واجب لا يصح إثباته","ممنوع يجب إثباته","جائز بشرط العطف"],"a":0,"e":"المفرد مفعول به لفعل محذوف تقديره احذر وحذفه جائز لصحة إثباته."},{"n":186,"q":"في التحذير بالاسم المكرر بغير عطف «الخيانةَ الخيانةَ فإنها عار» حذف الفعل:","c":["جائز ويصح إثباته","واجب فلا يصح إثباته، والثاني توكيد لفظي للأول منصوب مثله","ممنوع","جائز بشرط ذكر إياك"],"a":1,"e":"مع المكرر حذف الفعل واجب، والثاني توكيد لفظي منصوب."},{"n":187,"q":"تعريف الاستثناء وأركانه:","c":["حثّ المخاطب على لزوم أمر محمود وأركانه مغرى به وفعل","تنبيه المخاطب إلى أمر مذموم وأركانه محذَّر منه وفعل","استعظام فعل وأركانه ما وأفعل","إخراج ما بعد أداة الاستثناء من حكم ما قبلها، وأركانه مستثنى منه ومستثنى وأداة"],"a":3,"e":"الاستثناء إخراج ما بعد الأداة من حكم ما قبلها، كقام القوم إلا زيدًا."},{"n":188,"q":"أدوات الاستثناء الواردة في المحاضرة:","c":["إلا، غير، سوى، حاشا، خلا، عدا، ليس، لا يكون","إلا، غير، سوى فقط","نعم، بئس، حبذا، ساء","إياك، أخاك، الصدق"],"a":0,"e":"الأدوات ثماني: إلا وغير وسوى وحاشا وخلا وعدا وليس ولا يكون."},{"n":189,"q":"معنى التام والموجب في الاستثناء وحكمه:","c":["التام حذف المستثنى منه والموجب نفيه وحكمه الرفع","التام ذكر الأداة والموجب ذكر المستثنى وحكمه الجر","التام أن يكون المستثنى منه مذكورًا والموجب أن يكون مثبتًا لم يُسبق بنفي أو نهي أو استفهام، وحكمه وجوب نصب المستثنى متصلًا كان أو منقطعًا","التام أن يكون المستثنى من جنس المستثنى منه وحكمه جواز الإبدال"],"a":2,"e":"كقام القوم إلا زيدًا متصلًا وقام القوم إلا حمارًا منقطعًا، وكلاهما واجب النصب."},{"n":190,"q":"إذا كان الاستثناء تامًا منفيًا متصلًا كـ«ما قام القوم إلا زيد» فالأرجح في المستثنى:","c":["وجوب النصب على الاستثناء فقط","وجوب الجر","الرفع على الفاعلية","أن يكون تابعًا على الإبدال بدلًا مرفوعًا، ويجوز النصب وهو عربي جيد"],"a":3,"e":"الأرجح الإتباع على البدلية، وإلا أداة استثناء مهملة، ويجوز ما قام القوم إلا زيدًا."},{"n":191,"q":"الاستثناء المنقطع هو ما:","c":["كان المستثنى فيه بعضًا من المستثنى منه","لم يكن المستثنى فيه من جنس المستثنى منه، كـما قدم القوم إلا حمارًا","حُذف فيه المستثنى منه","ذُكر فيه المستثنى منه مثبتًا"],"a":1,"e":"المنقطع ما لم يكن المستثنى من جنس المستثنى منه، والمتصل ما كان بعضًا منه."},{"n":192,"q":"حكم المستثنى المنقطع في التام المنفي عند أهل الحجاز وبني تميم:","c":["الحجاز يجيزون الإبدال وتميم يوجبون النصب","كلاهما يوجب الجر","أهل الحجاز يوجبون النصب، وبنو تميم يجيزون النصب والإبدال","كلاهما يوجب الرفع على البدلية"],"a":2,"e":"وجوب النصب مذهب أهل الحجاز، وجواز النصب والإبدال مذهب بني تميم."},{"n":193,"q":"إذا تقدّم المستثنى على المستثنى منه في سياق النفي وجب نصبه متصلًا أو منقطعًا؛ لأن:","c":["الأداة تصبح مهملة","المستثنى يصير مبتدأ","العامل يتسلط عليه","الإتباع كان على البدلية والتابع لا يتقدم على المتبوع"],"a":3,"e":"كقول الشاعر فما لي إلا آلَ أحمدَ شيعةٌ، فوجب نصب آل لتقدمه."},{"n":194,"q":"الاستثناء المفرَّغ هو ما حُذف فيه المستثنى منه، وحينئذ تكون «إلا»:","c":["كالمعْدومة مهملة، فيتسلط العامل قبلها على ما بعدها فيُعرب بحسب العوامل رفعًا أو نصبًا أو جرًا","عاملة عمل إنّ","حرف جر يجر ما بعدها دائمًا","أداة نصب تنصب ما بعدها دائمًا"],"a":0,"e":"في المفرغ إلا كالمعدومة ويُعرب ما بعدها بحسب موقعه: خبرًا أو مبتدأ مؤخرًا أو فاعلًا أو نائب فاعل أو مفعولًا به أو حالًا أو مفعولًا لأجله أو مجرورًا بحرف جر."},{"n":195,"q":"في «لا يُستذل إلا ضعيفٌ» و«ما قلت إلا كلمةَ الحق» على الترتيب يُعرب ما بعد إلا:","c":["مستثنى منصوبًا في كليهما","ضعيف نائب فاعل مرفوع، وكلمة مفعول به منصوب، لأن الاستثناء مفرغ وإلا ملغاة","ضعيف بدل وكلمة بدل","ضعيف مبتدأ وكلمة خبر"],"a":1,"e":"المفرغ يُعرب بحسب العامل: نائب فاعل في الأول ومفعول به في الثاني."},{"n":196,"q":"تنقسم أخوات إلا من حيث عملها إلى ثلاثة أقسام، أولها ما يخفض دائمًا وهما:","c":["خلا وعدا","ليس ولا يكون","غير وسوى، فمستثناهما مخفوض دائمًا بالإضافة ويُعربان بإعراب الاسم الذي بعد إلا","حاشا وخلا"],"a":2,"e":"غير وسوى خافضتان معربتان بإعراب المستثنى بعد إلا، كقام القوم غيرَ زيدٍ فغير مستثنى منصوب وزيد مضاف إليه."},{"n":197,"q":"في «ما قام القوم غيرُ زيدٍ» و«ما قام غيرُ زيدٍ» تُعرب «غير» على الترتيب:","c":["مستثنى منصوبًا في كليهما","فاعلًا في كليهما","بدلًا في كليهما","بدل بعض من كل مرفوع ويجوز نصبها على الاستثناء في الأولى، وفاعل مرفوع في الثانية لأن الاستثناء مفرغ"],"a":3,"e":"في التام المنفي يجوز إعراب غير بدلًا أو مستثنى، وفي المفرغ تعرب بحسب موقعها فاعلًا."},{"n":198,"q":"القسم الثاني من أخوات إلا «خلا وعدا وحاشا» حكم ما بعدها:","c":["وجوب النصب دائمًا","يجوز نصبه على أنها أفعال والمستثنى مفعول به، ويجوز جره على أنها حروف جر","وجوب الجر دائمًا","وجوب الرفع على البدلية"],"a":1,"e":"كقام القوم خلا زيدًا وخلا زيدٍ، وكذلك عدا وحاشا، ولذلك عدّها ابن مالك في أدوات الاستثناء وفي حروف الجر."},{"n":199,"q":"القسم الثالث الذي لا يخرج المستثنى عن النصب هو:","c":["غير وسوى وخلا وحاشا","إلا وغير وسوى","ليس ولا يكون وخلا وعدا إذا سُبقتا بما، كقام القوم ما خلا زيدًا فما مصدرية وخلا فعل ماضٍ وزيدًا مفعول به","حاشا وعدا وغير وسوى"],"a":2,"e":"إذا تقدمت ما على خلا وعدا تعيّن اعتبارهما فعلين ووجب نصب المستثنى مفعولًا به."},{"n":200,"q":"في الاستثناء بـ«ليس ولا يكون» المستثنى واجب النصب على أنه:","c":["مفعول به لهما وفاعلهما ظاهر","تمييز منصوب","بدل منصوب","خبرهما لأنهما ناسخان، واسمهما ضمير مستتر وجوبًا تقديره هو"],"a":3,"e":"ليس ولا يكون ناسخان والمستثنى خبرهما والاسم ضمير مستتر وجوبًا تقديره هو."},{"n":201,"q":"ما المعنى المقصود بكلمة «اللحن» في هذا البحث؟","c":["الفطنة","الغناء وترجيع الصوت","الخطأ في اللغة","التعريض والإيماء"],"a":2,"e":"ذكر البحث أن المقصود هو اللحن بمعنى الخطأ في اللغة."},{"n":202,"q":"ما معنى «ألحن بحجته» في الحديث المذكور؟","c":["أفطن وأجدل","أكثر خطأ في الإعراب","أحسن غناء","أشد تعريضًا وتورية"],"a":0,"e":"فُسّرت في المحاضرة بأنها أفطن وأجدل، وهو معنى الفطنة."},{"n":203,"q":"قول عمر رضي الله عنه: «تعلّموا الفرائض والسنن واللحن» يدل على أن اللحن هنا بمعنى:","c":["الخطأ في الإعراب","الغناء وترجيع الصوت","التعريض دون تصريح","اللغة أو اللهجة الخاصة"],"a":3,"e":"المقصود تعلّم لغة العرب في القرآن."},{"n":204,"q":"أيّ معنى من معاني «اللحن» يراد به ترجيع الصوت؟","c":["الفطنة","الغناء","اللهجة الخاصة","الخطأ في اللغة"],"a":1,"e":"المعنى الرابع في المحاضرة: الغناء وترجيع الصوت."},{"n":205,"q":"«لحنتُ لحاجتي» إذا عرّضت ولم تصرّح، فاللحن هنا بمعنى:","c":["الخطأ في الإعراب","التعريض والإيماء أي التورية","الفطنة","اللغة أو اللهجة"],"a":1,"e":"المعنى الخامس هو التعريض والإيماء."},{"n":206,"q":"ما الخطأ في قراءة القارئ آية التوبة الذي ذُكر في المحاضرة؟","c":["قرأ «ورسولُه» برفع اللام","حذف كلمة «بريء» من الآية","قرأ «المشركين» بالرفع","قرأ «ورسولِه» بكسر اللام"],"a":3,"e":"المشهور رفع اللام على الابتداء، وكسرها يغيّر المعنى."},{"n":207,"q":"لماذا عُدّت «العجمة» سببًا من أسباب اللحن؟","c":["لاختلاط العرب بغيرهم بعد الفتوحات الواسعة","لأن الحروف العربية ثمانية وعشرون حرفًا","لأن العرب لم يعرفوا النقط أولًا","لانتشار الغناء وترجيع الصوت"],"a":0,"e":"الاختلاط في التجارة والحج والمصاهرة سرّب اللحن إلى الألسن."},{"n":208,"q":"ما المقصود بـ«الإعجام» الذي عُدّ من أسباب اللحن عند غيابه؟","c":["وضع الحركات والسكنات على الحروف","رسم الهمزة مقتطعة من رأس العين","النقط الذي يميّز الحروف المشتركة في الصورة","كتابة الألف الفارقة بعد واو الجماعة"],"a":2,"e":"كانت حروف كالدال والذال تُكتب مهملة النقط فوقع اللبس."},{"n":209,"q":"ما الصواب في قولنا عن وقت الصلاة؟","c":["أذان الفجر بهمزة مقصورة على وزن «فَعال»","آذان الفجر بالهمزة الممدودة","أذن الفجر على وزن «فَعْل»","آذان الفجر بمعنى إعلام المؤذن"],"a":0,"e":"الأذان إعلام المؤذن، وآذان جمع أذن عضو السمع."},{"n":210,"q":"ما الصواب في: «قطّعوه إربًا إربًا» بمعنى عضوًا عضوًا؟","c":["إرَبًا بفتح الراء","أرْبًا بفتح الهمزة وسكون الراء","إرْبًا بسكون الراء","إرابًا بزيادة ألف بعد الراء"],"a":2,"e":"الصواب تسكين الراء: إرْبًا إرْبًا."},{"n":211,"q":"ما الصواب في: «هي أمارة ما بيني وبينك» بمعنى العلامة؟","c":["إمارة بكسر الهمزة","أَمارة بفتح الهمزة","أُمارة بضم الهمزة","إمارة بمعنى العلامة"],"a":1,"e":"الأمارة بفتح الهمزة هي العلامة."},{"n":212,"q":"ما الصواب في التعبير عن الاستعداد للسفر؟","c":["خالد على أهبة الاستعداد للسفر","خالد على استعداد الأهبة للسفر","خالد في أهبة الاستعداد للسفر","خالد على أهبة السفر"],"a":3,"e":"الأهبة هي الاستعداد، فلا تُذكر كلمة الاستعداد معها."},{"n":213,"q":"ما الصواب في: «البث الإذاعي المباشر»؟","c":["المباشِر بكسر الشين","المباشَر بكسر الشين","المباشِر بفتح الشين","المباشَر بفتح الشين"],"a":3,"e":"البث مباشَر من قبل المذيع، فهو بفتح الشين."},{"n":214,"q":"ما الصواب في استعمال كلمة «البحر»؟","c":["يكون للماء الملح فقط","يكون للماء العذب والملح","يكون للماء العذب فقط","لا يطلق إلا على النهر"],"a":1,"e":"استدلت المحاضرة بالآية على تسمية العذب بحرًا."},{"n":215,"q":"ما الصواب في جملة الاستبدال؟","c":["بدّلت القلم القديم بقلم جديد","بدّلت بالقلم الجديد القلم القديم","بدّلت القلم الجديد بقلم قديم","بدّلت القلم الجديد قلمًا قديمًا"],"a":2,"e":"تدخل الباء على المتروك."},{"n":216,"q":"ما معنى «البرهة» في المحاضرة؟","c":["المدة الطويلة من الزمن","اللحظة القصيرة","الوقت بين الأذان والإقامة","أول النهار"],"a":0,"e":"لذلك لا يقال: لبث برهة لا يتكلم بمعنى لحظة."},{"n":217,"q":"ما الصواب في: «سألت المدرس أثناء الدرس»؟","c":["سألت المدرس أثناءَ الدرس على الظرفية","سألت المدرس من أثناء الدرس","سألت المدرس في أثناء الدرس","سألت المدرس إلى أثناء الدرس"],"a":2,"e":"«أثناء» هنا ليست ظرفًا ولا مضافة إلى ما تكتسب منه الظرفية."},{"n":218,"q":"ما الصواب في اسم الشهر العربي؟","c":["جماد الأول وجماد الثاني","جمادى الأول وجمادى الثاني","جماد الأولى وجماد الآخرة","جمادى الأولى وجمادى الآخرة"],"a":3,"e":"الشهور العربية مذكرة إلا الجماديين فإنهما مؤنثتان."},{"n":219,"q":"ما الصواب في التعبير عن الهبوط إلى أسفل؟","c":["سقط إلى أدنى الدرجات","سقط إلى أدنى الدركات","صعد إلى أدنى الدركات","سقط إلى أعلى الدركات"],"a":1,"e":"الدرج يكون في الارتفاع والصعود."},{"n":220,"q":"ما الصواب في جمع «تهنئة»؟","c":["أجمل التهنئات","أجمل التهاني","أجمل التهنئاتي","أجمل التهانيات"],"a":0,"e":"تهنئة مصدر، وجمعه سماعي، ولم يُسمع عن العرب «التهاني»."},{"n":221,"q":"ما الصواب في ضبط «حرصت»؟","c":["حرِصت بكسر الراء","حرَصت بفتح الراء","حرُصت بضم الراء","حرّصت بتضعيف الراء"],"a":1,"e":"استُدل بآية يوسف على فتح الراء."},{"n":222,"q":"ما الصواب في التعبير عن الدهشة؟","c":["دَهِش العدو من قواتنا","اندهش العدو من قواتنا","اندهش العدو بقواتنا","دهّش العدو من قواتنا"],"a":0,"e":"لم يُسمع عن العرب استعمال الفعل «اندهش»."},{"n":223,"q":"ما الصواب في: «إني مشتاق إلى رؤياك»؟","c":["إني مشتاق إلى رؤياك في اليقظة","إني مشتاق إلى رؤياك نائمًا","إني مشتاق إلى رؤيتك في المنام","إني مشتاق إلى رؤيتك"],"a":3,"e":"الرؤية لما يُرى في اليقظة، والرؤيا لما يراه النائم."},{"n":224,"q":"ما الصواب في ضبط «رزمة ورق»؟","c":["رُزمة بضم الراء","رَزمة بفتح الراء","رِزمة بكسر الراء","رَزَمة بفتح الراء والزاي"],"a":2,"e":"الرزمة ما جُمع في شيء واحد، وهي بكسر الراء."},{"n":225,"q":"ما الصواب في: «زرع الفلاح أشجار التفاح»؟","c":["غرس الفلاح أشجار التفاح","زرع الفلاح أشجار التفاح","بذر الفلاح أشجار التفاح","زرع الفلاح حب التفاح أشجارًا"],"a":0,"e":"الغرس مخصوص بالشجر، والزرع بالحب والبذر."},{"n":226,"q":"ما الصواب في ضبط «سجل تجاري» و«تجربة»؟","c":["سجل تُجاري وتُجرُبة بضم التاء والراء","سجل تَجاري وتَجرَبة بفتح التاء والراء","سجل تِجاري وتُجرُبة بكسر التاء وضم الراء","سجل تِجاري وتِجرِبة بكسر التاء والراء"],"a":3,"e":"رجوعًا إلى أصل كلمة تجارة، مصدر الفعل تجر."},{"n":227,"q":"في أيّ شيء يُستعمل الفعل «أسدى» بحسب المحاضرة؟","c":["في الشكر فقط","في الشكر والمعروف معًا","في المعروف فقط","في الاعتذار فقط"],"a":2,"e":"يقال: أسدى إليه معروفًا، والصواب في الشكر: شكره."},{"n":228,"q":"ما الصواب في وصف الحديث الداعي إلى الشوق؟","c":["حديث شيّق","حديث شائق","حديث مشتاق","حديث شوقي"],"a":1,"e":"الشيّق معناه المشتاق، ولا يكون الحديث مشتاقًا."},{"n":229,"q":"ما الصواب في ضبط «عنوة» في: «سنستعيد حقنا عنوة»؟","c":["عُنوة بضم العين بمعنى قسرًا وقوة","عِنوة بكسر العين بمعنى قسرًا وقوة","عَنوة بفتح العين بمعنى طوعًا","عَنوة بفتح العين بمعنى قسرًا وقوة"],"a":3,"e":"الصواب فتح العين، ومعناها القسر والقوة."},{"n":230,"q":"ما الصواب في وصف الأجانب؟","c":["هم أغراب","هم غُرَباء بضم الغين وفتح الراء","هم غرباء","هم مغتربون أغراب"],"a":2,"e":"الفعل غرُب واغترب فهو غريب، و«فُعْل» تُجمع على «فُعَلاء»."},{"n":231,"q":"على أرجح الآراء في المحاضرة، من أين أخذ العرب خطهم؟","c":["من الخط النبطي","من الخط الفينيقي مباشرة","ابتكروه ابتداءً دون تأثر بغيرهم","من الخط الحجازي القديم"],"a":0,"e":"النبط اشتقوا أبجديتهم من الخط الفينيقي، والعرب اقتبسوا خطهم من النبط."},{"n":232,"q":"ماذا يعني أن أهل الحجاز لم يكونوا «ينبرون»؟","c":["لم يكونوا ينقطون الحروف","لم يكونوا يهمزون في كلامهم","لم يكونوا يكتبون الألف الفارقة","لم يكونوا يضعون الحركات على الحروف"],"a":1,"e":"النبر في اللسان هو الهمز."},{"n":233,"q":"من وضع رسم الهمزة المستعمل اليوم، وممّ اقتطعه؟","c":["أبو الأسود الدؤلي، واقتطعه من رأس العين","الخليل بن أحمد، واقتطعه من رأس العين","نصر بن عاصم، واقتطعه من رأس الغين","يحيى بن يعمر، واقتطعه من رأس الحاء"],"a":1,"e":"وضع الخليل رسم الهمزة واقتطعه من رأس العين."},{"n":234,"q":"ما ترتيب الأولوية بين الحركات والسكون في ضوابط رسم الهمزة؟","c":["الضمة فالكسرة فالسكون فالفتحة","الفتحة فالكسرة فالضمة فالسكون","الكسرة فالضمة فالفتحة فالسكون","السكون فالفتحة فالضمة فالكسرة"],"a":2,"e":"ترتّب تنازليًا: الكسرة، فالضمة، فالفتحة، فالسكون."},{"n":235,"q":"كيف تُكتب الهمزة في أول الكلمة بحسب الضوابط؟","c":["على واو إذا ضُمّت فقط","على ياء إذا كُسرت فقط","مفردة على السطر دائمًا","بألف مطلقًا مثل: أسد وأحمد وأذن"],"a":3,"e":"الهمزة في أول الكلمة تُكتب بألف مطلقًا."},{"n":236,"q":"لماذا كُتبت الهمزة على ياء في «أفئدة»؟","c":["لأن الكسرة أولى من كل الحركات والسكون","لأن الضمة أولى من الفتحة والسكون","لأن الفتحة أولى من السكون","لتوالي الأمثال في الخط"],"a":0,"e":"في الوسط يُنظر إلى حركة الهمزة وحركة ما قبلها وتُكتب على ما يوافق أولى الحركتين."},{"n":237,"q":"لماذا كُتبت الهمزة على واو في «يؤدي»؟","c":["لأن الكسرة أولى من كل الحركات","لأن الفتحة أولى من السكون","لأن الضمة أولى من الفتحة والسكون","لأن ما قبلها ساكن فتُكتب مفردة"],"a":2,"e":"الضمة أقوى من الفتحة والسكون في ترتيب الأولوية."},{"n":238,"q":"كيف تُكتب الهمزة في آخر الكلمة إذا كان ما قبلها ساكنًا، مثل «شيء»؟","c":["على ياء","مفردة على السطر","على واو","على ألف"],"a":1,"e":"مثل: بطء وملء وشيء وجزاء وضوء."},{"n":239,"q":"متى تُكتب الهمزة المتوسطة على نبرة رغم توالي الأمثال، مثل «شئون» و«مسئول»؟","c":["إذا كان ما قبلها يوصل بما بعدها","إذا كان ما قبلها لا يوصل بما بعدها","إذا وقعت في أول الكلمة","إذا اجتمعت مع ألف المد"],"a":0,"e":"الأصل كتابتها على السطر عند توالي الأمثال، وتُكتب على نبرة إذا اتصل ما قبلها بما بعدها."},{"n":240,"q":"ما الحكم إذا اجتمعت الهمزة وألف المد في أول الكلمة أو وسطها، مثل «آدم» و«مرآة»؟","c":["تُكتب الهمزة على ياء","تُكتب الهمزة على واو","تُكتب الهمزة مفردة على السطر","يُكتفى بعلامة المدة فوق الألف"],"a":3,"e":"مثل: آدم وآكل وآخر والآن ومرآة وقرآن."},{"n":241,"q":"لماذا كُتبت الهمزة مفردة في «مروءة»؟","c":["لأن الفتحة بعد الواو الساكنة بمنزلة السكون","لأن ياء المد قبلها بمنزلة الكسرة","لأنها في أول الكلمة","لأن ما قبلها مكسور"],"a":0,"e":"وكذلك شنوءة ولن يسوءك وإن ضوءك."},{"n":242,"q":"إلى ماذا يرجع رسم الألف اللينة بالياء في الأسماء المقصورة والأفعال الناقصة؟","c":["إلى ترك الحجازيين الهمز في كلامهم","إلى إمالة هذه الألف نحو الياء عند الناطقين بها قديمًا","إلى اقتطاع الهمزة من رأس العين","إلى قرار وزارة المعارف سنة 1930"],"a":1,"e":"بقي الرسم بالياء على صورته القديمة بعد تطور النطق عند الحجازيين إلى الفتح الخالص."},{"n":243,"q":"ما وظيفة الألف الفارقة في «ذهبوا»؟","c":["الدلالة على صوت مدّ بعد الواو","التفرقة بين التاء المربوطة والمفتوحة","حصر الزيادات اللازمة للنص","التفرقة بين واو الجماعة وواو العطف"],"a":3,"e":"هي ليست رمزًا لصوت ما، وإنما للتفرقة بين الواوين."},{"n":244,"q":"ما الذي استقرت عليه الكتابة العربية في تاء التأنيث في الأسماء؟","c":["كتابتها بالتاء المفتوحة دائمًا","حذفها في التراكيب الإضافية","كتابتها بالتاء المربوطة","كتابتها ألفًا لينة"],"a":2,"e":"وإن وردت مفتوحة في بعض المخطوطات والرسم العثماني مثل «رحمت» و«نعمت»."},{"n":245,"q":"أين توضع الفاصلة بحسب المحاضرة؟","c":["في نهاية الجملة التامة المعنى","بين القول والكلام المقول","مكان المحذوف من الكلام","بعد لفظ المنادى مثل: يا علي، أحضر الكتاب"],"a":3,"e":"الغرض منها سكتة صغيرة جدًا لتمييز بعض الكلام عن بعض."},{"n":246,"q":"متى توضع الفاصلة المنقوطة؟","c":["بين جملتين تكون الثانية سببًا في الأولى أو مسببة عنها","بعد لفظ المنادى","في آخر جمل الفرح والحزن والتعجب","بين الشيء وأقسامه"],"a":0,"e":"الوقف عندها متوسط أطول بقليل من سكتة الفاصلة."},{"n":247,"q":"أين توضع النقطتان؟","c":["في نهاية الجملة التامة المعنى","مكان المحذوف من الكلام","بين الشيء وأقسامه أو أنواعه","بين ركني الجملة إذا طال الركن الأول"],"a":2,"e":"وتستعملان لتوضيح ما بعدهما وتمييزه مما قبلهما."},{"n":248,"q":"ما وظيفة علامة التنصيص؟","c":["حصر الجمل المعترضة وألفاظ الاحتراس والتفسير","حصر كل كلام يُنقل بنصه وحرفه بين قوسيها المزدوجين","حصر نصوص القرآن الكريم","حصر الزيادات اللازمة لإقامة النص وليست فيه"],"a":1,"e":"مثل نقل قول الأحنف بن قيس بنصه."},{"n":249,"q":"أين توضع الشرطة أو الوصلة؟","c":["في نهاية الجمل المستفهم بها عن شيء","بين ركني الجملة إذا طال الركن الأول لتسهيل فهمها","بين أنواع الشيء وأقسامه","مكان المحذوف من الكلام"],"a":1,"e":"وتوضع أيضًا بين العدد والمعدود إذا وقعا عنوانًا في أول السطر."},{"n":250,"q":"ما وظيفة الأقواس المعكوفة [ ]؟","c":["حصر نصوص القرآن الكريم","حصر الكلام المنقول بنصه وحرفه","الفصل بين الكلامين بسكتة صغيرة جدًا","حصر الزيادات اللازمة لإقامة النص وليست فيه"],"a":3,"e":"وهي من علامات الترقيم التي لم تُذكر في قرار وزارة المعارف السابق."}];
+var LETTERS = ["أ","ب","ج","د"];
+var TOTAL = QUESTIONS.length;
+
+var answers = [], flagged = {}, current = 0, autoNext = true;
+var startedAt = 0, timerId = null, elapsedSec = 0, baseElapsed = 0, submitted = false;
+var reviewAllBuilt = false, studentName = "", submittedAt = 0, tickCount = 0;
+var SAVE_KEY = "arabic-exam-250-v1";
+for (var i = 0; i < TOTAL; i++) answers.push(-1);
+
+/* ---------- Saved progress (this device / browser) ---------- */
+function firstUnanswered(){
+  for (var i = 0; i < TOTAL; i++) if (answers[i] < 0) return i;
+  return TOTAL;
+}
+function maxReachable(){ return Math.min(firstUnanswered(), TOTAL - 1); }
+function currentElapsed(){
+  return submitted ? elapsedSec
+    : baseElapsed + (startedAt ? Math.floor((Date.now() - startedAt) / 1000) : 0);
+}
+function saveProgress(){
+  if (!studentName) return;
+  try {
+    localStorage.setItem(SAVE_KEY, JSON.stringify({
+      name: studentName, answers: answers, flagged: flagged, current: current,
+      autoNext: autoNext, elapsed: currentElapsed(), submitted: submitted,
+      submittedAt: submittedAt, savedAt: Date.now()
+    }));
+    var t = new Date();
+    function pad(x){ return (x < 10 ? "0" : "") + x; }
+    $("saveState").textContent = "اتحفظ " + pad(t.getHours()) + ":" + pad(t.getMinutes()) + ":" + pad(t.getSeconds());
+  } catch (e) {
+    $("saveState").textContent = "الحفظ مش متاح في المتصفح ده";
+  }
+}
+function loadSaved(){
+  try {
+    var raw = localStorage.getItem(SAVE_KEY);
+    if (!raw) return null;
+    var d = JSON.parse(raw);
+    if (!d || !d.name || !Array.isArray(d.answers) || d.answers.length !== TOTAL) return null;
+    return d;
+  } catch (e) { return null; }
+}
+function clearSaved(){
+  try { localStorage.removeItem(SAVE_KEY); } catch (e) {}
+}
+function applySaved(d){
+  studentName = d.name;
+  answers = d.answers.slice();
+  flagged = d.flagged || {};
+  autoNext = d.autoNext !== false;
+  baseElapsed = d.elapsed || 0;
+  elapsedSec = baseElapsed;
+  submitted = !!d.submitted;
+  submittedAt = d.submittedAt || 0;
+  current = Math.max(0, Math.min(maxReachable(), d.current || 0));
+  var sw = $("autoSwitch");
+  sw.classList.toggle("on", autoNext);
+  sw.setAttribute("aria-checked", autoNext);
+}
+function refreshResumeCard(){
+  var d = loadSaved(), card = $("resumeCard");
+  if (!d){ card.hidden = true; return; }
+  var done = d.answers.filter(function(a){ return a >= 0; }).length;
+  card.hidden = false;
+  if (d.submitted){
+    var ok = 0;
+    QUESTIONS.forEach(function(q, idx){ if (d.answers[idx] === q.a) ok++; });
+    $("resumeTitle").textContent = "نتيجة محفوظة باسم " + d.name;
+    $("resumeText").textContent = "خلصت الامتحان وجبت " + arNum(ok) + " من " + arNum(TOTAL)
+      + " (" + arNum(Math.round(ok / TOTAL * 100)) + "٪). تقدر تراجع النتيجة والغلطات، أو تبدأ امتحان جديد.";
+    $("resumeBtn").textContent = "عرض النتيجة";
+    $("discardBtn").textContent = "امتحان جديد";
+  } else {
+    $("resumeTitle").textContent = "أهلًا بيك تاني يا " + d.name;
+    $("resumeText").textContent = "تقدمك محفوظ: جاوبت على " + arNum(done) + " من " + arNum(TOTAL)
+      + " سؤال، ووقفت عند السؤال " + arNum(Math.min((d.current || 0) + 1, done + 1, TOTAL)) + ". كمّل من نفس المكان بالظبط.";
+    $("resumeBtn").textContent = "أكمل من حيث وقفت";
+    $("discardBtn").textContent = "ابدأ من جديد";
+  }
+}
+
+
+/* ---------- Entry/result tracking (silent) ---------- */
+function trackEvent(event, extra){
+  try {
+    var payload = {event: event, exam: "arabic-250", name: studentName,
+      total: TOTAL, timestamp: new Date().toISOString(),
+      userAgent: navigator.userAgent};
+    if (extra) for (var k in extra) payload[k] = extra[k];
+    fetch("https://exam-track.3.20.47.97.sslip.io/track", {
+      method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify(payload), keepalive: true
+    }).catch(function(){});
+  } catch (e) {}
+}
+function $(id){ return document.getElementById(id); }
+function arNum(n){
+  return String(n).replace(/\d/g, function(d){ return "٠١٢٣٤٥٦٧٨٩"[d]; });
+}
+function fmtTime(sec){
+  var h = Math.floor(sec/3600), m = Math.floor((sec%3600)/60), s = sec%60;
+  function p(x){ return (x<10?"0":"")+x; }
+  return h > 0 ? h+":"+p(m)+":"+p(s) : p(m)+":"+p(s);
+}
+function esc(s){
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+/* ---------- Exam ---------- */
+function buildPalette(){
+  var html = '<div class="pal-grid">';
+  for (var n = 1; n <= TOTAL; n++){
+    html += '<button class="pal-btn" type="button" data-idx="' + (n-1) + '">' + n + '</button>';
+  }
+  html += '</div>';
+  $("paletteBody").innerHTML = html;
+  $("paletteBody").querySelectorAll(".pal-btn").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      goTo(parseInt(btn.getAttribute("data-idx"), 10));
+      if (window.innerWidth <= 900) $("palette").classList.remove("open");
+    });
+  });
+}
+
+function startExam(fromIdx){
+  $("startScreen").hidden = true;
+  $("resultScreen").hidden = true;
+  $("examScreen").hidden = false;
+  submitted = false;
+  $("nameChipText").textContent = studentName;
+  startedAt = Date.now(); tickCount = 0;
+  elapsedSec = baseElapsed;
+  $("timer").textContent = fmtTime(elapsedSec);
+  if (timerId) clearInterval(timerId);
+  timerId = setInterval(function(){
+    elapsedSec = currentElapsed();
+    $("timer").textContent = fmtTime(elapsedSec);
+    if (++tickCount % 20 === 0) saveProgress();
+  }, 500);
+  goTo(typeof fromIdx === "number" ? fromIdx : current);
+  saveProgress();
+  trackEvent("entry", {answered: answeredCount()});
+  window.scrollTo(0, 0);
+}
+function resetAttempt(keepName){
+  answers = []; flagged = {}; current = 0;
+  for (var i = 0; i < TOTAL; i++) answers.push(-1);
+  baseElapsed = 0; elapsedSec = 0; submitted = false; submittedAt = 0;
+  if (!keepName) studentName = "";
+}
+
+function goTo(idx){
+  current = Math.max(0, Math.min(maxReachable(), idx));
+  renderQuestion();
+  if (studentName && !submitted) saveProgress();
+}
+
+function renderQuestion(){
+  var q = QUESTIONS[current];
+  $("qBadge").textContent = "السؤال " + arNum(current+1) + " من " + arNum(TOTAL);
+  $("qText").textContent = q.q;
+
+  var html = "";
+  q.c.forEach(function(choice, ci){
+    html += '<button class="opt' + (answers[current] === ci ? " selected" : "")
+      + '" type="button" data-choice="' + ci + '" aria-pressed="'
+      + (answers[current] === ci) + '">'
+      + '<span class="letter">' + LETTERS[ci] + '</span>'
+      + '<span>' + esc(choice) + '</span></button>';
+  });
+  $("options").innerHTML = html;
+  $("options").querySelectorAll(".opt").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      selectOption(parseInt(btn.getAttribute("data-choice"), 10));
+    });
+  });
+
+  var isFlagged = !!flagged[current];
+  $("flagBtn").classList.toggle("on", isFlagged);
+  $("flagBtn").setAttribute("aria-pressed", isFlagged);
+  $("flagBtn").lastChild.textContent = isFlagged ? " معلّم للمراجعة" : " علّم للمراجعة";
+
+  $("prevBtn").disabled = current === 0;
+  var answeredHere = answers[current] >= 0;
+  $("nextBtn").textContent = current === TOTAL - 1 ? "إرسال الامتحان" : "التالي";
+  $("nextBtn").disabled = !answeredHere;
+  var hint = $("qHint");
+  hint.classList.toggle("ok", answeredHere);
+  hint.textContent = answeredHere
+    ? (current === TOTAL - 1
+        ? "جاوبت على آخر سؤال. راجع أي إجابة من قائمة الأسئلة، وبعدين اضغط إرسال الامتحان."
+        : "تمام، إجابتك اتحفظت. تقدر تكمل للسؤال اللي بعده أو ترجع تعدّل أي إجابة فاتت.")
+    : "لازم تختار إجابة للسؤال ده الأول، مينفعش تعدّيه من غير إجابة.";
+  updateProgress();
+  updatePalette();
+}
+
+function selectOption(ci){
+  var wasUnanswered = answers[current] < 0;
+  var at = current;
+  answers[current] = ci;
+  renderQuestion();
+  saveProgress();
+  if (autoNext && wasUnanswered && at < TOTAL - 1){
+    setTimeout(function(){
+      if (!submitted && current === at && answers[at] === ci) goTo(at + 1);
+    }, 320);
+  }
+}
+
+function answeredCount(){
+  var n = 0;
+  answers.forEach(function(a){ if (a >= 0) n++; });
+  return n;
+}
+
+function updateProgress(){
+  var done = answeredCount();
+  $("progressFill").style.width = (done / TOTAL * 100) + "%";
+  $("answeredChip").textContent = "اتجاوب " + arNum(done) + " من " + arNum(TOTAL);
+  $("progressText").textContent = done === 0 ? "لسه مفيش إجابات"
+    : done === TOTAL ? "جاوبت على كل الأسئلة، جاهز للإرسال"
+    : "فاضل " + arNum(TOTAL - done) + " سؤال — أكملت " + arNum(Math.round(done / TOTAL * 100)) + "٪";
+  var fc = Object.keys(flagged).length;
+  $("flagText").textContent = fc ? "معلّم للمراجعة: " + arNum(fc) : "";
+}
+
+function updatePalette(){
+  var reach = maxReachable();
+  $("paletteBody").querySelectorAll(".pal-btn").forEach(function(btn){
+    var idx = parseInt(btn.getAttribute("data-idx"), 10);
+    var locked = idx > reach;
+    btn.classList.toggle("answered", answers[idx] >= 0);
+    btn.classList.toggle("flagged", !!flagged[idx]);
+    btn.classList.toggle("current", idx === current);
+    btn.classList.toggle("locked", locked);
+    btn.disabled = locked;
+    btn.title = locked ? "مقفول: جاوب على الأسئلة اللي قبله الأول" : "";
+  });
+}
+
+/* ---------- Submit & result ---------- */
+function trySubmit(){
+  var done = answeredCount(), missing = TOTAL - done;
+  if (missing > 0){
+    $("modalTitle").textContent = "لسه الامتحان مخلصش";
+    $("modalGoBtn").textContent = "روح لأول سؤال لسه متجاوبش";
+    $("modalText").textContent = "فاضل " + arNum(missing)
+      + " سؤال لسه متجاوبش، ومينفعش تبعت الامتحان قبل ما تجاوب على الـ" + arNum(TOTAL)
+      + " سؤال كلهم. أول سؤال فاضل هو السؤال " + arNum(firstUnanswered() + 1) + ".";
+    $("overlay").hidden = false;
+  } else {
+    $("modalTitle").textContent = "تأكيد إرسال الامتحان";
+    $("modalText").textContent = "جاوبت على الـ" + arNum(TOTAL)
+      + " سؤال كلهم يا " + studentName + ". بعد الإرسال هتظهر نتيجتك والغلطات ومفتاح الإجابات، ومش هتقدر تعدّل إجاباتك.";
+    $("modalGoBtn").textContent = "إرسال وعرض النتيجة";
+    $("overlay").hidden = false;
+  }
+}
+
+function doSubmit(fromSaved){
+  $("overlay").hidden = true;
+  elapsedSec = currentElapsed();
+  submitted = true;
+  if (!submittedAt) submittedAt = Date.now();
+  if (timerId) clearInterval(timerId);
+  saveProgress();
+
+  var ok = 0, bad = 0, skip = 0;
+  QUESTIONS.forEach(function(q, idx){
+    if (answers[idx] < 0) skip++;
+    else if (answers[idx] === q.a) ok++;
+    else bad++;
+  });
+  var pct = Math.round(ok / TOTAL * 100);
+
+  $("examScreen").hidden = true;
+  $("startScreen").hidden = true;
+  $("resultScreen").hidden = false;
+  window.scrollTo(0, 0);
+
+  $("resultName").textContent = studentName;
+  try {
+    $("resultDate").textContent = "نتيجة امتحان اللغة العربية — "
+      + new Date(submittedAt || Date.now()).toLocaleDateString("ar-EG",
+          {weekday:"long", day:"numeric", month:"long", year:"numeric"});
+  } catch (e) { $("resultDate").textContent = "نتيجة امتحان اللغة العربية"; }
+  $("scorePct").textContent = arNum(pct) + "٪";
+  $("scoreFrac").textContent = arNum(ok) + " من " + arNum(TOTAL);
+  $("gradeText").textContent =
+    pct >= 90 ? "ممتاز، أحسنت" :
+    pct >= 80 ? "جيد جدًا" :
+    pct >= 70 ? "جيد" :
+    pct >= 60 ? "مقبول، وكمل مراجعة" :
+    "محتاج مراجعة أكتر، راجع الغلطات تحت";
+  $("statOk").textContent = arNum(ok);
+  $("statBad").textContent = arNum(bad);
+  $("statSkip").textContent = arNum(skip);
+  $("statTime").textContent = fmtTime(elapsedSec);
+
+  var C = 2 * Math.PI * 82;
+  var ring = $("ringFg");
+  ring.style.strokeDasharray = C;
+  ring.style.strokeDashoffset = C;
+  setTimeout(function(){ ring.style.strokeDashoffset = C * (1 - ok / TOTAL); }, 60);
+
+  /* Wrong list */
+  var wrongIdx = [];
+  QUESTIONS.forEach(function(q, idx){ if (answers[idx] !== q.a) wrongIdx.push(idx); });
+  if (wrongIdx.length === 0){
+    $("wrongSub").textContent = "";
+    $("wrongList").innerHTML = '<div class="all-clear">مفيش ولا غلطة، جاوبت على الـ٢٥٠ سؤال كلهم صح.</div>';
+  } else {
+    $("wrongSub").textContent = "دول " + arNum(wrongIdx.length)
+      + " سؤال (غلط أو من غير إجابة)، وكل سؤال تحته إجابتك والإجابة الصحيحة.";
+    $("wrongList").innerHTML = wrongIdx.map(reviewItem).join("");
+  }
+
+  /* Answer key */
+  var kh = '<div class="key-grid">';
+  for (var n = 1; n <= TOTAL; n++){
+    var q = QUESTIONS[n-1], wrong = answers[n-1] !== q.a;
+    kh += '<div class="key-item' + (wrong ? " wrong" : "") + '">'
+      + '<span class="kn">' + n + '.</span>'
+      + '<span class="kl">' + LETTERS[q.a] + ')</span>'
+      + '<span>' + esc(q.c[q.a]) + '</span></div>';
+  }
+  kh += '</div>';
+  $("answerKey").innerHTML = kh;
+
+  if (!fromSaved) trackEvent("result", {score: ok, wrong: bad, skipped: skip,
+    pct: pct, seconds: elapsedSec});
+  reviewAllBuilt = false;
+  $("reviewAllPanel").hidden = true;
+  $("reviewAllBtn").textContent = "راجع كل الأسئلة";
+  window._lastScore = {ok:ok, bad:bad, skip:skip, pct:pct};
+}
+
+function reviewItem(idx){
+  var q = QUESTIONS[idx];
+  var mine = answers[idx];
+  var tag = mine < 0 ? '<span class="tag skip">من غير إجابة</span>'
+    : mine === q.a ? '<span class="tag ok">صح</span>'
+    : '<span class="tag bad">غلط</span>';
+  var html = '<div class="review-item">'
+    + '<div class="review-meta"><span class="q-badge">السؤال ' + arNum(idx+1) + '</span>'
+    + tag
+    + '</div>'
+    + '<p class="review-q">' + esc(q.q) + '</p>';
+  if (mine !== q.a){
+    html += '<div class="ans-line yours"><span class="who">إجابتك:</span>'
+      + '<span class="val">' + (mine < 0 ? "— ما جاوبتش —"
+        : LETTERS[mine] + ") " + esc(q.c[mine])) + '</span></div>';
+  }
+  html += '<div class="ans-line correct"><span class="who">الإجابة الصحيحة:</span>'
+    + '<span class="val">' + LETTERS[q.a] + ") " + esc(q.c[q.a]) + '</span></div>';
+  if (q.e) html += '<div class="ans-line expl"><span class="who">الشرح:</span>'
+    + '<span class="val">' + esc(q.e) + '</span></div>';
+  html += '</div>';
+  return html;
+}
+
+/* ---------- Wire up ---------- */
+buildPalette();
+refreshResumeCard();
+(function(){
+  var d = loadSaved();
+  if (d && !d.submitted) $("studentName").value = d.name;
+  validateName(false);
+})();
+
+function validateName(showError){
+  var v = $("studentName").value.trim().replace(/\s+/g, " ");
+  var ok = v.length >= 3;
+  $("startBtn").disabled = !ok;
+  if (showError && !ok){
+    $("nameError").hidden = false;
+    $("studentName").classList.add("invalid", "shake");
+    setTimeout(function(){ $("studentName").classList.remove("shake"); }, 500);
+  } else if (ok){
+    $("nameError").hidden = true;
+    $("studentName").classList.remove("invalid");
+  }
+  return ok ? v : "";
+}
+$("studentName").addEventListener("input", function(){ validateName(false); });
+$("entryForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var name = validateName(true);
+  if (!name){ $("studentName").focus(); return; }
+  var d = loadSaved();
+  if (d && !d.submitted && d.name === name){
+    applySaved(d);            /* same student: resume saved progress */
+    startExam(current);
+  } else {
+    clearSaved();             /* new attempt replaces any saved one */
+    resetAttempt(false);
+    studentName = name;
+    startExam(0);
+  }
+});
+$("resumeBtn").addEventListener("click", function(){
+  var d = loadSaved(); if (!d) return;
+  applySaved(d);
+  if (d.submitted){ doSubmit(true); }
+  else startExam(current);
+});
+$("discardBtn").addEventListener("click", function(){
+  clearSaved();
+  resetAttempt(false);
+  $("studentName").value = "";
+  validateName(false);
+  refreshResumeCard();
+  $("studentName").focus();
+});
+$("exitBtn").addEventListener("click", function(){
+  elapsedSec = currentElapsed();
+  saveProgress();
+  if (timerId) clearInterval(timerId);
+  baseElapsed = elapsedSec; startedAt = 0;
+  $("examScreen").hidden = true;
+  $("startScreen").hidden = false;
+  $("studentName").value = studentName;
+  validateName(false);
+  refreshResumeCard();
+  window.scrollTo(0, 0);
+});
+window.addEventListener("beforeunload", function(){
+  if (studentName && !$("examScreen").hidden) saveProgress();
+});
+document.addEventListener("visibilitychange", function(){
+  if (document.hidden && studentName && !$("examScreen").hidden) saveProgress();
+});
+$("prevBtn").addEventListener("click", function(){ goTo(current - 1); });
+$("nextBtn").addEventListener("click", function(){
+  if (answers[current] < 0) return;
+  if (current === TOTAL - 1) trySubmit(); else goTo(current + 1);
+});
+$("submitBtn").addEventListener("click", trySubmit);
+$("flagBtn").addEventListener("click", function(){
+  if (flagged[current]) delete flagged[current]; else flagged[current] = true;
+  renderQuestion();
+  saveProgress();
+});
+$("autoSwitch").addEventListener("click", function(){
+  autoNext = !autoNext;
+  this.classList.toggle("on", autoNext);
+  this.setAttribute("aria-checked", autoNext);
+  saveProgress();
+});
+$("paletteToggle").addEventListener("click", function(){
+  $("palette").classList.toggle("open");
+});
+$("modalCancelBtn").addEventListener("click", function(){ $("overlay").hidden = true; });
+$("modalGoBtn").addEventListener("click", function(){
+  $("overlay").hidden = true;
+  var f = firstUnanswered();
+  if (f < TOTAL){
+    $("modalGoBtn").textContent = "روح لأول سؤال لسه متجاوبش";
+    goTo(f);
+  } else {
+    doSubmit();
+  }
+});
+$("overlay").addEventListener("click", function(e){
+  if (e.target === this) this.hidden = true;
+});
+$("restartBtn").addEventListener("click", function(){
+  var name = studentName;
+  clearSaved();
+  resetAttempt(false);
+  studentName = name;
+  $("resultScreen").hidden = true;
+  $("startScreen").hidden = false;
+  $("studentName").value = name;
+  validateName(false);
+  refreshResumeCard();
+  window.scrollTo(0, 0);
+});
+$("reviewAllBtn").addEventListener("click", function(){
+  var panel = $("reviewAllPanel");
+  if (!reviewAllBuilt){
+    var html = "";
+    for (var i = 0; i < TOTAL; i++) html += reviewItem(i);
+    $("reviewAllList").innerHTML = html;
+    reviewAllBuilt = true;
+  }
+  panel.hidden = !panel.hidden;
+  this.textContent = panel.hidden ? "راجع كل الأسئلة" : "اخفي مراجعة كل الأسئلة";
+  if (!panel.hidden) panel.scrollIntoView({behavior:"smooth", block:"start"});
+});
+$("copyBtn").addEventListener("click", function(){
+  var s = window._lastScore; if (!s) return;
+  var lines = [
+    "نتيجة " + studentName + " في امتحان اللغة العربية: " + s.ok + " من " + TOTAL
+      + " (" + s.pct + "٪) — صح: " + s.ok + "، غلط: " + s.bad
+      + "، من غير إجابة: " + s.skip + "، الوقت: " + fmtTime(elapsedSec)
+  ];
+  var wrongIdx = [];
+  QUESTIONS.forEach(function(q, idx){ if (answers[idx] !== q.a) wrongIdx.push(idx); });
+  if (wrongIdx.length === 0){
+    lines.push("", "مفيش ولا سؤال غلط، جاوبت على الـ" + TOTAL + " سؤال كلهم صح.");
+  } else {
+    lines.push("", "الأسئلة الغلط (" + wrongIdx.length + " سؤال):");
+    wrongIdx.forEach(function(idx){
+      var q = QUESTIONS[idx], mine = answers[idx];
+      lines.push("",
+        (idx + 1) + ". " + q.q,
+        "إجابتك: " + (mine < 0 ? "— ما جاوبتش —" : LETTERS[mine] + ") " + q.c[mine]),
+        "الإجابة الصحيحة: " + LETTERS[q.a] + ") " + q.c[q.a]);
+      if (q.e) lines.push("الشرح: " + q.e);
+    });
+  }
+  var text = lines.join("\n");
+  var btn = this;
+  function done(){ btn.textContent = "اتنسخت"; setTimeout(function(){ btn.textContent = "انسخ النتيجة والغلطات"; }, 1800); }
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); } catch(e){}
+    document.body.removeChild(ta); done();
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, fallback);
+  } else {
+    fallback();
+  }
+});
+document.addEventListener("keydown", function(e){
+  if ($("examScreen").hidden || !$("overlay").hidden) return;
+  if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+  var k = e.key.toLowerCase();
+  if (k >= "1" && k <= "4") selectOption(parseInt(k, 10) - 1);
+  else if (k >= "a" && k <= "d") selectOption(k.charCodeAt(0) - 97);
+  else if ("أبجد".indexOf(e.key) >= 0) selectOption("أبجد".indexOf(e.key));
+  else if (e.key === "ArrowLeft"){ if (answers[current] >= 0 && current < TOTAL-1) goTo(current+1); }
+  else if (e.key === "ArrowRight"){ if (current > 0) goTo(current-1); }
+});
+</script>
+</body>
+</html>
