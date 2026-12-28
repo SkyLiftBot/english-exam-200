@@ -76,27 +76,6 @@
   @media (prefers-color-scheme: dark){ .btn-primary{color:#06231f} }
   .btn-primary:hover{background:var(--teal-dark)}
   .start-note{color:var(--muted); font-size:14px; line-height:1.7}
-  .sections-title{font-size:19px; font-weight:700; margin:26px 0 4px}
-  .sections-sub{color:var(--muted); font-size:14px; margin:0 0 14px}
-  .section-list{display:grid; grid-template-columns:1fr 1fr; gap:12px}
-  @media (max-width:680px){ .section-list{grid-template-columns:1fr} }
-  .section-row{
-    display:flex; align-items:center; gap:14px; text-align:right; width:100%;
-    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
-    padding:16px; color:var(--ink); box-shadow:var(--shadow);
-  }
-  .section-row:hover{border-color:var(--teal)}
-  .sec-num{
-    flex:0 0 auto; width:46px; height:46px; border-radius:14px;
-    background:var(--teal-soft); color:var(--teal-dark);
-    display:flex; align-items:center; justify-content:center;
-    font-weight:700; font-size:19px;
-  }
-  .sec-body{flex:1; min-width:0}
-  .sec-en{font-weight:600; font-size:16px; direction:ltr; text-align:right}
-  .sec-ar{color:var(--muted); font-size:14px; margin-top:2px}
-  .sec-range{flex:0 0 auto; color:var(--muted); font-size:13px; font-weight:600;
-    background:var(--card2); border:1px solid var(--line); border-radius:999px; padding:5px 12px}
 
   /* ---------- Exam ---------- */
   .exam-head{
@@ -143,8 +122,6 @@
     background:var(--teal-soft); color:var(--teal-dark); font-weight:700;
     border-radius:999px; padding:6px 14px; font-size:14px;
   }
-  .q-section{color:var(--muted); font-size:14px; font-weight:600}
-  .q-section .en{direction:ltr; unicode-bidi:embed}
   .flag-btn{
     margin-inline-start:auto; background:none; border:1px solid var(--line);
     border-radius:999px; padding:7px 14px; font-size:14px; font-weight:600;
@@ -215,9 +192,6 @@
     vertical-align:-2px; margin-inline-end:5px; border:1px solid var(--line)}
   .legend .l-answered{background:var(--teal); border-color:var(--teal)}
   .legend .l-flag{background:var(--amber-soft); border-color:var(--amber)}
-  .pal-sec{margin-bottom:16px}
-  .pal-sec-title{font-size:13px; font-weight:700; color:var(--muted); margin-bottom:8px}
-  .pal-sec-title .en{direction:ltr; unicode-bidi:embed}
   .pal-grid{display:grid; grid-template-columns:repeat(5,1fr); gap:7px}
   .pal-btn{
     min-height:40px; border-radius:10px; border:1px solid var(--line);
@@ -263,16 +237,6 @@
   }
   .panel h2{margin:0 0 6px; font-size:21px}
   .panel .panel-sub{color:var(--muted); margin:0 0 18px; font-size:14.5px; line-height:1.7}
-  .break-row{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:6px 14px;
-    align-items:center; padding:11px 0; border-bottom:1px solid var(--line)}
-  .break-row:last-child{border-bottom:none}
-  .break-name{font-weight:600; font-size:15px}
-  .break-name .en{direction:ltr; unicode-bidi:embed}
-  .break-name small{color:var(--muted); font-weight:600}
-  .break-score{font-weight:700; font-size:15px}
-  .break-bar{grid-column:1 / -1; height:8px; background:var(--card2);
-    border:1px solid var(--line); border-radius:999px; overflow:hidden}
-  .break-bar i{display:block; height:100%; background:var(--teal); border-radius:999px}
 
   .review-item{border:1px solid var(--line); border-radius:16px; padding:18px;
     margin-bottom:13px; background:var(--card2)}
@@ -282,8 +246,6 @@
   .tag.bad{background:var(--red-soft); color:var(--red)}
   .tag.ok{background:var(--green-soft); color:var(--green)}
   .tag.skip{background:var(--amber-soft); color:var(--amber)}
-  .review-sec{color:var(--muted); font-size:13px; font-weight:600}
-  .review-sec .en{direction:ltr; unicode-bidi:embed}
   .review-q{direction:ltr; text-align:left; font-weight:600; font-size:17px;
     line-height:1.55; margin:0 0 13px}
   .ans-line{display:flex; gap:10px; align-items:flex-start; border-radius:12px;
@@ -294,10 +256,6 @@
   .ans-line.correct{background:var(--green-soft); color:var(--green)}
   .all-clear{text-align:center; padding:18px 10px; font-size:17px; font-weight:700; color:var(--green)}
 
-  .key-sec{margin-bottom:20px}
-  .key-sec:last-child{margin-bottom:0}
-  .key-sec-title{font-weight:700; font-size:15.5px; margin-bottom:10px}
-  .key-sec-title .en{direction:ltr; unicode-bidi:embed}
   .key-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(215px,1fr)); gap:8px}
   .key-item{
     direction:ltr; text-align:left; display:flex; gap:9px; align-items:baseline;
@@ -340,10 +298,9 @@
   <section id="startScreen">
     <div class="hero">
       <h1>امتحان قواعد اللغة الإنجليزية</h1>
-      <p>٢٠٠ سؤال اختيار من متعدد في ٨ أقسام. جاوب على كل الأسئلة وبعدين اضغط إرسال، وهتظهر نتيجتك والأسئلة الغلط بالإجابة الصحيحة، ومفتاح الإجابات كامل في الآخر.</p>
+      <p>٢٠٠ سؤال اختيار من متعدد. جاوب على كل الأسئلة وبعدين اضغط إرسال، وهتظهر نتيجتك والأسئلة الغلط بالإجابة الصحيحة، ومفتاح الإجابات كامل في الآخر.</p>
       <div class="hero-stats">
         <span class="hstat">٢٠٠ سؤال</span>
-        <span class="hstat">٨ أقسام × ٢٥ سؤال</span>
         <span class="hstat">اختيار من متعدد</span>
         <span class="hstat">من غير حد للوقت</span>
       </div>
@@ -354,9 +311,6 @@
       <span class="start-note">تقدر تتنقل بين الأسئلة وترجع تعدّل إجاباتك قبل الإرسال.<br />إجاباتك بتفضل في الصفحة دي بس، فمتقفلش الصفحة قبل ما تخلص.</span>
     </div>
 
-    <h2 class="sections-title">أقسام الامتحان</h2>
-    <p class="sections-sub">اضغط أي قسم لو عايز تبدأ منه، أو ابدأ من الأول بزر «ابدأ الامتحان».</p>
-    <div class="section-list" id="sectionList"></div>
   </section>
 
   <!-- ===== Exam ===== -->
@@ -387,7 +341,6 @@
         <div class="q-card">
           <div class="q-meta">
             <span class="q-badge" id="qBadge">السؤال ١ من ٢٠٠</span>
-            <span class="q-section" id="qSection"></span>
             <button class="flag-btn" id="flagBtn" type="button" aria-pressed="false">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/></svg>
               علّم للمراجعة
@@ -446,10 +399,6 @@
       </div>
     </div>
 
-    <div class="panel">
-      <h2>نتيجتك في كل قسم</h2>
-      <p class="panel-sub">كل قسم ٢٥ سؤال. ركّز على الأقسام اللي نتيجتها أقل.</p>
-      <div id="breakdown"></div>
     </div>
 
     <div class="panel">
@@ -486,16 +435,6 @@
 </div>
 
 <script>
-var SECTIONS = [
-  {en:"Subject, Verb, Object", ar:"الفاعل والفعل والمفعول به", from:1, to:25},
-  {en:"Plural Nouns", ar:"جمع الأسماء", from:26, to:50},
-  {en:"Present Simple", ar:"المضارع البسيط", from:51, to:75},
-  {en:"Past Simple", ar:"الماضي البسيط", from:76, to:100},
-  {en:"Future Simple", ar:"المستقبل البسيط", from:101, to:125},
-  {en:"Past Perfect + After / Before / When / While", ar:"الماضي التام", from:126, to:150},
-  {en:"If Conditionals", ar:"الجمل الشرطية", from:151, to:175},
-  {en:"Passive Voice", ar:"المبني للمجهول", from:176, to:200}
-];
 var QUESTIONS = [{"n":1,"q":"In \"Ali reads books\", the subject is:","c":["Ali","reads","books","None"],"a":0},{"n":2,"q":"In \"She cooked dinner\", the verb is:","c":["She","cooked","dinner","meal"],"a":1},{"n":3,"q":"In \"They built a robot\", the object is:","c":["They","built","a robot","build"],"a":2},{"n":4,"q":"Choose the correct SVO order:","c":["Apples eats Sara.","Sara apples eats.","Sara eats apples.","Eats Sara apples."],"a":2},{"n":5,"q":"Choose the correct SVO order:","c":["Omar opened the door.","Opened Omar the door.","The door Omar opened.","Omar the door opened."],"a":0},{"n":6,"q":"In \"The dog chased the cat\", \"the cat\" is the:","c":["Subject","Verb","Object","Adjective"],"a":2},{"n":7,"q":"In \"We watched a movie\", the object is:","c":["We","watched","a movie","watch"],"a":2},{"n":8,"q":"In \"Birds fly south\", the subject is:","c":["Birds","fly","south","None"],"a":0},{"n":9,"q":"Choose the verb: \"Nadia ___ her homework.\"","c":["desk","quickly","finished","book"],"a":2},{"n":10,"q":"Choose the object: \"He kicked ___.\"","c":["loudly","the ball","runs","tall"],"a":1},{"n":11,"q":"Choose the correct SVO order:","c":["A letter wrote Mona.","Mona wrote a letter.","Wrote Mona a letter.","Mona a letter wrote."],"a":1},{"n":12,"q":"In \"Engineers design bridges\", the verb is:","c":["Engineers","design","bridges","big"],"a":1},{"n":13,"q":"Which part of a sentence performs the action?","c":["Object","Subject","Preposition","Article"],"a":1},{"n":14,"q":"In \"The teacher explained the lesson\", the object is:","c":["The teacher","explained","the lesson","explain"],"a":2},{"n":15,"q":"Choose the correct SVO order:","c":["Karim drinks coffee.","Drinks Karim coffee.","Coffee Karim drinks.","Karim coffee drinks."],"a":0},{"n":16,"q":"In \"My brother fixes cars\", the subject is:","c":["fixes","cars","My brother","fix"],"a":2},{"n":17,"q":"Choose the subject: \"___ solved the puzzle.\"","c":["Quickly","Salma","Hard","Solved"],"a":1},{"n":18,"q":"In \"They play football\", the verb is:","c":["They","play","football","game"],"a":1},{"n":19,"q":"Choose the correct SVO order:","c":["Mai submitted the report.","Submitted Mai the report.","The report Mai submitted.","Mai the report submitted."],"a":0},{"n":20,"q":"In \"I read two chapters\", the object is:","c":["I","read","two chapters","two"],"a":2},{"n":21,"q":"In \"Salma smiled\", there is NO:","c":["Subject","Verb","Direct object","Meaning"],"a":2},{"n":22,"q":"In \"The wind blew hard\", the subject is:","c":["The wind","blew","hard","None"],"a":0},{"n":23,"q":"Choose the verb: \"The team ___ the match.\"","c":["stadium","won","happy","players"],"a":1},{"n":24,"q":"Choose the correct SVO order:","c":["A song sang Huda.","Huda sang a song.","Sang Huda a song.","Huda a song sang."],"a":1},{"n":25,"q":"In \"We tested the sensor\", the object is:","c":["We","tested","the sensor","test"],"a":2},{"n":26,"q":"The plural of \"book\" is:","c":["bookes","books","bookies","book"],"a":1},{"n":27,"q":"The plural of \"box\" is:","c":["boxs","boxies","boxes","boxen"],"a":2},{"n":28,"q":"The plural of \"city\" is:","c":["citys","cites","cities","cityes"],"a":2},{"n":29,"q":"The plural of \"child\" is:","c":["childs","childes","children","childrens"],"a":2},{"n":30,"q":"The plural of \"man\" is:","c":["mans","men","mens","manes"],"a":1},{"n":31,"q":"The plural of \"leaf\" is:","c":["leafs","leafes","leaves","leavs"],"a":2},{"n":32,"q":"The plural of \"tooth\" is:","c":["tooths","teeth","teeths","toothes"],"a":1},{"n":33,"q":"The plural of \"bus\" is:","c":["buss","busies","buses","busen"],"a":2},{"n":34,"q":"The plural of \"watch\" is:","c":["watchs","watches","watchies","watch"],"a":1},{"n":35,"q":"The plural of \"story\" is:","c":["storys","stories","stores","storyes"],"a":1},{"n":36,"q":"The plural of \"foot\" is:","c":["foots","feet","feets","footes"],"a":1},{"n":37,"q":"The plural of \"mouse\" is:","c":["mouses","mice","mices","mousen"],"a":1},{"n":38,"q":"The plural of \"knife\" is:","c":["knifes","knifves","knives","knive"],"a":2},{"n":39,"q":"The plural of \"dish\" is:","c":["dishs","dishes","dishies","dish"],"a":1},{"n":40,"q":"The plural of \"baby\" is:","c":["babys","babies","babyes","babis"],"a":1},{"n":41,"q":"The plural of \"person\" is:","c":["persons","people","peoples","personies"],"a":1},{"n":42,"q":"The plural of \"sheep\" is:","c":["sheeps","sheepes","sheep","sheepen"],"a":2},{"n":43,"q":"The plural of \"tomato\" is:","c":["tomatos","tomatoes","tomatoies","tomatos'"],"a":1},{"n":44,"q":"The plural of \"key\" is:","c":["keies","keys","keyes","keis"],"a":1},{"n":45,"q":"The plural of \"woman\" is:","c":["womans","women","womens","womanes"],"a":1},{"n":46,"q":"Choose the correct sentence:","c":["Two childs are here.","Two children are here.","Two childrens are here.","Two child is here."],"a":1},{"n":47,"q":"Choose the correct sentence:","c":["She has three knifes.","She has three knives.","She has three knife.","She has three knive."],"a":1},{"n":48,"q":"There are five ___ at the station.","c":["bus","buss","buses","busies"],"a":2},{"n":49,"q":"The ___ fall in autumn.","c":["leaf","leafs","leaves","leafes"],"a":2},{"n":50,"q":"Which noun is uncountable?","c":["book","information","apple","chair"],"a":1},{"n":51,"q":"She ___ in a lab.","c":["work","works","working","worked"],"a":1},{"n":52,"q":"They ___ loud noise.","c":["doesn't like","don't like","not like","isn't like"],"a":1},{"n":53,"q":"___ you speak English?","c":["Does","Do","Are","Is"],"a":1},{"n":54,"q":"The sun ___ in the east.","c":["rise","rises","rising","rose"],"a":1},{"n":55,"q":"He ___ to university by bus.","c":["go","goes","going","gone"],"a":1},{"n":56,"q":"Ali ___ tennis on Fridays.","c":["don't play","doesn't play","doesn't plays","not play"],"a":1},{"n":57,"q":"Water ___ at 100°C.","c":["boil","boils","boiling","boiled"],"a":1},{"n":58,"q":"My sister ___ every night.","c":["study","studys","studies","studying"],"a":2},{"n":59,"q":"We ___ two lectures on Monday.","c":["has","have","having","haves"],"a":1},{"n":60,"q":"___ your brother drive?","c":["Do","Does","Is","Are"],"a":1},{"n":61,"q":"It ___ rarely in this desert.","c":["rain","rains","raining","rained"],"a":1},{"n":62,"q":"I ___ the news at 8 PM.","c":["watch","watches","watching","watched"],"a":0},{"n":63,"q":"Choose the correct sentence:","c":["He don't know.","He doesn't knows.","He doesn't know.","He not knows."],"a":2},{"n":64,"q":"The train ___ at 7:00 AM every day.","c":["leave","leaves","leaving","left"],"a":1},{"n":65,"q":"Sarah ___ the dishes after dinner.","c":["wash","washs","washes","washing"],"a":2},{"n":66,"q":"They ___ the new rule.","c":["doesn't know","don't know","aren't know","not know"],"a":1},{"n":67,"q":"A mechanic ___ engines.","c":["repair","repairs","repairing","repaired"],"a":1},{"n":68,"q":"You ___ on time.","c":["arrives always","always arrive","arrive always","always arrives"],"a":1},{"n":69,"q":"Where ___ she live?","c":["do","does","is","are"],"a":1},{"n":70,"q":"Bees ___ honey.","c":["makes","make","making","made"],"a":1},{"n":71,"q":"Choose the correct sentence:","c":["She study math.","She studys math.","She studies math.","She studying math."],"a":2},{"n":72,"q":"He always ___ his best.","c":["try","trys","tries","trying"],"a":2},{"n":73,"q":"We ___ meat.","c":["doesn't eat","don't eat","not eat","aren't eat"],"a":1},{"n":74,"q":"The shop ___ at 10 PM.","c":["close","closes","closing","closed"],"a":1},{"n":75,"q":"Present Simple is mainly used for:","c":["habits and facts","past events","future plans only","ongoing actions now"],"a":0},{"n":76,"q":"The past simple of \"visit\" is:","c":["visits","visited","visiting","visit"],"a":1},{"n":77,"q":"The past simple of \"go\" is:","c":["goed","gone","went","going"],"a":2},{"n":78,"q":"The past simple of \"buy\" is:","c":["buyed","bought","buys","buying"],"a":1},{"n":79,"q":"The past simple of \"stop\" is:","c":["stoped","stopped","stops","stopping"],"a":1},{"n":80,"q":"The past simple of \"write\" is:","c":["writed","written","wrote","writes"],"a":2},{"n":81,"q":"We ___ him yesterday.","c":["didn't saw","didn't see","don't saw","wasn't see"],"a":1},{"n":82,"q":"___ you finish the task?","c":["Do","Did","Were","Was"],"a":1},{"n":83,"q":"Yesterday, I ___ Omar.","c":["meet","met","meeting","meets"],"a":1},{"n":84,"q":"She ___ the meeting last week.","c":["didn't attend","didn't attended","doesn't attend","wasn't attend"],"a":0},{"n":85,"q":"The past simple of \"study\" is:","c":["studyed","studied","studies","studying"],"a":1},{"n":86,"q":"The past simple of \"take\" is:","c":["taked","taken","took","takes"],"a":2},{"n":87,"q":"The past simple of \"teach\" is:","c":["teached","taught","teaches","teaching"],"a":1},{"n":88,"q":"They ___ this bridge in 2020.","c":["build","builded","built","building"],"a":2},{"n":89,"q":"Choose the correct question:","c":["Did she went home?","Did she go home?","Does she went home?","Was she go home?"],"a":1},{"n":90,"q":"Last night, it ___ heavily.","c":["rain","rains","rained","raining"],"a":2},{"n":91,"q":"The past simple of \"break\" is:","c":["breaked","broke","broken","breaks"],"a":1},{"n":92,"q":"The past simple of \"find\" is:","c":["finded","found","finds","finding"],"a":1},{"n":93,"q":"He ___ his keys this morning.","c":["didn't forgot","didn't forget","doesn't forgot","not forget"],"a":1},{"n":94,"q":"We ___ to Alexandria last summer.","c":["drive","drived","drove","driven"],"a":2},{"n":95,"q":"When ___ the exam start?","c":["do","did","was","were"],"a":1},{"n":96,"q":"The past simple of \"choose\" is:","c":["choosed","chose","chosen","chooses"],"a":1},{"n":97,"q":"Mona ___ the email two hours ago.","c":["send","sended","sent","sending"],"a":2},{"n":98,"q":"Choose the correct sentence:","c":["I didn't knew that.","I didn't know that.","I don't knew that.","I wasn't know that."],"a":1},{"n":99,"q":"The power ___ out at noon.","c":["go","goed","went","gone"],"a":2},{"n":100,"q":"Which is a regular past verb?","c":["went","bought","visited","broke"],"a":2},{"n":101,"q":"I think it ___ tomorrow.","c":["rain","will rain","rained","raining"],"a":1},{"n":102,"q":"Negative: \"We will travel.\" -> \"We ___ travel.\"","c":["don't","won't","didn't","isn't"],"a":1},{"n":103,"q":"___ you help me with this?","c":["Will","Are","Did","Does"],"a":0},{"n":104,"q":"She ___ you later.","c":["will calls","will call","called","calling"],"a":1},{"n":105,"q":"They ___ to the lab tomorrow.","c":["won't come","will not comes","don't will come","didn't come"],"a":0},{"n":106,"q":"Don't worry, I ___ the window.","c":["open","will open","opened","opens"],"a":1},{"n":107,"q":"He ___ 20 next year.","c":["is","was","will be","been"],"a":2},{"n":108,"q":"Choose the correct sentence:","c":["She will goes soon.","She will go soon.","She will going soon.","She goes will soon."],"a":1},{"n":109,"q":"What time ___ the session start?","c":["will","is","did","are"],"a":0},{"n":110,"q":"We ___ on time, I promise.","c":["finish","will finish","finished","finishing"],"a":1},{"n":111,"q":"The team ___ if they practice.","c":["wins","will win","won","winning"],"a":1},{"n":112,"q":"Negative: \"He will accept.\" -> \"He ___ accept.\"","c":["won't","doesn't","didn't","isn't"],"a":0},{"n":113,"q":"I ___ the file in a minute.","c":["send","will send","sent","sending"],"a":1},{"n":114,"q":"Maybe they ___ with us.","c":["will agree","agrees","agreed","agreeing"],"a":0},{"n":115,"q":"Choose the correct question:","c":["Will they to join?","Will they join?","Will they joining?","Do they will join?"],"a":1},{"n":116,"q":"___ she pass the test?","c":["Will","Is","Does","Did"],"a":0},{"n":117,"q":"You ___ the answer easily.","c":["find","will find","found","finding"],"a":1},{"n":118,"q":"We ___ your advice.","c":["won't forget","won't forgot","not will forget","don't will forget"],"a":0},{"n":119,"q":"The battery ___ soon.","c":["die","will die","died","dying"],"a":1},{"n":120,"q":"I ___ that box for you.","c":["carry","will carry","carried","carries"],"a":1},{"n":121,"q":"\"will\" is always followed by:","c":["past form","base form","-ing form","to + verb"],"a":1},{"n":122,"q":"They ___ late.","c":["will probably arrive","probably will arrives","arrive will probably","will arrive probably"],"a":0},{"n":123,"q":"Negative: \"I will wait.\" -> \"I ___ wait.\"","c":["don't","won't","didn't","am not"],"a":1},{"n":124,"q":"Where ___ we meet tomorrow?","c":["will","are","did","do"],"a":0},{"n":125,"q":"He ___ the circuit tomorrow.","c":["check","will check","checked","checking"],"a":1},{"n":126,"q":"After she ___ the report, she sent it.","c":["finishes","had finished","will finish","finishing"],"a":1},{"n":127,"q":"Before he left, he ___ the door.","c":["locks","had locked","locking","will lock"],"a":1},{"n":128,"q":"When we arrived, the lecture ___.","c":["already starts","had already started","starting","will start"],"a":1},{"n":129,"q":"While I was reading, Ali ___.","c":["calls","called","calling","had call"],"a":1},{"n":130,"q":"After they ___ the file, they closed the PC.","c":["save","had saved","saving","will save"],"a":1},{"n":131,"q":"By the time she arrived, we ___.","c":["eat","had eaten","eating","will eat"],"a":1},{"n":132,"q":"Before ___ out, turn off the lights.","c":["go","going","went","gone"],"a":1},{"n":133,"q":"After ___ the data, he signed it.","c":["check","checking","checked","checks"],"a":1},{"n":134,"q":"Choose the correct sentence:","c":["After he had arrived, he leaves.","After he had arrived, he left.","After he arrives, he left.","After he arrived, he had left."],"a":1},{"n":135,"q":"When she realized her mistake, she ___.","c":["apologizes","apologized","apologizing","had apologize"],"a":1},{"n":136,"q":"While they ___ the motor, it stopped.","c":["test","were testing","tested","had test"],"a":1},{"n":137,"q":"She didn't leave until she ___ the task.","c":["completes","had completed","completing","will complete"],"a":1},{"n":138,"q":"Before he bought the car, he ___ it.","c":["tests","had tested","testing","will test"],"a":1},{"n":139,"q":"After the rain ___, we went out.","c":["stops","had stopped","stopping","will stop"],"a":1},{"n":140,"q":"Choose the correct sentence:","c":["Before I slept, I had studied.","Before I had slept, I studied.","Before I sleep, I had studied.","Before I slept, I study."],"a":0},{"n":141,"q":"When he opened the box, he saw it ___.","c":["breaks","had broken","breaking","will break"],"a":1},{"n":142,"q":"While she was cooking, the guests ___.","c":["arrive","arrived","arriving","had arrive"],"a":1},{"n":143,"q":"They ___ snow before last winter.","c":["never see","had never seen","never seeing","will never see"],"a":1},{"n":144,"q":"After we ___ the draft, we rested.","c":["submit","had submitted","submitting","will submit"],"a":1},{"n":145,"q":"Before the teacher entered, students ___ down.","c":["sit","had sat","sitting","will sit"],"a":1},{"n":146,"q":"In \"After + Past Perfect, Past Simple\", which happened FIRST?","c":["Past Simple","Past Perfect","Both together","Neither"],"a":1},{"n":147,"q":"When I called him, he ___ asleep.","c":["already falls","had already fallen","falling","will fall"],"a":1},{"n":148,"q":"While I ___, I dropped my ID.","c":["walk","was walking","walked","had walk"],"a":1},{"n":149,"q":"She had cleaned the room before her mother ___.","c":["returns","returned","returning","had return"],"a":1},{"n":150,"q":"Choose the correct sentence:","c":["While I was study, it rang.","While I was studying, it rang.","While I studied, it ringing.","While I studying, it rang."],"a":1},{"n":151,"q":"If you heat ice, it ___.","c":["melt","melts","melted","would melt"],"a":1},{"n":152,"q":"If it rains, we ___ home.","c":["stay","will stay","stayed","would stayed"],"a":1},{"n":153,"q":"If I had more time, I ___ French.","c":["learn","will learn","would learn","learned"],"a":2},{"n":154,"q":"If she had studied, she ___.","c":["will pass","would pass","would have passed","passes"],"a":2},{"n":155,"q":"If you ___, you will catch the bus.","c":["hurry","hurried","will hurry","had hurried"],"a":0},{"n":156,"q":"If he ___ her number, he would call.","c":["know","knows","knew","had known"],"a":2},{"n":157,"q":"If they had left earlier, they ___ the train.","c":["won't miss","wouldn't miss","wouldn't have missed","don't miss"],"a":2},{"n":158,"q":"If you mix blue and yellow, you ___ green.","c":["get","got","would get","getting"],"a":0},{"n":159,"q":"Unless you ___, you won't improve.","c":["practice","practiced","will practice","had practiced"],"a":0},{"n":160,"q":"If I were you, I ___ the offer.","c":["accept","will accept","would accept","accepted"],"a":2},{"n":161,"q":"If we ___ the battery, the robot wouldn't have stopped.","c":["check","checked","had checked","will check"],"a":2},{"n":162,"q":"If she doesn't hurry, she ___ late.","c":["is","will be","was","would be"],"a":1},{"n":163,"q":"What would you do if you ___ a prize?","c":["win","won","will win","had won"],"a":1},{"n":164,"q":"If I had seen him, I ___ hello.","c":["say","will say","would say","would have said"],"a":3},{"n":165,"q":"If plants don't get water, they ___.","c":["die","died","would die","dying"],"a":0},{"n":166,"q":"Choose the correct sentence:","c":["If he will come, I will tell him.","If he comes, I will tell him.","If he came, I will tell him.","If he comes, I would tell him."],"a":1},{"n":167,"q":"Choose the correct sentence:","c":["If I have wings, I would fly.","If I had wings, I would fly.","If I had wings, I will fly.","If I have wings, I flew."],"a":1},{"n":168,"q":"If they ___, we will revise the plan.","c":["don't agree","didn't agree","won't agree","hadn't agreed"],"a":0},{"n":169,"q":"She would have joined us if she ___.","c":["knows","knew","had known","will know"],"a":2},{"n":170,"q":"If the lab were open, we ___ today.","c":["finish","will finish","would finish","finished"],"a":2},{"n":171,"q":"If you press this button, the LED ___ on.","c":["turn","turns","turned","would turn"],"a":1},{"n":172,"q":"If I finish early, I ___ you.","c":["text","will text","texted","would text"],"a":1},{"n":173,"q":"If they hadn't argued, the project ___.","c":["will succeed","would succeed","would have succeeded","succeeds"],"a":2},{"n":174,"q":"If he worked harder, he ___ a promotion.","c":["get","will get","would get","got"],"a":2},{"n":175,"q":"Second Conditional describes:","c":["real facts","unreal/imaginary situations","past regrets","daily habits"],"a":1},{"n":176,"q":"Machines ___ by engineers.","c":["design","are designed","designed","is designed"],"a":1},{"n":177,"q":"The letter ___ by Ali yesterday.","c":["wrote","was written","is written","were written"],"a":1},{"n":178,"q":"It ___ tomorrow by the team.","c":["will fix","will be fixed","fixed","is fixed"],"a":1},{"n":179,"q":"English ___ in many countries.","c":["speaks","is spoken","spoke","are spoken"],"a":1},{"n":180,"q":"The bridge ___ last year.","c":["built","was built","is built","were built"],"a":1},{"n":181,"q":"The results ___ tomorrow.","c":["announce","will be announced","announced","were announced"],"a":1},{"n":182,"q":"The room ___ every day.","c":["cleans","is cleaned","cleaned","was cleaned"],"a":1},{"n":183,"q":"The glass ___ by him.","c":["broke","was broken","is broken","broken"],"a":1},{"n":184,"q":"The email ___ soon.","c":["will send","will be sent","sent","is sent"],"a":1},{"n":185,"q":"Choose the correct sentence:","c":["The cake was eat.","The cake was eaten.","The cake is eat.","The cake eaten."],"a":1},{"n":186,"q":"Letters ___ every morning.","c":["deliver","are delivered","is delivered","delivered"],"a":1},{"n":187,"q":"This phone ___ in Korea.","c":["makes","is made","made","are made"],"a":1},{"n":188,"q":"The report ___ yet. (Past Simple Passive)","c":["didn't submit","wasn't submitted","isn't submitted","weren't submitted"],"a":1},{"n":189,"q":"The car ___ by the mechanic.","c":["repaired","was repaired","is repair","repairing"],"a":1},{"n":190,"q":"The app ___ next month.","c":["will launch","will be launched","launched","is launch"],"a":1},{"n":191,"q":"In Passive Voice, the focus is on:","c":["the doer only","the action or receiver","adjectives","adverbs"],"a":1},{"n":192,"q":"All tickets ___ yesterday.","c":["sold","were sold","was sold","are sold"],"a":1},{"n":193,"q":"The rules ___ clearly.","c":["explain","are explained","is explained","explaining"],"a":1},{"n":194,"q":"My bag ___ last night.","c":["stole","was stolen","is stolen","stolen"],"a":1},{"n":195,"q":"The exams ___ next week.","c":["will grade","will be graded","graded","are grade"],"a":1},{"n":196,"q":"Choose the correct sentence:","c":["The homework is do daily.","The homework is done daily.","The homework are done daily.","The homework done daily."],"a":1},{"n":197,"q":"Coffee ___ in Brazil.","c":["grows","is grown","grew","are grown"],"a":1},{"n":198,"q":"The meeting ___ two hours ago.","c":["cancelled","was cancelled","is cancelled","were cancelled"],"a":1},{"n":199,"q":"The drone ___ tomorrow.","c":["will test","will be tested","tested","is test"],"a":1},{"n":200,"q":"Mistakes ___ after review.","c":["correct","are corrected","is corrected","correcting"],"a":1}];
 var LETTERS = ["A","B","C","D"];
 var TOTAL = QUESTIONS.length;
@@ -509,7 +448,6 @@ function $(id){ return document.getElementById(id); }
 function arNum(n){
   return String(n).replace(/\d/g, function(d){ return "٠١٢٣٤٥٦٧٨٩"[d]; });
 }
-function sectionOf(idx){ return Math.floor(idx / 25); }
 function fmtTime(sec){
   var h = Math.floor(sec/3600), m = Math.floor((sec%3600)/60), s = sec%60;
   function p(x){ return (x<10?"0":"")+x; }
@@ -520,37 +458,13 @@ function esc(s){
     .replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 }
 
-/* ---------- Start screen ---------- */
-function buildSectionList(){
-  var html = "";
-  SECTIONS.forEach(function(sec, i){
-    html += '<button class="section-row" type="button" data-start="' + (sec.from-1) + '">'
-      + '<span class="sec-num">' + arNum(i+1) + '</span>'
-      + '<span class="sec-body"><span class="sec-en en">' + esc(sec.en) + '</span>'
-      + '<div class="sec-ar">' + esc(sec.ar) + '</div></span>'
-      + '<span class="sec-range">الأسئلة <span dir="ltr">' + arNum(sec.from) + '–' + arNum(sec.to) + '</span></span>'
-      + '</button>';
-  });
-  $("sectionList").innerHTML = html;
-  var rows = $("sectionList").querySelectorAll(".section-row");
-  rows.forEach(function(row){
-    row.addEventListener("click", function(){
-      startExam(parseInt(row.getAttribute("data-start"), 10));
-    });
-  });
-}
-
 /* ---------- Exam ---------- */
 function buildPalette(){
-  var html = "";
-  SECTIONS.forEach(function(sec, si){
-    html += '<div class="pal-sec"><div class="pal-sec-title">القسم ' + arNum(si+1)
-      + ' · <span class="en">' + esc(sec.en) + '</span></div><div class="pal-grid">';
-    for (var n = sec.from; n <= sec.to; n++){
-      html += '<button class="pal-btn" type="button" data-idx="' + (n-1) + '">' + n + '</button>';
-    }
-    html += '</div></div>';
-  });
+  var html = '<div class="pal-grid">';
+  for (var n = 1; n <= TOTAL; n++){
+    html += '<button class="pal-btn" type="button" data-idx="' + (n-1) + '">' + n + '</button>';
+  }
+  html += '</div>';
   $("paletteBody").innerHTML = html;
   $("paletteBody").querySelectorAll(".pal-btn").forEach(function(btn){
     btn.addEventListener("click", function(){
@@ -581,10 +495,8 @@ function goTo(idx){
 }
 
 function renderQuestion(){
-  var q = QUESTIONS[current], sec = SECTIONS[sectionOf(current)];
+  var q = QUESTIONS[current];
   $("qBadge").textContent = "السؤال " + arNum(current+1) + " من " + arNum(TOTAL);
-  $("qSection").innerHTML = "القسم " + arNum(sectionOf(current)+1)
-    + ' · <span class="en">' + esc(sec.en) + '</span> · ' + esc(sec.ar);
   $("qText").textContent = q.q;
 
   var html = "";
@@ -668,10 +580,9 @@ function doSubmit(){
   elapsedSec = Math.floor((Date.now() - startedAt) / 1000);
 
   var ok = 0, bad = 0, skip = 0;
-  var secOk = SECTIONS.map(function(){ return 0; });
   QUESTIONS.forEach(function(q, idx){
     if (answers[idx] < 0) skip++;
-    else if (answers[idx] === q.a){ ok++; secOk[sectionOf(idx)]++; }
+    else if (answers[idx] === q.a) ok++;
     else bad++;
   });
   var pct = Math.round(ok / TOTAL * 100);
@@ -699,16 +610,6 @@ function doSubmit(){
   ring.style.strokeDashoffset = C;
   setTimeout(function(){ ring.style.strokeDashoffset = C * (1 - ok / TOTAL); }, 60);
 
-  /* Breakdown */
-  var bh = "";
-  SECTIONS.forEach(function(sec, si){
-    bh += '<div class="break-row"><div class="break-name">القسم ' + arNum(si+1)
-      + ' · <span class="en">' + esc(sec.en) + '</span> <small>(' + esc(sec.ar) + ')</small></div>'
-      + '<div class="break-score">' + arNum(secOk[si]) + ' / ' + arNum(25) + '</div>'
-      + '<div class="break-bar"><i style="width:' + (secOk[si]/25*100) + '%"></i></div></div>';
-  });
-  $("breakdown").innerHTML = bh;
-
   /* Wrong list */
   var wrongIdx = [];
   QUESTIONS.forEach(function(q, idx){ if (answers[idx] !== q.a) wrongIdx.push(idx); });
@@ -722,21 +623,15 @@ function doSubmit(){
   }
 
   /* Answer key */
-  var kh = "";
-  SECTIONS.forEach(function(sec, si){
-    kh += '<div class="key-sec"><div class="key-sec-title">القسم ' + arNum(si+1)
-      + ' · <span class="en">' + esc(sec.en) + '</span> · ' + esc(sec.ar)
-      + ' <span style="color:var(--muted)">(الأسئلة <span dir="ltr">' + arNum(sec.from) + '–' + arNum(sec.to) + '</span>)</span></div>'
-      + '<div class="key-grid">';
-    for (var n = sec.from; n <= sec.to; n++){
-      var q = QUESTIONS[n-1], wrong = answers[n-1] !== q.a;
-      kh += '<div class="key-item en' + (wrong ? " wrong" : "") + '">'
-        + '<span class="kn">' + n + '.</span>'
-        + '<span class="kl">' + LETTERS[q.a] + ')</span>'
-        + '<span>' + esc(q.c[q.a]) + '</span></div>';
-    }
-    kh += '</div></div>';
-  });
+  var kh = '<div class="key-grid">';
+  for (var n = 1; n <= TOTAL; n++){
+    var q = QUESTIONS[n-1], wrong = answers[n-1] !== q.a;
+    kh += '<div class="key-item en' + (wrong ? " wrong" : "") + '">'
+      + '<span class="kn">' + n + '.</span>'
+      + '<span class="kl">' + LETTERS[q.a] + ')</span>'
+      + '<span>' + esc(q.c[q.a]) + '</span></div>';
+  }
+  kh += '</div>';
   $("answerKey").innerHTML = kh;
 
   reviewAllBuilt = false;
@@ -746,7 +641,7 @@ function doSubmit(){
 }
 
 function reviewItem(idx){
-  var q = QUESTIONS[idx], sec = SECTIONS[sectionOf(idx)];
+  var q = QUESTIONS[idx];
   var mine = answers[idx];
   var tag = mine < 0 ? '<span class="tag skip">من غير إجابة</span>'
     : mine === q.a ? '<span class="tag ok">صح</span>'
@@ -754,8 +649,7 @@ function reviewItem(idx){
   var html = '<div class="review-item">'
     + '<div class="review-meta"><span class="q-badge">السؤال ' + arNum(idx+1) + '</span>'
     + tag
-    + '<span class="review-sec">القسم ' + arNum(sectionOf(idx)+1)
-    + ' · <span class="en">' + esc(sec.en) + '</span></span></div>'
+    + '</div>'
     + '<p class="review-q en">' + esc(q.q) + '</p>';
   if (mine !== q.a){
     html += '<div class="ans-line yours"><span class="who">إجابتك:</span>'
@@ -769,7 +663,6 @@ function reviewItem(idx){
 }
 
 /* ---------- Wire up ---------- */
-buildSectionList();
 buildPalette();
 
 $("startBtn").addEventListener("click", function(){ startExam(0); });
