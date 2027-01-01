@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>امتحان تقارير فنية إلكتروني بالعربي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#eef1f8; --card:#ffffff; --ink:#16213a; --muted:#5b6a86;
+    --navy:#16295c; --accent:#0c7a66; --accent-soft:#e2f2ee;
+    --line:#d7deee; --sel:#e8eefc; --sel-line:#2f56c4;
+    --good:#0c7a4d; --good-bg:#e3f4ea; --bad:#b3261e; --bad-bg:#fbe9e7;
+    --amber:#9a6200; --amber-bg:#fdf1d7; --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0c1220; --card:#151e33; --ink:#e9eefb; --muted:#9fb0cf;
+      --navy:#9db8f5; --accent:#3ec9a7; --accent-soft:#12352c;
+      --line:#2a3857; --sel:#1d2c52; --sel-line:#7ea2f0;
+      --good:#4ade9c; --good-bg:#10301f; --bad:#ff9d94; --bad-bg:#3d1714;
+      --amber:#f2c169; --amber-bg:#38290d;
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;
+    font-size:18px; line-height:1.75;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button{font:inherit;cursor:pointer;min-height:44px}
+  .wrap{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+  .hidden{display:none!important}
+
+  /* ---------- start screen ---------- */
+  .hero{background:linear-gradient(135deg,#16295c,#0c7a66);color:#fff;border-radius:22px;padding:28px 24px;margin-bottom:18px}
+  .hero h1{margin:0 0 6px;font-size:1.7rem;line-height:1.4}
+  .hero p{margin:0;opacity:.92;font-size:1rem}
+  .hero .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .hero .meta span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:2px 14px;font-size:.92rem}
+  .pick{display:grid;gap:14px}
+  @media(min-width:640px){.pick{grid-template-columns:1fr 1fr 1fr}}
+  .pick button{
+    text-align:right;background:var(--card);color:var(--ink);
+    border:2px solid var(--line);border-radius:var(--radius);padding:20px 18px;
+    transition:border-color .15s, transform .15s;
+  }
+  .pick button:hover,.pick button:focus-visible{border-color:var(--sel-line);outline:none}
+  .pick .t{display:block;font-size:1.3rem;font-weight:700;color:var(--navy)}
+  .pick .d{display:block;color:var(--muted);font-size:.95rem;margin-top:4px}
+  .pick .go{display:inline-block;margin-top:12px;background:var(--accent);color:#fff;border-radius:10px;padding:4px 18px;font-weight:600}
+  .note{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 20px;margin-top:16px;color:var(--muted);font-size:.98rem}
+  .note b{color:var(--ink)}
+
+  /* ---------- exam screen ---------- */
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .topbar .where{font-weight:700;color:var(--navy);font-size:1.1rem}
+  .topbar .timer{color:var(--muted);font-variant-numeric:tabular-nums;font-size:.98rem}
+  .progress{height:10px;background:var(--line);border-radius:999px;overflow:hidden;margin-bottom:18px}
+  .progress i{display:block;height:100%;width:0;background:var(--accent);border-radius:999px;transition:width .25s}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px 20px}
+  .qnum{color:var(--muted);font-size:.95rem;margin-bottom:4px}
+  .qtext{font-size:1.35rem;font-weight:600;line-height:1.7;margin:0 0 6px;direction:ltr;text-align:left}
+  .en-toggle{background:none;border:none;color:var(--sel-line);font-size:.95rem;padding:6px 0;min-height:36px;text-decoration:underline}
+  .en-text{direction:rtl;text-align:right;color:var(--ink);background:var(--accent-soft);border-radius:12px;padding:10px 14px;font-size:1.12rem;margin:4px 0 10px}
+  .opts{display:grid;gap:12px;margin-top:16px}
+  .opt{
+    display:flex;align-items:flex-start;gap:12px;text-align:right;width:100%;
+    background:var(--card);color:var(--ink);border:2px solid var(--line);
+    border-radius:14px;padding:14px 16px;font-size:1.12rem;line-height:1.65;
+    transition:border-color .12s, background .12s;
+  }
+  .opt:hover{border-color:var(--sel-line)}
+  .opt .letter{
+    flex:0 0 auto;width:36px;height:36px;border-radius:50%;
+    border:2px solid var(--line);display:grid;place-items:center;
+    font-weight:700;color:var(--muted);margin-top:2px;
+  }
+  .opt.selected{background:var(--sel);border-color:var(--sel-line)}
+  .opt.selected .letter{background:var(--sel-line);border-color:var(--sel-line);color:#fff}
+  .opt .ar{display:none;color:var(--muted);font-size:.95em;margin-top:2px}
+  .opts.show-ar .opt .ar{display:block}
+  .rev .q-ar{color:var(--muted);font-size:1.05rem;margin:2px 0 0}
+  .nav{display:flex;gap:12px;margin-top:20px}
+  .nav button{flex:1;border-radius:14px;padding:12px;font-weight:700;font-size:1.1rem;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+  .nav .next{background:var(--accent);border-color:var(--accent);color:#fff}
+  .nav button:disabled{opacity:.45;cursor:not-allowed}
+  .hint{color:var(--amber);background:var(--amber-bg);border-radius:12px;padding:8px 14px;margin-top:14px;font-size:.98rem;text-align:center}
+  .dots{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;justify-content:center}
+  .dots button{
+    width:42px;height:42px;min-height:42px;border-radius:12px;padding:0;
+    border:2px solid var(--line);background:var(--card);color:var(--muted);font-weight:600;font-size:.95rem;
+  }
+  .dots button.answered{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+  .dots button.current{border-color:var(--sel-line);color:var(--sel-line);box-shadow:0 0 0 2px var(--sel)}
+  .quit{display:block;margin:18px auto 0;background:none;border:none;color:var(--muted);text-decoration:underline;font-size:.98rem}
+
+  /* ---------- result screen ---------- */
+  .score-card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px 22px;text-align:center}
+  .score-big{font-size:3.4rem;font-weight:700;line-height:1.2;color:var(--navy)}
+  .score-sub{color:var(--muted);font-size:1.05rem}
+  .score-msg{font-size:1.25rem;font-weight:600;margin-top:8px}
+  .score-stats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:18px}
+  .score-stats span{border-radius:12px;padding:6px 18px;font-weight:600}
+  .st-good{background:var(--good-bg);color:var(--good)}
+  .st-bad{background:var(--bad-bg);color:var(--bad)}
+  .st-time{background:var(--bg);color:var(--muted)}
+  .result-actions{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap}
+  .result-actions button{flex:1;min-width:180px;border-radius:14px;padding:12px;font-weight:700;font-size:1.08rem;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+  .result-actions .primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .review-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:28px 0 12px;flex-wrap:wrap}
+  .review-head h2{margin:0;font-size:1.35rem;color:var(--navy)}
+  .review-head button{background:var(--card);border:2px solid var(--line);color:var(--ink);border-radius:12px;padding:6px 16px;font-weight:600}
+  .rev{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin-bottom:14px}
+  .rev .qnum{margin-bottom:2px}
+  .rev .qtext{font-size:1.18rem}
+  .rev .ans{border-radius:12px;padding:10px 14px;margin-top:10px;font-size:1.05rem}
+  .rev .ans.wrong{background:var(--bad-bg);color:var(--bad)}
+  .rev .ans.right{background:var(--good-bg);color:var(--good)}
+  .rev .ans b{display:block;font-size:.92rem}
+  .all-right{background:var(--good-bg);color:var(--good);border-radius:var(--radius);padding:20px;text-align:center;font-weight:700;font-size:1.2rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ======= start ======= -->
+  <section id="screen-start">
+    <div class="hero">
+      <h1>امتحان التقارير الفنية</h1>
+      <p>نموذجا أسئلة الدكتور (MCQ) بالإنجليزي زي ما هييجي في الامتحان، ولو وقفت في سؤال دوس «إظهار الترجمة» وهتظهر ترجمته وترجمة اختياراته بالعربي.</p>
+      <div class="meta">
+        <span>نموذجان × ٢٠ سؤال</span>
+        <span>اختيار من متعدد</span>
+        <span>النتيجة والمراجعة في الآخر</span>
+      </div>
+    </div>
+    <div class="pick">
+      <button type="button" data-start="1">
+        <span class="t">نموذج ١</span>
+        <span class="d">٢٠ سؤال — النموذج الأول من الدكتور</span>
+        <span class="go">ابدأ الامتحان</span>
+      </button>
+      <button type="button" data-start="2">
+        <span class="t">نموذج ٢</span>
+        <span class="d">٢٠ سؤال — النموذج الثاني من الدكتور</span>
+        <span class="go">ابدأ الامتحان</span>
+      </button>
+      <button type="button" data-start="0">
+        <span class="t">الامتحان الكامل</span>
+        <span class="d">٤٠ سؤال — النموذجان مع بعض ورا بعض</span>
+        <span class="go">ابدأ الامتحان</span>
+      </button>
+    </div>
+    <div class="note">
+      <b>طريقة الحل:</b> سؤال واحد في كل مرة. لازم تختار إجابة عشان تقدر تكمل، وتقدر ترجع لأي سؤال وتغيّر إجابتك قبل التسليم. في الآخر هتظهر درجتك ومراجعة الأسئلة الغلط بالإجابة الصحيحة.
+      الأسئلة والاختيارات بالإنجليزي الأول عشان تتمرن على شكل الامتحان الحقيقي، والترجمة العربية مخفية وبتظهر بزر «إظهار الترجمة» تحت كل سؤال لما تحتاجها.
+    </div>
+  </section>
+
+  <!-- ======= exam ======= -->
+  <section id="screen-exam" class="hidden">
+    <div class="topbar">
+      <span class="where" id="exam-where"></span>
+      <span class="timer" id="exam-timer">⏱ ٠٠:٠٠</span>
+    </div>
+    <div class="progress" aria-hidden="true"><i id="progress-fill"></i></div>
+    <div class="card">
+      <div class="qnum" id="q-num"></div>
+      <p class="qtext" id="q-text"></p>
+      <button type="button" class="en-toggle" id="en-toggle">إظهار الترجمة</button>
+      <div class="en-text hidden" id="en-text" lang="ar"></div>
+      <div class="opts" id="opts" role="radiogroup" aria-label="اختيارات الإجابة"></div>
+      <div class="hint hidden" id="hint">اختر إجابة الأول عشان تقدر تكمل 👆</div>
+      <div class="nav">
+        <button type="button" id="btn-prev">السابق</button>
+        <button type="button" id="btn-next" class="next">التالي</button>
+      </div>
+    </div>
+    <div class="dots" id="dots" aria-label="التنقل بين الأسئلة"></div>
+    <button type="button" class="quit" id="btn-quit">إلغاء الامتحان والرجوع للبداية</button>
+  </section>
+
+  <!-- ======= result ======= -->
+  <section id="screen-result" class="hidden">
+    <div class="score-card">
+      <div class="score-sub" id="score-title"></div>
+      <div class="score-big" id="score-big"></div>
+      <div class="score-sub" id="score-pct"></div>
+      <div class="score-msg" id="score-msg"></div>
+      <div class="score-stats">
+        <span class="st-good" id="stat-good"></span>
+        <span class="st-bad" id="stat-bad"></span>
+        <span class="st-time" id="stat-time"></span>
+      </div>
+    </div>
+    <div class="result-actions">
+      <button type="button" class="primary" id="btn-restart">إعادة نفس الامتحان</button>
+      <button type="button" id="btn-home">اختيار نموذج آخر</button>
+    </div>
+    <div class="review-head">
+      <h2 id="review-title">مراجعة الأسئلة الغلط</h2>
+      <button type="button" id="btn-review-toggle">عرض كل الأسئلة</button>
+    </div>
+    <div id="review-list"></div>
+  </section>
+
+</div>
+
+<script>
+"use strict";
+/* الأسئلة من ملف الدكتور Samples_of_MCQ_Questions1 — النموذجان كاملان بنفس الترتيب والاختيارات،
+   مترجمة للعربي مع المصطلح الإنجليزي، والسؤال الأصلي بالإنجليزي محفوظ لزر الإظهار.
+   a = رقم الإجابة الصحيحة (٠ = أ، ١ = ب، ٢ = ج، ٣ = د) كما هي مظللة في الملف. */
+var MODEL1 = [
+ {q:"يستخدم استبيانٌ أسئلة موجِّهة ومتحيزة. وفقًا للفصل، ما الذي يهدده هذا بشكل مباشر أكثر؟",
+  e:"A survey uses leading, biased questions. According to the chapter, this most directly threatens:",
+  o:["اتساق التنسيق","الموثوقية والصدق","تخطيط الصفحات الأمامية","طول قائمة المراجع"],
+  en:["Formatting consistency","Reliability and validity","Front-matter layout","Bibliography length"], a:1},
+ {q:"احترام تراخيص البرمجيات وبراءات الاختراع والمعايير يقع أساسًا تحت:",
+  e:"Respecting software licenses, patents, and standards falls primarily under:",
+  o:["الترميز النوعي","حقوق الملكية الفكرية","الخرائط الذهنية","تقسيم الجمهور"],
+  en:["Qualitative coding","Intellectual property rights","Mind mapping","Audience segmentation"], a:1},
+ {q:"أي إرشاد للكتابة يوازن بين مراعاة الجمهور والدقة الفنية؟",
+  e:"Which writing guideline balances audience awareness with technical rigor?",
+  o:["تعظيم المصطلحات التخصصية الصعبة لكل القراء","حذف العناصر البصرية للحفاظ على نقاء النص","استخدام لغة فنية رسمية مع تجنب المصطلحات غير الضرورية","الاعتماد على الآراء الشخصية للإقناع"],
+  en:["Maximize jargon for all readers","Omit visuals to keep text pure","Use formal technical language while avoiding unnecessary terms","Rely on subjective opinions to persuade"], a:2},
+ {q:"أي ممارسة أخلاقية مذكورة خصيصًا للاستبيانات والمقابلات؟",
+  e:"Which ethical practice is specifically listed for surveys and interviews?",
+  o:["تخطي الاستشهادات بالمراجع","الحصول على الموافقة المستنيرة","تعديل الأرقام لتطابق الفرضيات","نشر هويات المشاركين"],
+  en:["Skipping citations","Obtaining informed consent","Adjusting numbers to match hypotheses","Publishing participant identities"], a:1},
+ {q:"أي عبارة مثال على التكرار والحشو؟",
+  e:"Which phrase is an example of redundancy?",
+  o:["«زادت سرعة المعالجة بنسبة 20%.»","«كلُّ طالبٍ وكلُّ طالب»","«أجرى الفريق التجربة.»","«يوضح الشكل 2 منحنيات عزم الدوران.»"],
+  en:["“Processing speed increased by 20%.”","“Each and every student”","“The team conducted the experiment.”","“Figure 2 shows torque curves.”"], a:1},
+ {q:"أي ممارسة تساعد على استرجاع المعلومات النوعية بسرعة؟",
+  e:"Which practice helps retrieve qualitative information quickly?",
+  o:["وسوم البيانات الوصفية","حذف سجلات المصادر","إزالة التسميات من الرسوم البيانية","خلط الملفات الأولية والثانوية دون ملاحظات"],
+  en:["Metadata tags","Deleting source logs","Removing labels from charts","Mixing primary and secondary files without notes"], a:0},
+ {q:"أي قسم مسؤول عن ربط الأنماط والاتجاهات بالأهداف السابقة مع تناول قيود الدراسة؟",
+  e:"Which section is responsible for connecting patterns and trends back to earlier objectives while addressing study limitations?",
+  o:["صفحة العنوان","النتائج والاكتشافات","المناقشة والتحليل","جدول المحتويات"],
+  en:["Title Page","Results and Findings","Discussion and Analysis","Table of Contents"], a:2},
+ {q:"أي دليل أسلوب يرتبط بالعلوم الاجتماعية في الفصل؟",
+  e:"Which style guide is associated with social sciences in the chapter?",
+  o:["IEEE","APA","ISO","ANSI"], en:["","","",""], a:1},
+ {q:"في المثال الهندسي، اختبار قوة المادة في ظروف مختلفة مقترنًا بالمعايير المنشورة يوضح:",
+  e:"In the engineering example, testing material strength under different conditions paired with published standards demonstrates:",
+  o:["استبدال البيانات الأولية بالافتراضات","استكمال البيانات التجريبية الأولية ببيانات مرجعية ثانوية","تجنب تنظيم البيانات","استخدام المقابلات النوعية فقط"],
+  en:["Replacing primary data with assumptions","Complementing primary experimental data with secondary reference data","Avoiding data organization","Using only qualitative interviews"], a:1},
+ {q:"أي اقتران يوضح الفرق بين المناقشة/التحليل والنتائج/الاكتشافات في التقرير الفني؟",
+  e:"Which pairing best contrasts Discussion / Analysis and Results / Findings in a technical report?",
+  o:["النتائج تفسّر البيانات؛ والمناقشة تسرد أرقام الصفحات","النتائج تعرض البيانات والملاحظات؛ والمناقشة تفسّر النتائج","النتائج تستشهد بالمصادر؛ والمناقشة تعرّف المصطلحات الصعبة","النتائج تذكر التوصيات؛ والمناقشة تذكر النطاق"],
+  en:["Results interpret data; Discussion lists page numbers","Results present data/observations; Discussion interprets results","Results cite sources; Discussion defines jargon","Results state recommendations; Discussion states scope"], a:1},
+ {q:"ما العناصر التي يمكن تضمينها في الصفحات الأمامية للتقرير؟",
+  e:"Which items can be included in front matter?",
+  o:["سجلات الحساسات الخام والملاحق","الشكر والتقدير، وإخلاء المسؤولية، وقوائم التوزيع","الانحدارات الإحصائية والقيود","قوائم المراجع الببليوغرافية"],
+  en:["Raw sensor logs and appendices","Acknowledgements, disclaimers, and distribution lists","Statistical regressions and limitations","Reference bibliographies"], a:1},
+ {q:"كيف يختلف جمهور التقرير الفني عن جمهور التقرير غير الفني؟",
+  e:"How does the audience of a technical report differ from that of a non-technical report?",
+  o:["التقارير الفنية تستهدف القراء العامين؛ وغير الفنية تستهدف المتخصصين","التقارير الفنية تستهدف قراءً متخصصين/فنيين؛ وغير الفنية تستهدف القراء العامين","كلاهما يستهدف المديرين التنفيذيين فقط","كلاهما يستهدف المراجعين الأكاديميين فقط"],
+  en:["Technical reports target general readers; non-technical target specialists","Technical reports target specialized/technical readers; non-technical target general readers","Both target executives only","Both target academic reviewers only"], a:1},
+ {q:"أي نصيحة بخصوص مصادر البيانات يتم التأكيد عليها من أجل المصداقية؟",
+  e:"Which data-source tip is emphasized for credibility?",
+  o:["المقالات الإلكترونية غير الموثقة تتفوق على المجلات المحكّمة","المجلات المحكّمة أكثر موثوقية من المقالات الإلكترونية غير الموثقة","لا ينبغي أبدًا التحقق من المصادر الثانوية","البيانات الرقمية لا تحتاج إلى تقييم"],
+  en:["Unverified online articles outrank peer-reviewed journals","Peer-reviewed journals are more reliable than unverified online articles","Secondary sources should never be checked","Digital data needs no evaluation"], a:1},
+ {q:"وفقًا للفصل، يجب أن تكون التوصيات الصحيحة:",
+  e:"According to the chapter, valid recommendations must be:",
+  o:["تخمينية وواسعة ومنفصلة عن الأهداف","قابلة للتنفيذ ومبنية على الأدلة ومتوافقة مع أهداف التقرير","أطول من المنهجية","مكتوبة حصرًا في الملاحق"],
+  en:["Speculative, broad, and detached from objectives","Feasible, evidence-based, and aligned with the report's objectives","Longer than the methodology","Written exclusively in appendices"], a:1},
+ {q:"أي صيغة تكون عادةً أوضح وأكثر مباشرة في الكتابة الفنية؟",
+  e:"Which voice is usually clearer and more direct in technical writing?",
+  o:["صيغة المبني للمجهول","صيغة المبني للمعلوم","الصيغة غير المباشرة","لا شيء مما سبق"],
+  en:["Passive voice","Active voice","Indirect voice","None of the above"], a:1},
+ {q:"أي فائدة للتخطيط ليست مذكورة مباشرةً لتعريف النطاق والأهداف؟",
+  e:"Which planning benefit is NOT directly listed for defining scope and objectives?",
+  o:["يمنع الانحراف عن الموضوع الرئيسي","يتجنب التفاصيل غير الضرورية","يضمن النشر في مجلات IEEE","يبقي التقرير مركّزًا ومختصرًا"],
+  en:["Prevents deviation from the main topic","Avoids unnecessary details","Guarantees publication in IEEE journals","Keeps the report focused and concise"], a:2},
+ {q:"أين ينبغي وضع الأشكال والجداول في التقرير الفني؟",
+  e:"Where should figures and tables be placed in a technical report?",
+  o:["في نهاية التقرير فقط","في ملحق منفصل دائمًا","بالقرب من مكان مناقشتها في النص","عشوائيًا في أنحاء التقرير"],
+  en:["At the end of the report only","In a separate appendix always","Close to where they are discussed in the text","Randomly throughout the report"], a:2},
+ {q:"التأكد من أن البيانات تقيس ما تدّعي قياسه يشير إلى:",
+  e:"Ensuring that data measures what it claims to measure refers to:",
+  o:["الموثوقية","الدقة","الصدق","الاتساق"],
+  en:["Reliability","Accuracy","Validity","Consistency"], a:2},
+ {q:"منذ أي فترة تاريخية تطورت التقارير الفنية لتوحيد الإنتاج وتوثيق التجارب؟",
+  e:"Since which historical period have technical reports evolved to standardize production and document experiments?",
+  o:["عصر النهضة","الثورة الصناعية","العصر الرقمي","فترة ما بعد الحرب العالمية الثانية"],
+  en:["The Renaissance","The Industrial Revolution","The Digital Age","The Post-WWII era"], a:1},
+ {q:"الكتابة الفنية الأخلاقية تتطلب:",
+  e:"Ethical technical writing requires:",
+  o:["استخدام المصطلحات التخصصية بحرية","تجنب الاستشهادات توفيرًا للوقت","حماية البيانات السرية وضمان الدقة","تجاهل الأطر القانونية"],
+  en:["Using technical jargon freely","Avoiding citations to save time","Protecting confidential data and ensuring accuracy","Ignoring legal frameworks"], a:2}
+];
+
+var MODEL2 = [
+ {q:"ما الذي ينتمي إلى قسم الملاحق في التقرير الفني؟",
+  e:"What belongs in the Appendices section of a technical report?",
+  o:["الاستنتاجات والتوصيات الرئيسية","المستندات الداعمة أو الرسوم البيانية أو البيانات التفصيلية","السير الذاتية للمؤلفين","الاستشهادات بالمصادر فقط"],
+  en:["Main conclusions and recommendations","Supporting documents, charts, or detailed data","Author biographies","Only source citations"], a:1},
+ {q:"احترام تراخيص البرمجيات وبراءات الاختراع والمعايير يقع أساسًا تحت:",
+  e:"Respecting software licenses, patents, and standards falls primarily under:",
+  o:["الترميز النوعي","حقوق الملكية الفكرية","الخرائط الذهنية","تقسيم الجمهور"],
+  en:["Qualitative coding","Intellectual property rights","Mind mapping","Audience segmentation"], a:1},
+ {q:"في المثال الهندسي، اختبار قوة المادة في ظروف مختلفة مقترنًا بالمعايير المنشورة يوضح:",
+  e:"In the engineering example, testing material strength under different conditions paired with published standards demonstrates:",
+  o:["استبدال البيانات الأولية بالافتراضات","استكمال البيانات التجريبية الأولية ببيانات مرجعية ثانوية","تجنب تنظيم البيانات","استخدام المقابلات النوعية فقط"],
+  en:["Replacing primary data with assumptions","Complementing primary experimental data with secondary reference data","Avoiding data organization","Using only qualitative interviews"], a:1},
+ {q:"في مثال الذراع الروبوتية، تكييف الرسالة للمديرين التنفيذيين بدلًا من المهندسين يؤكد على:",
+  e:"In the robotic arm example, tailoring the message for executives rather than engineers emphasizes:",
+  o:["سجلات البرامج الثابتة الخام","النتائج والجاهزية/التوصيات والآثار المترتبة","جداول الحساسات غير المحررة","أجزاء جمل غير مكتملة نحويًا"],
+  en:["Raw firmware registers","Results, readiness/recommendations, and implications","Unedited sensor tables","Grammatical fragments"], a:1},
+ {q:"أي دليل أسلوب يرتبط بالعلوم الاجتماعية في الفصل؟",
+  e:"Which style guide is associated with social sciences in the chapter?",
+  o:["IEEE","APA","ISO","ANSI"], en:["","","",""], a:1},
+ {q:"أي متطلب ينطبق على كل العناصر البصرية في التقرير الفني؟",
+  e:"Which requirement applies to all visuals in a technical report?",
+  o:["غير مرقمة وغير معنونة وموضوعة في الملحق","مرقمة ومعنونة بوضوح ومشار إليها في النص وموضوعة بالقرب من المناقشة","مكتوبة بلغة عامية محادثة","خالية من الوحدات والتسميات"],
+  en:["Unnumbered, untitled, and placed in the appendix","Numbered, titled clearly, referenced in text, and placed near discussion","Written in conversational slang","Free of units and labels"], a:1},
+ {q:"أي أداة يُنصح بها لتسجيل البيانات الرقمية؟",
+  e:"Which tool is recommended for recording numerical data?",
+  o:["جداول البيانات","وسوم البيانات الوصفية فقط","الخرائط الذهنية فقط","إخلاءات المسؤولية"],
+  en:["Spreadsheets","Metadata tags only","Mind maps only","Disclaimers"], a:0},
+ {q:"أي تنسيق بصري هو الأفضل للاتجاهات والمقارنات؟",
+  e:"Which visual format is best for trends and comparisons?",
+  o:["الرسوم والمخططات البيانية","الحواشي السفلية","قوائم المراجع","صفحات العنوان"],
+  en:["Charts and graphs","Footnotes","Reference lists","Title pages"], a:0},
+ {q:"في دراسة حالة رضا المرضى في الرعاية الصحية، الجمع بين الاستبيانات والمقابلات مكّن الفريق من:",
+  e:"In the healthcare patient-satisfaction case study, combining surveys and interviews enabled the team to:",
+  o:["إلغاء الحاجة إلى تنظيم البيانات","إنتاج توصيات متوازنة ومبنية على الأدلة باستخدام مدخلات كمية ونوعية","الاعتماد فقط على الكتب الثانوية","حذف الحمايات الأخلاقية"],
+  en:["Eliminate the need for data organization","Produce balanced, evidence-based recommendations using quantitative and qualitative inputs","Rely solely on secondary textbooks","Omit ethical protections"], a:1},
+ {q:"في جدول المقارنة، البيانات والأدلة في التقارير الفنية تكون عادةً:",
+  e:"In the comparison table, data and evidence in technical reports are typically:",
+  o:["محدودة أو عامة","قصصية وخيالية","واسعة ومفصلة وغالبًا كمية","غير موثقة وبأسلوب المحادثة"],
+  en:["Limited or general","Anecdotal and fictional","Extensive, detailed, and often quantitative","Unverified and conversational"], a:2},
+ {q:"الجمع بين إحصاءات الحوادث ومقابلات العمال في دراسة سلامة صناعية يوضح:",
+  e:"Combining accident statistics with worker interviews in an industrial safety study illustrates:",
+  o:["بحثًا ثانويًا خالصًا","نهجًا مختلط الأساليب","تجنب الانتحال والسرقة العلمية","زحف النطاق"],
+  en:["Purely secondary research","A mixed-method approach","Plagiarism avoidance","Scope creep"], a:1},
+ {q:"أي مما يلي طريقة بحث كمية؟",
+  e:"Which of the following is a quantitative research method?",
+  o:["المقابلات","مجموعات التركيز","النماذج الإحصائية والتجارب","ملاحظات المشاركين"],
+  en:["Interviews","Focus groups","Statistical models and experiments","Participant observations"], a:2},
+ {q:"ما الغرض الرئيسي من المبني للمجهول في الكتابة الفنية؟",
+  e:"What is the main purpose of passive voice in technical writing?",
+  o:["إخفاء كل البيانات الرقمية","التأكيد على الفعل أو العملية أو النتيجة بدلًا من الفاعل","استبدال العناوين الرئيسية والعناوين الفرعية","جعل الجمل أطول"],
+  en:["To hide all numerical data","To emphasize the action, process, or outcome rather than the actor","To replace headings and titles","To make sentences longer"], a:1},
+ {q:"الكتابة الفنية الأخلاقية تتطلب:",
+  e:"Ethical technical writing requires:",
+  o:["استخدام المصطلحات التخصصية بحرية","تجنب الاستشهادات توفيرًا للوقت","حماية البيانات السرية وضمان الدقة","تجاهل الأطر القانونية"],
+  en:["Using technical jargon freely","Avoiding citations to save time","Protecting confidential data and ensuring accuracy","Ignoring legal frameworks"], a:2},
+ {q:"أي صفة تعني التعبير عن الأفكار بأقل عدد ممكن من الكلمات دون فقدان المعنى؟",
+  e:"Which quality means expressing ideas using as few words as possible without losing meaning?",
+  o:["الغموض","الإيجاز","التكرار والحشو","الذاتية"],
+  en:["Ambiguity","Conciseness","Redundancy","Subjectivity"], a:1},
+ {q:"أي وسيلة بصرية هي الأفضل لعرض العمليات أو سير العمل أو بنية النظام؟",
+  e:"Which visual aid is best for showing processes, workflows, or system architecture?",
+  o:["الجداول","المخططات","الحواشي السفلية","الفهارس"],
+  en:["Tables","Diagrams","Footnotes","Indexes"], a:1},
+ {q:"أي دليل أسلوب يُستخدم عادةً في الهندسة؟",
+  e:"Which style guide is commonly used for engineering?",
+  o:["APA","IEEE","Chicago","MLA"], en:["","","",""], a:1},
+ {q:"في دراسة حالة الامتثال البيئي، كيف ضمن الفريق إمكانية الوصول لكل من المتخصصين وصناع السياسات؟",
+  e:"In the environmental compliance case study, how did the team ensure accessibility for both specialists and policymakers?",
+  o:["بإزالة كل البيانات من التقرير","باستخدام أوصاف مليئة بالمصطلحات التخصصية للمتخصصين وملخص تنفيذي بلغة بسيطة لصناع السياسات","بالنشر بأسلوب شيكاغو فقط","بتجنب الرسوم البيانية تمامًا"],
+  en:["By removing all data from the report","By using jargon-heavy descriptions for specialists and a plain-language executive summary for policymakers","By publishing only in Chicago style","By avoiding charts completely"], a:1},
+ {q:"في مثال تقرير بحث تلوث الهواء، ربط البيانات بالآثار الصحية ينتمي أساسًا إلى:",
+  e:"In the air pollution research report example, linking data to health impacts belongs primarily in:",
+  o:["صفحة العنوان","المناقشة","قائمة الجداول","قائمة التوزيع"],
+  en:["Title page","Discussion","List of tables","Distribution list"], a:1},
+ {q:"أي مجموعة مفاهيم تعرّف الدقة؟",
+  e:"Which combination of concepts defines accuracy?",
+  o:["الخلو من التحيز أو الأخطاء","وجود ملخص تنفيذي من صفحتين","استخدام استشهادات IEEE حصرًا","جمع البيانات من وسائل التواصل الاجتماعي فقط"],
+  en:["Being free from bias or errors","Having a 2-page executive summary","Using IEEE citations exclusively","Collecting data only from social media"], a:0}
+];
+
+var LETTERS = ["أ","ب","ج","د"];
+var AR_DIGITS = "٠١٢٣٤٥٦٧٨٩";
+function arNum(n){ return String(n).replace(/\d/g, function(d){ return AR_DIGITS[+d]; }); }
+
+var state = { mode:0, questions:[], answers:[], current:0, startedAt:0, timerId:null, showAll:false, arFor:-1 };
+
+function $(id){ return document.getElementById(id); }
+function show(screen){
+  ["screen-start","screen-exam","screen-result"].forEach(function(id){
+    $(id).classList.toggle("hidden", id !== screen);
+  });
+  window.scrollTo(0,0);
+}
+
+function buildQuestions(mode){
+  var list = [];
+  function add(model, label){
+    model.forEach(function(item, i){
+      list.push({ model:label, num:i+1, q:item.q, e:item.e, o:item.o, en:item.en, a:item.a });
+    });
+  }
+  if(mode === 1) add(MODEL1, "نموذج ١");
+  else if(mode === 2) add(MODEL2, "نموذج ٢");
+  else { add(MODEL1, "نموذج ١"); add(MODEL2, "نموذج ٢"); }
+  return list;
+}
+
+function startExam(mode){
+  state.mode = mode;
+  state.questions = buildQuestions(mode);
+  state.answers = state.questions.map(function(){ return -1; });
+  state.current = 0;
+  state.showAll = false;
+  state.arFor = -1;
+  state.startedAt = Date.now();
+  clearInterval(state.timerId);
+  state.timerId = setInterval(tickTimer, 500);
+  tickTimer();
+  show("screen-exam");
+  renderQuestion();
+}
+
+function elapsedSec(){ return Math.floor((Date.now() - state.startedAt)/1000); }
+function fmtTime(sec){
+  var m = Math.floor(sec/60), s = sec % 60;
+  return arNum((m<10?"0":"")+m) + ":" + arNum((s<10?"0":"")+s);
+}
+function tickTimer(){ $("exam-timer").textContent = "⏱ " + fmtTime(elapsedSec()); }
+
+function answeredCount(){
+  return state.answers.filter(function(a){ return a >= 0; }).length;
+}
+
+function renderQuestion(){
+  var i = state.current, item = state.questions[i], total = state.questions.length;
+  $("exam-where").textContent = item.model + " — سؤال " + arNum(i+1) + " من " + arNum(total);
+  $("progress-fill").style.width = (answeredCount()/total*100) + "%";
+  $("q-num").textContent = item.model + " · السؤال " + arNum(item.num) + " · أجبت عن " + arNum(answeredCount()) + " من " + arNum(total);
+  $("q-text").textContent = item.e;
+  $("en-text").textContent = item.q;
+  var showAr = state.arFor === i;
+  $("en-text").classList.toggle("hidden", !showAr);
+  $("en-toggle").textContent = showAr ? "إخفاء الترجمة" : "إظهار الترجمة";
+  $("opts").classList.toggle("show-ar", showAr);
+  $("hint").classList.add("hidden");
+
+  var opts = $("opts");
+  opts.innerHTML = "";
+  item.o.forEach(function(text, idx){
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "opt" + (state.answers[i] === idx ? " selected" : "");
+    btn.setAttribute("role","radio");
+    btn.setAttribute("aria-checked", state.answers[i] === idx ? "true" : "false");
+    var letter = document.createElement("span");
+    letter.className = "letter";
+    letter.textContent = LETTERS[idx];
+    var body = document.createElement("span");
+    body.textContent = item.en[idx] || text;
+    if(item.en[idx]){
+      var ar = document.createElement("span");
+      ar.className = "ar";
+      ar.textContent = text;
+      body.appendChild(ar);
+    }
+    btn.appendChild(letter);
+    btn.appendChild(body);
+    btn.addEventListener("click", function(){
+      state.answers[i] = idx;
+      renderQuestion();
+    });
+    opts.appendChild(btn);
+  });
+
+  $("btn-prev").disabled = i === 0;
+  var isLast = i === total - 1;
+  $("btn-next").textContent = isLast ? "تسليم الامتحان ✓" : "التالي ←";
+  $("btn-next").disabled = state.answers[i] < 0;
+  if(state.answers[i] < 0) $("hint").classList.remove("hidden");
+
+  var dots = $("dots");
+  dots.innerHTML = "";
+  state.questions.forEach(function(_, idx){
+    var d = document.createElement("button");
+    d.type = "button";
+    d.textContent = arNum(idx+1);
+    d.setAttribute("aria-label", "الذهاب إلى السؤال " + (idx+1));
+    if(state.answers[idx] >= 0) d.className = "answered";
+    if(idx === i) d.classList.add("current");
+    d.addEventListener("click", function(){
+      state.current = idx;
+      renderQuestion();
+    });
+    dots.appendChild(d);
+  });
+}
+
+function submitExam(){
+  var firstUnanswered = state.answers.indexOf(-1);
+  if(firstUnanswered !== -1){
+    state.current = firstUnanswered;
+    renderQuestion();
+    $("hint").textContent = "لسه فيه أسئلة من غير إجابة — جاوب على السؤال ده الأول 👆";
+    $("hint").classList.remove("hidden");
+    return;
+  }
+  clearInterval(state.timerId);
+  var total = state.questions.length;
+  var correct = state.questions.filter(function(item, i){ return state.answers[i] === item.a; }).length;
+  var pct = Math.round(correct/total*100);
+  var title = state.mode === 1 ? "نتيجة نموذج ١" : state.mode === 2 ? "نتيجة نموذج ٢" : "نتيجة الامتحان الكامل (النموذجان)";
+  $("score-title").textContent = title;
+  $("score-big").textContent = arNum(correct) + " / " + arNum(total);
+  $("score-pct").textContent = "النسبة: " + arNum(pct) + "٪";
+  $("score-msg").textContent =
+    pct === 100 ? "ممتاز! درجة كاملة 🎉" :
+    pct >= 85 ? "ممتاز، قربت من الدرجة الكاملة 💪" :
+    pct >= 70 ? "جيد جدًا، راجع الغلطات وهتبقى تمام" :
+    pct >= 50 ? "كويس كبداية، راجع الأسئلة الغلط تحت وحاول تاني" :
+                "متزعلش، راجع الإجابات الصحيحة تحت وعيد الامتحان وهتتحسن";
+  $("stat-good").textContent = "✓ صح: " + arNum(correct);
+  $("stat-bad").textContent = "✗ غلط: " + arNum(total - correct);
+  $("stat-time").textContent = "⏱ الوقت: " + fmtTime(elapsedSec());
+  state.showAll = false;
+  renderReview();
+  show("screen-result");
+}
+
+function answerLine(item, idx){
+  var t = LETTERS[idx] + ") " + (item.en[idx] || item.o[idx]);
+  if(item.en[idx]) t += " — " + item.o[idx];
+  return t;
+}
+
+function renderReview(){
+  var list = $("review-list");
+  list.innerHTML = "";
+  var wrong = state.questions
+    .map(function(item, i){ return { item:item, i:i }; })
+    .filter(function(x){ return state.answers[x.i] !== x.item.a; });
+  $("review-title").textContent = state.showAll ? "مراجعة كل الأسئلة" : "مراجعة الأسئلة الغلط (" + arNum(wrong.length) + ")";
+  $("btn-review-toggle").textContent = state.showAll ? "عرض الغلط بس" : "عرض كل الأسئلة";
+
+  var rows = state.showAll
+    ? state.questions.map(function(item, i){ return { item:item, i:i }; })
+    : wrong;
+
+  if(rows.length === 0){
+    var div = document.createElement("div");
+    div.className = "all-right";
+    div.textContent = "مفيش ولا غلطة، كل إجاباتك صح 🎉";
+    list.appendChild(div);
+    return;
+  }
+  rows.forEach(function(x){
+    var item = x.item, mine = state.answers[x.i], isRight = mine === item.a;
+    var card = document.createElement("div");
+    card.className = "rev";
+    var num = document.createElement("div");
+    num.className = "qnum";
+    num.textContent = item.model + " · السؤال " + arNum(item.num) + (isRight ? " · ✓ إجابتك صح" : " · ✗ إجابتك غلط");
+    var qt = document.createElement("p");
+    qt.className = "qtext";
+    qt.textContent = item.e;
+    var qAr = document.createElement("p");
+    qAr.className = "q-ar";
+    qAr.textContent = item.q;
+    card.appendChild(num);
+    card.appendChild(qt);
+    card.appendChild(qAr);
+    if(!isRight){
+      var wrongBox = document.createElement("div");
+      wrongBox.className = "ans wrong";
+      var wb = document.createElement("b"); wb.textContent = "إجابتك:";
+      wrongBox.appendChild(wb);
+      wrongBox.appendChild(document.createTextNode(answerLine(item, mine)));
+      card.appendChild(wrongBox);
+    }
+    var rightBox = document.createElement("div");
+    rightBox.className = "ans right";
+    var rb = document.createElement("b"); rb.textContent = isRight ? "إجابتك الصحيحة:" : "الإجابة الصحيحة:";
+    rightBox.appendChild(rb);
+    rightBox.appendChild(document.createTextNode(answerLine(item, item.a)));
+    card.appendChild(rightBox);
+    list.appendChild(card);
+  });
+}
+
+document.querySelectorAll("[data-start]").forEach(function(btn){
+  btn.addEventListener("click", function(){ startExam(+btn.getAttribute("data-start")); });
+});
+$("btn-prev").addEventListener("click", function(){
+  if(state.current > 0){ state.current--; renderQuestion(); }
+});
+$("btn-next").addEventListener("click", function(){
+  if(state.answers[state.current] < 0) return;
+  if(state.current === state.questions.length - 1) submitExam();
+  else { state.current++; renderQuestion(); }
+});
+$("en-toggle").addEventListener("click", function(){
+  var box = $("en-text");
+  var nowHidden = box.classList.toggle("hidden");
+  state.arFor = nowHidden ? -1 : state.current;
+  $("opts").classList.toggle("show-ar", !nowHidden);
+  $("en-toggle").textContent = nowHidden ? "إظهار الترجمة" : "إخفاء الترجمة";
+});
+$("btn-quit").addEventListener("click", function(){
+  clearInterval(state.timerId);
+  show("screen-start");
+});
+$("btn-restart").addEventListener("click", function(){ startExam(state.mode); });
+$("btn-home").addEventListener("click", function(){ show("screen-start"); });
+$("btn-review-toggle").addEventListener("click", function(){
+  state.showAll = !state.showAll;
+  renderReview();
+});
+</script>
+</body>
+</html>
